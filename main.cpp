@@ -1,4 +1,5 @@
 // pagrindine funkcija, kuri jungia visus kitus failus
+//ja galima vadinti ir misria programa
 #include "mylib.h"
 #include "programaMasyvai.cpp"
 #include "programaVektoriai.cpp"
@@ -17,7 +18,7 @@ int main() // is esmes pagrindinio meniu funkcija
     cout << "1-pasirinkti versija su masyvais" << endl;
     cout << "2-pasirinkti versija su vektoriais" << endl;
     int temp;
-    cin >> temp;
+    cin >> temp;//isskirstau programa i 2 dalis
     if (temp == 1)
     {
         if (temp != 1 || temp != 2)

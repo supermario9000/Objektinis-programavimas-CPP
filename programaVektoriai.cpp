@@ -5,7 +5,7 @@ struct studs
     string vardas, pavarde, ndpaz;
     int egzrez;
 };
-
+//Sis kodas gan panasus i masyvu koda, bet as taip supratau, kad sitaip turi gautis
 void vektoriaiRanka(vector<studs> &S, int n, int m, vector<int> &C, vector<int> &sum)
 {
     int i = 0;

@@ -5,6 +5,8 @@
 #include <iomanip>
 #include <string>
 #include <vector>
+#include <algorithm>//sort funkcijai
+#include <random>
 
 using std::cout;
 using std::cin;
@@ -14,13 +16,33 @@ using std::vector;
 using std::setprecision;
 using std::setw;
 using std::fixed;
-using std::cerr;
+using std::sort;
+using std::left;
+
+//bendrai naudojamos funkcijos
+//saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom
+string Vardas[11]={"Tomas","Rokas","Teofilija","Remigijus","Sigmute","Tautvile","Ona","Jonas","Stasys","Rimgaile","Arvydas"};
+string Pavarde[11]={"Povilaitis","Mikutavicius","Surajev","Meschino","Paulauskas","Stonkus","Katleris","Nauseda","Teodosija","Rimgaila","Sabonis"};
+std::mt19937 gen(std::random_device{}()); // atsitiktiniu skaiciu generatorius, sugeneruotas viena karta kad kaskart nereiktu sukurti atskiro mt19937
+
+int randominis() {
+    static std::uniform_int_distribution<int> distrib(0, 10);//paskirsto sugeneruotus skaicius vienodu desningumu
+    return distrib(gen);
+}
 
 bool arskaicius(string a)//tikrina ar ivestas string yra pazymys
 {
     if(a.length()>=2) return false; //jei ivestas pazymys sudarytas is 2 ar daugiau skaitmenu, neleisti ivesti
     if(a>="0"&&a<="9") return true; //tikrinam ar charas yra numeris
     else return false;
+}
+
+void pasirinkimai()
+{
+    cout<<"Pasirinkite kokiu budu norite, kad programa nuskaitytu duomenis"<<endl;
+    cout<<"1-Visus duomenis suvesti ranka"<<endl;
+    cout<<"2-Ranka suvesti vardus ir pavardes, sugeneruoti namu darbu ir egzamino rezultatus"<<endl;
+    cout<<"3-Sugeneruoti visus duomenis atsitiktine tvarka"<<endl;
 }
 
 #endif //MYLIB_H_INCLUDED

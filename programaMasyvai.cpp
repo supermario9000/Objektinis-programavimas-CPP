@@ -1,11 +1,5 @@
 #include "mylib.h"
 
-struct stud
-{
-    string vardas, pavarde, ndpaz; // ndpaz saugau kaip string, kad galima butu patogiai nutraukti cikla
-    int egzrez;
-};
-
 void masyvaiRanka(stud S[], int n, int m, int C[], int sum[])
 {
     int i = 0;

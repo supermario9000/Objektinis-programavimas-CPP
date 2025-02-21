@@ -19,6 +19,12 @@ using std::fixed;
 using std::sort;
 using std::left;
 
+struct stud
+{
+    string vardas, pavarde, ndpaz; // ndpaz saugau kaip string, kad galima butu patogiai nutraukti cikla
+    int egzrez;
+};
+
 //bendrai naudojamos funkcijos
 //saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom
 string Vardas[11]={"Tomas","Rokas","Teofilija","Remigijus","Sigmute","Tautvile","Ona","Jonas","Stasys","Rimgaile","Arvydas"};

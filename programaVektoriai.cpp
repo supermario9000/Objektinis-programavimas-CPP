@@ -1,12 +1,7 @@
 #include "mylib.h"
 
-struct studs
-{
-    string vardas, pavarde, ndpaz;
-    int egzrez;
-};
 //Sis kodas gan panasus i masyvu koda, bet as taip supratau, kad sitaip turi gautis
-void vektoriaiRanka(vector<studs> &S, int n, int m, vector<int> &C, vector<int> &sum)
+void vektoriaiRanka(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
 {
     int i = 0;
     cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
@@ -97,7 +92,7 @@ void vektoriaiRanka(vector<studs> &S, int n, int m, vector<int> &C, vector<int> 
     }
 }
 
-void pusRandVek(vector<studs> &S, int n, int m, vector<int> &C, vector<int> &sum)
+void pusRandVek(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
 {
     int i = 0;
     cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
@@ -130,7 +125,7 @@ void pusRandVek(vector<studs> &S, int n, int m, vector<int> &C, vector<int> &sum
     }
 }
 
-void visRandVek(vector<studs> &S, int n, int m, vector<int> &C, vector<int> &sum)
+void visRandVek(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
 {
     for (int i = 0; i < n; i++)
     {
@@ -146,7 +141,7 @@ void visRandVek(vector<studs> &S, int n, int m, vector<int> &C, vector<int> &sum
     }
 }
 
-void vidurk(vector<studs> &S, int m, vector<int> &sum, vector<double> &galutinis)
+void vidurk(vector<stud> &S, int m, vector<int> &sum, vector<double> &galutinis)
 {
     for (size_t i = 0; i < S.size(); i++)
     {
@@ -160,7 +155,7 @@ void vidurk(vector<studs> &S, int m, vector<int> &sum, vector<double> &galutinis
     }
 }
 
-void median(vector<int> &C, int m, vector<double> &med, vector<studs> &S)
+void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
 {
     for (size_t i = 0; i < C.size(); i++)
     {
@@ -172,7 +167,7 @@ void median(vector<int> &C, int m, vector<double> &med, vector<studs> &S)
     }
 }
 
-void spausdinti(vector<studs> &S, vector<double> &galutinis, vector<double> &med)
+void spausdinti(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
 {
     cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(7) << left << "Vidurkis" << setw(7) << left << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)
@@ -191,7 +186,7 @@ int vektoriai(int TEMP)
         cout << "Tai ka jus cia veikiate?" << endl;
         return 0;
     }
-    vector<studs> S;
+    vector<stud> S;
     cout << "Po kiek namu darbu pazymiu noresite suvesti studentams?: ";
     cin >> m;
     if (m == 0)

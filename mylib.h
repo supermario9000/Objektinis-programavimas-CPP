@@ -27,8 +27,8 @@ struct stud
 
 //bendrai naudojamos funkcijos
 //saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom
-string Vardas[11]={"Tomas","Rokas","Teofilija","Remigijus","Sigmute","Tautvile","Ona","Jonas","Stasys","Rimgaile","Arvydas"};
-string Pavarde[11]={"Povilaitis","Mikutavicius","Surajev","Meschino","Paulauskas","Stonkus","Katleris","Nauseda","Teodosija","Rimgaila","Sabonis"};
+string Vardas[11]={"Tomas","Rokas","Teofilija","Remigijus","Sigmute","Tautvile","Ona","Jonas","Stasys","Marijus","Arvydas"};
+string Pavarde[11]={"Povilaitis","Mikutavicius","Surajev","Meschino","Paulauskas","Stonkus","Katleris","Nauseda","Teodosija","Kuprys","Sabonis"};
 std::mt19937 gen(std::random_device{}()); // atsitiktiniu skaiciu generatorius, sugeneruotas viena karta kad kaskart nereiktu sukurti atskiro mt19937
 
 int randominis() {

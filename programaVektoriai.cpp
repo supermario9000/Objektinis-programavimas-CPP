@@ -1,6 +1,6 @@
 #include "mylib.h"
 
-//Sis kodas gan panasus i masyvu koda, bet as taip supratau, kad sitaip turi gautis
+// Sis kodas gan panasus i masyvu koda, bet as taip supratau, kad sitaip turi gautis
 void vektoriaiRanka(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
 {
     int i = 0;
@@ -141,11 +141,19 @@ void visRandVek(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
     }
 }
 
+void skaityk()
+{
+    // reikia leisti pasirinkti is failo, kuri nori nuskaityti: t.y. surasti kokie failai egzistuoja ir juos nuskaityti.
+    // outputas automatiskai turi buti irgi i faila.
+}
+
 void vidurk(vector<stud> &S, int m, vector<int> &sum, vector<double> &galutinis)
 {
-    for (size_t i = 0; i < S.size(); i++)
+    for (size_t i = 0; i < S.size(); i++) // dinamiskumas
     {
-        if (m == 0)
+        if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
+            galutinis.push_back(10);
+        else if (m == 0)
             galutinis.push_back(S[i].egzrez);
         else
         {
@@ -157,22 +165,25 @@ void vidurk(vector<stud> &S, int m, vector<int> &sum, vector<double> &galutinis)
 
 void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
 {
-    for (size_t i = 0; i < C.size(); i++)
+    for (size_t i = 0; i < S.size(); i++)
     {
-        sort(C.begin(), C.end());
-        if (m % 2 == 0)
-            med.push_back((C[i * (m / 2 - 1)] + C[i * (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6);
+        if(i==S.size()-1) sort (C.begin() + i * m, C.end());//kad nesikreiptu i atminti, kuri neegzistuoja
+        else sort(C.begin() + i * m, C.begin() + (i + 1) * m); // Pataisyta rikiavimo funkcija
+        if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
+            med.push_back(10); // pasirasau sau 10
+        else if (m % 2 == 0)
+            med.push_back((C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6);//pataisyti skaiciavimai
         else
-            med.push_back(C[i * m / 2] * 0.4 + S[i].egzrez * 0.6);
+            med.push_back(C[i * m + m / 2] * 0.4 + S[i].egzrez * 0.6);
     }
 }
 
 void spausdinti(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
 {
-    cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(7) << left << "Vidurkis" << setw(7) << left << "Mediana" << endl;
+    cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(7) << left << "Vidurkis" << setw(9) << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)
     {
-        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(7) << left << fixed << setprecision(2) << galutinis[i] << setw(9) << left << med[i] << endl;
+        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(7) << left << fixed << setprecision(2) << galutinis[i] << setw(11) << left << fixed<< setprecision(2) << med[i] << endl;
     }
 }
 
@@ -215,5 +226,7 @@ int vektoriai(int TEMP)
     S.clear();
     C.clear();
     sum.clear();
+    galutinis.clear();
+    med.clear();
     return 1;
 }

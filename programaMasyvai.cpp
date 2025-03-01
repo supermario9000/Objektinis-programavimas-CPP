@@ -163,12 +163,12 @@ void mediana(int C[], int n, int m, double med[], stud S[]) // medianos apskaici
 
 void spausdinimas(stud S[], int n, double galutinis[], double med[])
 {
-    cout << setw(15) << left << "Vardas " << setw(15) << left << "Pavarde " << setw(7) << left << "Vidurkis " << setw(7) << left << "Mediana" << endl;
+    cout << setw(15) << left << "Vardas " << setw(15) << left << "Pavarde " << setw(10) << left << "Vidurkis " << "Mediana" << endl;
     for (int i = 0; i < n; i++)
     {
         if (S[i].vardas == "n")
             break;
-        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(7) << left << fixed << setprecision(2) << galutinis[i] << setw(9) << left << med[i] << endl;
+        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << galutinis[i] << med[i] << endl;
     }
 }
 

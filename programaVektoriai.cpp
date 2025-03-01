@@ -143,8 +143,9 @@ void visRandVek(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
 
 void skaityk()
 {
-    // reikia leisti pasirinkti is failo, kuri nori nuskaityti: t.y. surasti kokie failai egzistuoja ir juos nuskaityti.
-    // outputas automatiskai turi buti irgi i faila.
+    cout << "Pasirinkite faila:" << endl;
+    string path = ".";//kur ieskoti failu. Irasydami . gausime visus esame aplanke
+    txtfailai(path);
 }
 
 void vidurk(vector<stud> &S, int m, vector<int> &sum, vector<double> &galutinis)
@@ -167,12 +168,14 @@ void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
 {
     for (size_t i = 0; i < S.size(); i++)
     {
-        if(i==S.size()-1) sort (C.begin() + i * m, C.end());//kad nesikreiptu i atminti, kuri neegzistuoja
-        else sort(C.begin() + i * m, C.begin() + (i + 1) * m); // Pataisyta rikiavimo funkcija
+        if (i == S.size() - 1)
+            sort(C.begin() + i * m, C.end()); // kad nesikreiptu i atminti, kuri neegzistuoja
+        else
+            sort(C.begin() + i * m, C.begin() + (i + 1) * m); // Pataisyta rikiavimo funkcija
         if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
             med.push_back(10); // pasirasau sau 10
         else if (m % 2 == 0)
-            med.push_back((C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6);//pataisyti skaiciavimai
+            med.push_back((C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6); // pataisyti skaiciavimai
         else
             med.push_back(C[i * m + m / 2] * 0.4 + S[i].egzrez * 0.6);
     }
@@ -180,37 +183,43 @@ void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
 
 void spausdinti(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
 {
-    cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(7) << left << "Vidurkis" << setw(9) << "Mediana" << endl;
+    cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)
     {
-        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(7) << left << fixed << setprecision(2) << galutinis[i] << setw(11) << left << fixed<< setprecision(2) << med[i] << endl;
+        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << galutinis[i] << fixed << setprecision(2) << med[i] << endl;
     }
 }
 
 int vektoriai(int TEMP)
 {
     int n, m;
-    cout << "Kiek studentu turite?: ";
-    cin >> n;
-    if (n == 0)
-    {
-        cout << "Tai ka jus cia veikiate?" << endl;
-        return 0;
-    }
     vector<stud> S;
-    cout << "Po kiek namu darbu pazymiu noresite suvesti studentams?: ";
-    cin >> m;
-    if (m == 0)
-        cout << "Bus isvedamas vidurkis tik is egzamino (egzamino rezultatas = vidurkis). Mediana neskaiciuojama." << endl;
     vector<int> C; // dvimatis vektorius, jam priskirsiu daugiau vietos
     vector<int> sum;
-    S.resize(n);
-    C.resize(n * m);
-    sum.resize(n);
+    if (TEMP != 4)
+    {
+        cout << "Kiek studentu turite?: ";
+        cin >> n;
+        if (n == 0)
+        {
+            cout << "Tai ka jus cia veikiate?" << endl;
+            return 1; // kad programa is karto neuzsidarytu
+        }
+        cout << "Po kiek namu darbu pazymiu noresite suvesti studentams?: ";
+        cin >> m;
+        if (m == 0)
+            cout << "Bus isvedamas vidurkis tik is egzamino (egzamino rezultatas = vidurkis). Mediana neskaiciuojama." << endl;
+        S.resize(n);
+        C.resize(n * m); // nedarau vektoriu vektoriaus, nes toks vietos priskyrimas paprasciau suprantamas
+        sum.resize(n);
+    }
+
     if (TEMP == 1)
         vektoriaiRanka(S, n, m, C, sum);
     else if (TEMP == 2)
         pusRandVek(S, n, m, C, sum);
+    else if (TEMP == 4)
+        skaityk();
     else
     {
         if (TEMP != 3)

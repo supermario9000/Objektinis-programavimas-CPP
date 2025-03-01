@@ -30,6 +30,7 @@ int main() // is esmes pagrindinio meniu funkcija
     else if (temp == 2)
     {
         pasirinkimai();
+        cout<<"4 - duomenu ivestis ir isvedimas is failu"<<endl;
         cin >> temp;
         vektoriai(temp);
     }
@@ -37,6 +38,7 @@ int main() // is esmes pagrindinio meniu funkcija
          << endl;
     cout << "Aciu, kad naudojotes mano programa" << endl;
     cout << "Ar patiko?[y/n]:";
-    cin >> temp;
+    int temporarinis;
+    cin >> temporarinis;//kad programa iskart neuzsidarytu
     return 0;
 }

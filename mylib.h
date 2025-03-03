@@ -7,6 +7,13 @@
 #include <vector>
 #include <algorithm> //sort funkcijai
 #include <random>
+#include <fstream>
+
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <dirent.h>
+#endif
 
 using std::cin;
 using std::cout;
@@ -18,6 +25,8 @@ using std::setw;
 using std::sort;
 using std::string;
 using std::vector;
+using std::ifstream;
+using std::ofstream;
 
 struct stud
 {
@@ -50,58 +59,9 @@ bool arskaicius(string a) // tikrina ar ivestas string yra pazymys
 void pasirinkimai()
 {
     cout << "Pasirinkite kokiu budu norite, kad programa nuskaitytu duomenis" << endl;
-    cout << "1-Visus duomenis suvesti ranka" << endl;
-    cout << "2-Ranka suvesti vardus ir pavardes, sugeneruoti namu darbu ir egzamino rezultatus" << endl;
-    cout << "3-Sugeneruoti visus duomenis atsitiktine tvarka" << endl;
-}
-
-#ifdef _WIN32
-#include <windows.h>
-#else
-#include <dirent.h>
-#endif
-
-void txtfailai(const string &path, int i) //Failu parodymas pagal operacine sistema
-{//i - indeksas, kuri gali naudoti abi operacines sistemos.
-#ifdef _WIN32
-    WIN32_FIND_DATAA findFileData;
-    HANDLE hFind = FindFirstFileA((path + "\\*.txt").c_str(), &findFileData);
-
-    if (hFind == INVALID_HANDLE_VALUE)
-    {
-        cout << "No .txt files found or error opening directory!" << endl;
-        return;
-    }
-    do
-    {
-        i++;//iskart indeksuojam failus
-        cout << i << " - " << findFileData.cFileName << endl;
-    } while (FindNextFileA(hFind, &findFileData) != 0);
-
-    FindClose(hFind);
-
-#else
-    // Linux/macOS su dirent.h
-    DIR *dir = opendir(path.c_str());
-    if (dir == nullptr)
-    {
-        cout << "Error opening directory!" << endl;
-        return;
-    }
-
-    struct dirent *entry;
-    while ((entry = readdir(dir)) != nullptr)
-    {
-        string filename = entry->d_name;
-        if (filename.size() > 4 && filename.substr(filename.size() - 4) == ".txt")
-        {
-            i++;
-            cout << i << " - " << filename << endl;
-        }
-    }
-
-    closedir(dir);
-#endif
+    cout << "1 - Visus duomenis suvesti ranka" << endl;
+    cout << "2 - Ranka suvesti vardus ir pavardes, sugeneruoti namu darbu ir egzamino rezultatus" << endl;
+    cout << "3 - Sugeneruoti visus duomenis atsitiktine tvarka" << endl;
 }
 
 #endif // MYLIB_H_INCLUDED

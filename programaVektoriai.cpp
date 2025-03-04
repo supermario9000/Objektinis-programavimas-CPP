@@ -325,6 +325,7 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
     //kiekvienam studentui turetu but irasyta po vienodai pazymiu, tad taip uztikrinu kitu funkciju veiksnuma
     m=max;
     // duomenu nuskaitymo is failo pabaiga || NUSKAITYMAS VEIKIA, WOOHOO!!!
+    in.close();
 }
 
 void vidurk(vector<stud> &S, int m, vector<int> &sum, vector<double> &galutinis)
@@ -358,6 +359,53 @@ void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
         else
             med.push_back(C[i * m + m / 2] * 0.4 + S[i].egzrez * 0.6);
     }
+}
+
+void rikiuoti(int laikin, vector<stud> &S, vector<double> &galutinis, vector<double> &med)
+{
+    if (laikin==1) return;
+    for(int i=0;i<S.size();i++)
+    {
+        for(int j=1;j<=S.size();j++)
+        {
+            if(laikin==2&&S[i].vardas>S[j].vardas) 
+            {
+                swap(S[i],S[j]);
+                swap(galutinis[i],galutinis[j]);
+                swap(med[i],med[j]);
+            }
+            else if(laikin==3&&S[i].pavarde>S[j].pavarde) 
+            {
+                swap(S[i],S[j]);
+                swap(galutinis[i],galutinis[j]);
+                swap(med[i],med[j]);
+            }
+            else if(laikin==4&&galutinis[i]>galutinis[j]) 
+            {
+                swap(S[i],S[j]);
+                swap(galutinis[i],galutinis[j]);
+                swap(med[i],med[j]);
+            }
+            else if(laikin==5&&med[i]>med[j]) 
+            {
+                swap(S[i],S[j]);
+                swap(galutinis[i],galutinis[j]);
+                swap(med[i],med[j]);
+            }
+        }
+    }
+}
+
+void spausfail(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
+{
+    ofstream out("isvestis.txt");
+    out << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
+    out<< "----------------------------------------------------------------"<<endl;
+    for (size_t i = 0; i < S.size(); i++)
+    {
+        out << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << galutinis[i] << fixed << setprecision(2) << med[i] << endl;
+    }
+    out.close();
 }
 
 void spausdinti(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
@@ -410,7 +458,22 @@ int vektoriai(int TEMP)
     vector<double> med;
     if (m != 0)
         median(C, m, med, S);
-    spausdinti(S, galutinis, med);
+    cout<<"Kaip noresite surikiuoti duomenis?:"<<endl;
+    cout<<"1 - nerikiuoti"<<endl;
+    cout<<"2 - pagal varda"<<endl;
+    cout<<"3 - pagal pavarde"<<endl;
+    cout<<"4 - pagal Vid galutini rezultata"<<endl;
+    cout<<"5 - pagal Med galutini rezultata"<<endl;
+    int laikin;
+    cin>>laikin;
+    if(laikin>5||cin.fail()) 
+    {
+        cout<<"Pasirinkote klaidingai, duomenu nerikiuosime"<<endl;
+        laikin=1;
+    }
+    rikiuoti(laikin, S, galutinis, med);
+    if(TEMP!=4)spausdinti(S, galutinis, med);
+    else spausfail(S, galutinis, med);
     S.clear();
     C.clear();
     sum.clear();

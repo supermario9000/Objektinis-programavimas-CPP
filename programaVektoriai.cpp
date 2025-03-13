@@ -264,15 +264,15 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
                         }
                         C.push_back(z); // pakeiciau nuo ivedimo ranka, nes ten ne iki galo igyvendinamas dinamiskumas
                         sum[i] += z;
-                        m++;//skaiciuojam mokiniu surinktu pazymiu skaiciu (bendrai, veliau atskirsim)
                     }
                     else
                     {
                         C.push_back(10);
                         sum[i] += 10;
-                        m++;
                     }
+                    m++;
                 }
+                S[i].ndpaz.clear();
             }
             else if (simbolis == '\n') // reikia atskirti kad simbolis yra \n
             {
@@ -326,25 +326,27 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
     m=max;
     // duomenu nuskaitymo is failo pabaiga || NUSKAITYMAS VEIKIA, WOOHOO!!!
     in.close();
+    fileList.clear();
 }
 
-void vidurk(vector<stud> &S, int m, vector<int> &sum, vector<double> &galutinis)
+void vidurk(vector<stud> &S, int m, vector<int> &sum)
 {
     for (size_t i = 0; i < S.size(); i++) // dinamiskumas
     {
         if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
-            galutinis.push_back(10);
+            S[i].galutinis=10;
         else if (m == 0)
-            galutinis.push_back(S[i].egzrez);
+            S[i].galutinis=S[i].egzrez;
         else
         {
             double vid = sum[i] * 1.0 / m;
-            galutinis.push_back(vid * 0.4 + S[i].egzrez * 0.6);
+            cout<<S[i].egzrez<<endl;
+            S[i].galutinis=(vid * 0.4 + S[i].egzrez * 0.6);
         }
     }
 }
 
-void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
+void median(vector<int> &C, int m, vector<stud> &S)
 {
     for (size_t i = 0; i < S.size(); i++)
     {
@@ -353,131 +355,56 @@ void median(vector<int> &C, int m, vector<double> &med, vector<stud> &S)
         else
             sort(C.begin() + i * m, C.begin() + (i + 1) * m); // Pataisyta rikiavimo funkcija
         if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
-            med.push_back(10); // pasirasau sau 10
+            S[i].med=10; // pasirasau sau 10
         else if (m % 2 == 0)
-            med.push_back((C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6); // pataisyti skaiciavimai
+            S[i].med=(C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6; // pataisyti skaiciavimai
         else
-            med.push_back(C[i * m + m / 2] * 0.4 + S[i].egzrez * 0.6);
+            S[i].med=C[i * m + m / 2] * 0.4 + S[i].egzrez * 0.6;
     }
 }
 
-void rikiuoti(int laikin, vector<stud> &S, vector<double> &galutinis, vector<double> &med)
+void rikiuoti(int laikin, vector<stud> &S)
 {
-    if (laikin==1) return;
-    for(int i=0;i<S.size();i++)
-    {
-        for(int j=1;j<=S.size();j++)
-        {
-            if(laikin==2&&S[i].vardas>S[j].vardas) 
-            {
-                swap(S[i],S[j]);
-                swap(galutinis[i],galutinis[j]);
-                swap(med[i],med[j]);
-            }
-            else if(laikin==3&&S[i].pavarde>S[j].pavarde) 
-            {
-                swap(S[i],S[j]);
-                swap(galutinis[i],galutinis[j]);
-                swap(med[i],med[j]);
-            }
-            else if(laikin==4&&galutinis[i]>galutinis[j]) 
-            {
-                swap(S[i],S[j]);
-                swap(galutinis[i],galutinis[j]);
-                swap(med[i],med[j]);
-            }
-            else if(laikin==5&&med[i]>med[j]) 
-            {
-                swap(S[i],S[j]);
-                swap(galutinis[i],galutinis[j]);
-                swap(med[i],med[j]);
-            }
-        }
+    if(laikin==1)return;
+    if (laikin == 2) { //pamazinau algoritmo sudetinguma, is O n^2 i O logn
+        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+            return a.vardas < b.vardas;
+        });
     }
+    else if (laikin == 3) {
+        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+            return a.pavarde < b.pavarde;
+        });
+    }
+    else if (laikin == 4) {
+        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+            return a.galutinis > b.galutinis;
+        });
+    }
+    else if (laikin == 5) {
+        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+            return a.med > b.med;
+        });
+    }    
 }
 
-void spausfail(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
+void spausfail(vector<stud> &S)
 {
     ofstream out("isvestis.txt");
     out << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     out<< "----------------------------------------------------------------"<<endl;
     for (size_t i = 0; i < S.size(); i++)
     {
-        out << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << galutinis[i] << fixed << setprecision(2) << med[i] << endl;
+        out << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
     }
     out.close();
 }
 
-void spausdinti(vector<stud> &S, vector<double> &galutinis, vector<double> &med)
+void spausdinti(vector<stud> &S)
 {
     cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)
     {
-        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << galutinis[i] << fixed << setprecision(2) << med[i] << endl;
+        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
     }
-}
-
-int vektoriai(int TEMP)
-{
-    int n, m;
-    vector<stud> S;
-    vector<int> C; // dvimatis vektorius, jam priskirsiu daugiau vietos
-    vector<int> sum;
-    if (TEMP != 4)
-    {
-        cout << "Kiek studentu turite?: ";
-        cin >> n;
-        if (n == 0)
-        {
-            cout << "Tai ka jus cia veikiate?" << endl;
-            return 1; // kad programa is karto neuzsidarytu
-        }
-        cout << "Po kiek namu darbu pazymiu noresite suvesti studentams?: ";
-        cin >> m;
-        if (m == 0)
-            cout << "Bus isvedamas vidurkis tik is egzamino (egzamino rezultatas = vidurkis). Mediana neskaiciuojama." << endl;
-        S.resize(n);
-        C.resize(n * m); // nedarau vektoriu vektoriaus, nes toks vietos priskyrimas paprasciau suprantamas
-        sum.resize(n);
-    }
-
-    if (TEMP == 1)
-        vektoriaiRanka(S, n, m, C, sum);
-    else if (TEMP == 2)
-        pusRandVek(S, n, m, C, sum);
-    else if (TEMP == 4)
-        skaityk(S, C, sum,m);
-    else
-    {
-        if (TEMP != 3)
-            cout << "Pasirinkote klaidingai, aktyvuosime visu duomenu generavima..." << endl;
-        visRandVek(S, n, m, C, sum);
-    }
-    vector<double> galutinis;
-    vidurk(S, m, sum, galutinis);
-    vector<double> med;
-    if (m != 0)
-        median(C, m, med, S);
-    cout<<"Kaip noresite surikiuoti duomenis?:"<<endl;
-    cout<<"1 - nerikiuoti"<<endl;
-    cout<<"2 - pagal varda"<<endl;
-    cout<<"3 - pagal pavarde"<<endl;
-    cout<<"4 - pagal Vid galutini rezultata"<<endl;
-    cout<<"5 - pagal Med galutini rezultata"<<endl;
-    int laikin;
-    cin>>laikin;
-    if(laikin>5||cin.fail()) 
-    {
-        cout<<"Pasirinkote klaidingai, duomenu nerikiuosime"<<endl;
-        laikin=1;
-    }
-    rikiuoti(laikin, S, galutinis, med);
-    if(TEMP!=4)spausdinti(S, galutinis, med);
-    else spausfail(S, galutinis, med);
-    S.clear();
-    C.clear();
-    sum.clear();
-    galutinis.clear();
-    med.clear();
-    return 1;
 }

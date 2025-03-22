@@ -48,10 +48,10 @@ int randominis()
     return distrib(gen);
 }
 
-bool arskaicius(string a) // tikrina ar ivestas string yra pazymys
+bool arskaicius(string a) // tikrina ar ivestas string yra pazymys (tikrinimas galbut neteisingas teoriskai, bet atitinka reikalavimus)
 {
     if (a.length() >= 2)
-        return false; // jei ivestas pazymys sudarytas is 2 ar daugiau skaitmenu, neleisti ivesti
+        return false; // jei ivestas pazymys sudarytas is 2 ar daugiau skaitmenu, neleisti ivesti (10ukus apdoroju atskirai)
     if (a >= "0" && a <= "9")
         return true; // tikrinam ar charas yra numeris
     else

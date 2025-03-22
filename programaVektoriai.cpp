@@ -276,18 +276,13 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
             }
             else if (simbolis == '\n') // reikia atskirti kad simbolis yra \n
             {
+                if(zodis.back()=='\n')zodis.pop_back();//programa pries tai neveike nes zodis turejo \n gale
                 if(max<m) max=m;//tikriname tik viena karta, vietoj kaskart kai m dideja.
-                if (arskaicius(zodis) || zodis == "10") // skaiciaus ivedimas is string i int
+                if (arskaicius(zodis)==true || zodis == "10") // skaiciaus ivedimas is string i int
                 {
-                    int z = 0;
                     if (zodis != "10")
                     {
-                        for (char laikinas : zodis)
-                        {
-                            if (laikinas >= '0' && laikinas <= '9')
-                                z = z * 10 + (laikinas - '0');
-                        }
-                        S[i].egzrez = z;
+                        S[i].egzrez = stoi(zodis);
                     }
                     else
                     {
@@ -295,7 +290,7 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
                     }
                 }
                 zodis = "";
-                temp = 0;
+                temp = 0;//parodome, kad kita elementa irasytu i s.vardas
             }
         }
         else
@@ -340,7 +335,6 @@ void vidurk(vector<stud> &S, int m, vector<int> &sum)
         else
         {
             double vid = sum[i] * 1.0 / m;
-            cout<<S[i].egzrez<<endl;
             S[i].galutinis=(vid * 0.4 + S[i].egzrez * 0.6);
         }
     }

@@ -276,7 +276,7 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
             }
             else if (simbolis == '\n') // reikia atskirti kad simbolis yra \n
             {
-                if(zodis.back()=='\n')zodis.pop_back();//programa pries tai neveike nes zodis turejo \n gale
+                zodis.pop_back();//programa pries tai neveike nes zodis turejo \n gale
                 if(max<m) max=m;//tikriname tik viena karta, vietoj kaskart kai m dideja.
                 if (arskaicius(zodis)==true || zodis == "10") // skaiciaus ivedimas is string i int
                 {
@@ -290,7 +290,7 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
                     }
                 }
                 zodis = "";
-                temp = 0;//parodome, kad kita elementa irasytu i s.vardas
+                temp = 0;//parodome, kad kita elementa irasytu i s.vardas  
             }
         }
         else
@@ -304,12 +304,7 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
             int z = 0;
             if (zodis != "10")
             {
-                for (char laikinas : zodis)
-                {
-                    if (laikinas >= '0' && laikinas <= '9')
-                        z = z * 10 + (laikinas - '0');
-                }
-                S[i].egzrez = z;
+                S[i].egzrez = stoi(zodis);
             }
             else
             {
@@ -385,6 +380,38 @@ void rikiuoti(int laikin, vector<stud> &S)
 void spausfail(vector<stud> &S)
 {
     ofstream out("isvestis.txt");
+
+    //isvesties faila iskart atidarome default txt failu narsykleje
+    //tikrinam ar programa nepaleidziama per wsl
+    bool isWSL = false;
+    ifstream versionFile("/proc/version");
+    string version;
+    if (versionFile)
+    {
+        getline(versionFile, version);
+        if (version.find("Microsoft") != string::npos || version.find("WSL") != string::npos)
+        {
+            isWSL = true;
+        }
+    }
+
+    //atidarome faila
+    if (isWSL)
+    {
+        system("explorer.exe isvestis.txt");  //su wsl
+    }
+    else
+    {
+        #ifdef _WIN32
+            system("start isvestis.txt");  // Windows
+        #elif __APPLE__
+            system("open isvestis.txt");   // macOS
+        #elif __linux__
+            system("xdg-open isvestis.txt"); // Linux
+        #else
+            cout << "System OS not found" << endl;
+        #endif
+    }
     out << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     out<< "----------------------------------------------------------------"<<endl;
     for (size_t i = 0; i < S.size(); i++)

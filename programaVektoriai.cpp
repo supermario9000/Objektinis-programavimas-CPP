@@ -191,14 +191,17 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
 void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
 {
     cout << "Galite rinktis is siu failu:" << endl;
-    string path = ".."; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
+    string path = "."; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
     vector<string> fileList;
-    try {// tikriname ar egzistuoja bent kokie failai
+    try 
+    {// tikriname ar egzistuoja bent kokie failai
         txtfailai(path, fileList);
         if (fileList.empty()) {
             throw std::runtime_error("Nerasta .txt failu!");
         }
-    } catch (const std::exception &e) {
+    } 
+    catch (const std::exception &e) 
+    {
         std::cerr << "Klaida: " << e.what() << endl;
         exit(1); // nustoja veikti programa jei failu nerasta.
     }
@@ -207,13 +210,12 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
     {
         cout << "Iveskite failo, kuri norite pasirinkti, numeri: ";
         cin >> tem;
-
         if (cin.fail()) // jei ivesti blogi duomenys
-        {
+        { //cia exeptions kaip ir handlinama be try/catch metodo, tad nieko nekeisiu
             cin.clear();
             cin.ignore(1000, '\n'); // ignoruoja enter
             cout << "Neteisinga ivestis, bandykite dar karta!" << endl;
-            continue;
+            continue;//ciklas pasikartoja iki kol ivesti duomenys atitinka pasirinkimo logika
         }
         if (tem >= 1 && tem <= (int)fileList.size())
         {

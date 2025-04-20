@@ -50,7 +50,7 @@ int vektoriai(int TEMP)
     cin>>laikin;
     if(laikin>5||cin.fail()) 
     {
-        cout<<"Pasirinkote klaidingai, duomenu nerikiuosime"<<endl;
+        cout<<"Pasirinkote klaidingai, duomenys nebus rikiuojami"<<endl;
         laikin=1;
     }
     rikiuoti(laikin, S);
@@ -59,5 +59,5 @@ int vektoriai(int TEMP)
     S.clear();
     C.clear();
     sum.clear();
-    return 1;
+    return 0; //grazinu 0, nes neleidzia nieko negrazinti (veikia ir su kitais vienetais)
 }

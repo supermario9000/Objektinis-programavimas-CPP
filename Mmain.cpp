@@ -1,5 +1,4 @@
 #include "mylib.h"
-#include "structs.h"
 #include "programaMasyvai.cpp"
 
 int masyvai(int TEMP)

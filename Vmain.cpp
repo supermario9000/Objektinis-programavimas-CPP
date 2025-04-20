@@ -1,4 +1,5 @@
 #include "mylib.h"
+#include "structs.h"
 #include "programaVektoriai.cpp"
 
 int vektoriai(int TEMP)

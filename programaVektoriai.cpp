@@ -25,71 +25,57 @@ void vektoriaiRanka(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &
         sum[i] = 0;
         for (int j = 0; j < m; j++)
         {
+            cout << "Iveskite " << j + 1 << " namu darbu pazymi:" << endl;
             cin >> S[i].ndpaz;
-            if (arskaicius(S[i].ndpaz) || S[i].ndpaz == "10")
-            {
-                int z = 0;
-                if (S[i].ndpaz != "10")
-                {
-                    for (char laikinas : S[i].ndpaz)
-                    {
-                        if (laikinas >= '0' && laikinas <= '9')
-                            z = z * 10 + (laikinas - '0');
-                    }
-                    C[i * m + j] = z;
-                }
-                else
-                {
-                    C[i * m + j] = 10;
-                }
-                sum[i] += C[i * m + j];
+            try {
+                int pazymys = stoi(S[i].ndpaz);  // throw jei ivestis neskaicius
+                if (pazymys < 0 || pazymys > 10)
+                    throw std::out_of_range("Leistinas pazymys nuo 0 iki 10!");
+
+                C[i * m + j] = pazymys;
+                sum[i] += pazymys;
             }
-            else
-            {
-                cout << "Ivedete klaidingus duomenis, ar norite baigti namu darbu pazymiu ivedima?[y/n]: ";
-                string temp;
-                cin >> temp;
-                if (temp == "y")
-                    break;
-                else
-                {
-                    cout << "Galite testi ivedima" << endl;
-                    j--; // jei blogai ivede gali sugrizti
-                }
+            catch (const std::invalid_argument&) {
+                cout << "Netinkama ivestis. Jei norite baigti studento pazymiu ivedima, iveskite 'n'; Jei norite testi, iveskite bet koki kita simboli:" << endl;
+                char trol;//kontrolinis ivedimas
+                cin>>trol;
+                if (trol == 'n')
+                    break; // baigti ivedima
+                j--; //bandyti is naujo
+            }
+            catch (const std::out_of_range&) {
+                cout << "Ivestas pazymys per didelis arba per mazas! Leidziama: 0-10." << endl;
+                cout<<"Jei norite testi, iveskite 'y', o jei norite baigti ivedima, iveskite 'n':"<<endl;
+                char trol;//kontrolinis ivedimas
+                cin>>trol;
+                if (trol == 'n')
+                    break; // baigti ivedima
+                j--; //bandyt is naujo
             }
         }
 
         // Egzamino rezultato ivedimas
-        cout << "Iveskite studento egzamino rezultata:" << endl;
-        string egzrez;
-        cin >> egzrez;
         while (true)
         {
-            if (arskaicius(egzrez) || egzrez == "10")
-            {
-                int z = 0;
-                if (egzrez != "10")
-                {
-                    for (char laikinas : egzrez)
-                    {
-                        if (laikinas >= '0' && laikinas <= '9')
-                            z = z * 10 + (laikinas - '0');
-                    }
-                    S[i].egzrez = z;
-                }
-                else
-                {
-                    S[i].egzrez = 10;
-                }
+            string input;
+            cout << "Iveskite studento egzamino rezultata: ";
+            cin >> input;
+
+            try {
+                int egz = stoi(input);
+                if (egz < 0 || egz > 10)
+                    throw std::out_of_range("Egzamino rezultatas turi buti tarp 0 ir 10!");
+                S[i].egzrez = egz;
                 break;
             }
-            else
-            {
-                cout << "Ivedete neteisingo formato skaiciu, bandykite is naujo:" << endl;
-                cin >> egzrez;
+            catch (const std::invalid_argument&) {
+                cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
+            }
+            catch (const std::out_of_range&) {
+                cout << "Egzamino rezultatas per didelis arba per mazas! Leidziama: 0-10." << endl;
             }
         }
-        i++;
+        i++;//loopas kartojasi kol studentai ivesti visi
     }
 }
 
@@ -197,10 +183,10 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
     {// tikriname ar egzistuoja bent kokie failai
         txtfailai(path, fileList);
         if (fileList.empty()) {
-            throw std::runtime_error("Nerasta .txt failu!");
+            throw runtime_error("Nerasta .txt failu!");
         }
     } 
-    catch (const std::exception &e) 
+    catch (const exception &e) 
     {
         std::cerr << "Klaida: " << e.what() << endl;
         exit(1); // nustoja veikti programa jei failu nerasta.

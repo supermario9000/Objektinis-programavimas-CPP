@@ -191,9 +191,17 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
 void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
 {
     cout << "Galite rinktis is siu failu:" << endl;
-    string path = "."; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
+    string path = ".."; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
     vector<string> fileList;
-    txtfailai(path, fileList);
+    try {// tikriname ar egzistuoja bent kokie failai
+        txtfailai(path, fileList);
+        if (fileList.empty()) {
+            throw std::runtime_error("Nerasta .txt failu!");
+        }
+    } catch (const std::exception &e) {
+        std::cerr << "Klaida: " << e.what() << endl;
+        exit(1); // nustoja veikti programa jei failu nerasta.
+    }
     int tem;
     while (true)
     {

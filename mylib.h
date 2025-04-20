@@ -29,13 +29,6 @@ using std::vector;
 using std::ifstream;
 using std::ofstream;
 
-struct stud
-{
-    string vardas, pavarde, ndpaz; // ndpaz saugau kaip string, kad galima butu patogiai nutraukti cikla
-    int egzrez;
-    double galutinis, med;
-};
-
 // bendrai naudojamos funkcijos
 // saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom
 string Vardas[11] = {"Tomas", "Rokas", "Teofilija", "Remigijus", "Sigmute", "Tautvile", "Ona", "Jonas", "Stasys", "Marijus", "Arvydas"};

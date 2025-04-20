@@ -1,4 +1,5 @@
 #include "mylib.h"
+#include "structs.h"
 
 // Sis kodas gan panasus i masyvu koda, bet as taip supratau, kad sitaip turi gautis
 void vektoriaiRanka(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)

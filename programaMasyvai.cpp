@@ -1,4 +1,5 @@
 #include "mylib.h"
+#include "structs.h"
 
 void masyvaiRanka(stud S[], int n, int m, int C[], int sum[])
 {

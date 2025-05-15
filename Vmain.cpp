@@ -10,6 +10,8 @@ int vektoriai(int TEMP)
         pusRandVek(S);
     else if (TEMP == 4)
         skaityk(S);
+    else if (TEMP == 5)
+        generuotif();//failu generavimas, kuriam nereikalingas jokio studento ivedimas
     else
     {
         if (TEMP != 3)
@@ -31,9 +33,12 @@ int vektoriai(int TEMP)
         cout<<"Pasirinkote klaidingai, duomenys nebus rikiuojami"<<endl;
         laikin=1;
     }
-    rikiuoti(laikin, S);
-    if(TEMP!=4)spausdinti(S);
-    else spausfail(S);
+    if (TEMP!=5)
+    {
+        rikiuoti(laikin, S);
+        if(TEMP!=4)spausdinti(S);
+        else spausfail(S);
+    }
     S.clear();
     return 0; //kazka grazinu, nes reikia kazka grazinti. Manau su 0 bus maziausia problemu.
 }

@@ -430,3 +430,39 @@ void spausdinti(vector<stud> &S)
         cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
     }
 }
+
+void generuotif()
+{
+    cout<<"Irasykite, kaip norite pavadinti sugeneruota faila (be .txt): ";
+    string failas;
+    cin>>failas;
+    ofstream out(failas + ".txt");
+    if (!out)
+    {
+        cout << "Nepavyko atidaryti failo!" << endl;
+        return;
+    }
+    cout<<"Kiek studentu norite sugeneruoti? ";
+    int n;
+    cin>>n;
+    cout<<"Kiek namu darbu pazymiu norite sugeneruoti? ";
+    int m;
+    cin>>m;
+    out << left << setw(25) << "Vardas"<< left << setw(25) << "Pavarde";
+    for(int i=0; i<m; i++)
+    {
+        out << right << setw(15) << ("ND" + to_string(i + 1)); // naudoju to_string, kad nebutu klaidu su setw
+    }
+    out << right << setw(15) << "Egz." << endl;
+    for (int i = 0; i < n; i++) 
+    {
+        out << left << setw(25) << ("Vardas" + to_string(i + 1))<< left << setw(25) << ("Pavarde" + to_string(i + 1));
+        for (int j = 0; j < m; j++) 
+        {
+            out << right << setw(15) << randominis();
+        }
+        out << right << setw(15) << randominis() << endl;
+    }
+    out.close();
+    cout << "Sugeneruotas failas: " << failas << ".txt" << endl;
+}

@@ -444,10 +444,32 @@ void generuotif()
     }
     cout<<"Kiek studentu norite sugeneruoti? ";
     int n;
-    cin>>n;
+    while (true)
+    {
+        cin >> n;
+        if (cin.fail() || n <= 0) // tikriname ar ivestas skaicius yra teigiamas
+        {
+            cin.clear();
+            cin.ignore(1000, '\n'); // ignoruoja enter
+            cout << "Neteisinga ivestis, bandykite dar karta!" << endl;
+            continue; // ciklas pasikartoja iki kol ivesti duomenys atitinka pasirinkimo logika
+        }
+        else break; // jei ivestas teigiamas skaicius, nutraukiame cikla
+    }
     cout<<"Kiek namu darbu pazymiu norite sugeneruoti? ";
     int m;
-    cin>>m;
+    while (true)
+    {
+        cin >> m;
+        if (cin.fail() || m <= 0) // tikriname ar ivestas skaicius yra teigiamas
+        {
+            cin.clear();
+            cin.ignore(1000, '\n'); // ignoruoja enter
+            cout << "Neteisinga ivestis, bandykite dar karta!" << endl;
+            continue; // ciklas pasikartoja iki kol ivesti duomenys atitinka pasirinkimo logika
+        }
+        else break; // jei ivestas teigiamas skaicius, nutraukiame cikla
+    }
     out << left << setw(25) << "Vardas"<< left << setw(25) << "Pavarde";
     for(int i=0; i<m; i++)
     {

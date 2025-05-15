@@ -18,23 +18,23 @@ int vektoriai(int TEMP)
             cout << "Pasirinkote klaidingai, aktyvuosime visu duomenu generavima..." << endl;
         visRandVek(S);
     }
-    vidurk(S);
-    median(S);
-    cout<<"Kaip noresite surikiuoti duomenis?:"<<endl;
-    cout<<"1 - nerikiuoti"<<endl;
-    cout<<"2 - pagal varda"<<endl;
-    cout<<"3 - pagal pavarde"<<endl;
-    cout<<"4 - pagal Vid galutini rezultata"<<endl;
-    cout<<"5 - pagal Med galutini rezultata"<<endl;
-    int laikin;
-    cin>>laikin;
-    if(laikin>5||cin.fail())
+    if (TEMP!=5) //jei nepasirinktas failu generavimas, programa vykdoma kaip iprasta
     {
-        cout<<"Pasirinkote klaidingai, duomenys nebus rikiuojami"<<endl;
-        laikin=1;
-    }
-    if (TEMP!=5)
-    {
+        vidurk(S);
+        median(S);
+        cout<<"Kaip noresite surikiuoti duomenis?:"<<endl;
+        cout<<"1 - nerikiuoti"<<endl;
+        cout<<"2 - pagal varda"<<endl;
+        cout<<"3 - pagal pavarde"<<endl;
+        cout<<"4 - pagal Vid galutini rezultata"<<endl;
+        cout<<"5 - pagal Med galutini rezultata"<<endl;
+        int laikin;
+        cin>>laikin;
+        if(laikin>5||cin.fail())
+        {
+            cout<<"Pasirinkote klaidingai, duomenys nebus rikiuojami"<<endl;
+            laikin=1;
+        }
         rikiuoti(laikin, S);
         if(TEMP!=4)spausdinti(S);
         else spausfail(S);

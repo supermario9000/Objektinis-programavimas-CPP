@@ -1,128 +1,123 @@
 #include "mylib.h"
 #include "structs.h"
 
-// Sis kodas gan panasus i masyvu koda, bet as taip supratau, kad sitaip turi gautis
-void vektoriaiRanka(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
+void vektoriaiRanka(vector<stud> &S)
 {
     int i = 0;
-    cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-    cin >> S[i].vardas;
-    while (S[i].vardas != "n" && i < n)
+    while (true)
     {
-        if (i > 0)
-        {
-            cout << "Iveskite kito studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-            cin >> S[i].vardas;
-        }
+        S.push_back(stud()); // perejimas i kita  eilute, vietos alokavimas
+        cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
+        cin >> S[i].vardas;
         if (S[i].vardas == "n")
-            break;
+            {
+                S.pop_back(); // jei ivestas 'n', istriname paskutini studento objekta
+                break;
+            }
         cout << "Iveskite studento pavarde:" << endl;
         cin >> S[i].pavarde;
-        if (m != 0)
-        {
-            cout << "Iveskite studento namu darbu pazymius, po kiekvieno spauskite enter, jei studentas negavo visu pazymiu, ivedus visus iveskite n:" << endl;
-        }
-        sum[i] = 0;
-        for (int j = 0; j < m; j++)
-        {
-            cout << "Iveskite " << j + 1 << " namu darbu pazymi:" << endl;
-            cin >> S[i].ndpaz;
-            try {
-                int pazymys = stoi(S[i].ndpaz);  // throw jei ivestis neskaicius
-                if (pazymys < 0 || pazymys > 10)
-                    throw std::out_of_range("Leistinas pazymys nuo 0 iki 10!");
+        cout << "Iveskite studento namu darbu pazymius, po kiekvieno spauskite enter, jei studentas negavo visu pazymiu, ivedus visus iveskite n:" << endl;
+        int j=0;
+        string input;
+        //pazymiu ivedimas
+        while (true) {
+            cout << "Iveskite studento " << j + 1 << " namu darbu pazymi (arba 'n', jei norite baigti pazymiu ivedima): ";
+            cin >> input;
 
-                C[i * m + j] = pazymys;
-                sum[i] += pazymys;
+            if (input == "n")
+                break;
+
+            try {
+                int pazymys = stoi(input);
+                if (!arpazymys(pazymys)) {
+                    throw std::out_of_range("Pazymys turi buti tarp 0 ir 10!");
+                }
+                S[i].pazymiai.push_back(pazymys);
+                cout << pazymys << endl;
+                j++;
             }
             catch (const std::invalid_argument&) {
-                cout << "Netinkama ivestis. Jei norite baigti studento pazymiu ivedima, iveskite 'n'; Jei norite testi, iveskite bet koki kita simboli:" << endl;
-                char trol;//kontrolinis ivedimas
-                cin>>trol;
-                if (trol == 'n')
-                    break; // baigti ivedima
-                j--; //bandyti is naujo
+                cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
             }
-            catch (const std::out_of_range&) {
-                cout << "Ivestas pazymys per didelis arba per mazas! Leidziama: 0-10." << endl;
-                cout<<"Jei norite testi, iveskite 'y', o jei norite baigti ivedima, iveskite 'n':"<<endl;
-                char trol;//kontrolinis ivedimas
-                cin>>trol;
-                if (trol == 'n')
-                    break; // baigti ivedima
-                j--; //bandyt is naujo
+            catch (const std::out_of_range& e) {
+                cout << e.what() << endl;
             }
         }
 
         // Egzamino rezultato ivedimas
         while (true)
         {
-            string input;
             cout << "Iveskite studento egzamino rezultata: ";
             cin >> input;
-
             try {
-                int egz = stoi(input);
-                if (egz < 0 || egz > 10)
+                if (arpazymys(stoi(input)) == false) //input deklaruotas pries pazymiu ivedima
                     throw std::out_of_range("Egzamino rezultatas turi buti tarp 0 ir 10!");
-                S[i].egzrez = egz;
+                S[i].egzrez = stoi(input);
                 break;
             }
             catch (const std::invalid_argument&) {
                 cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
             }
-            catch (const std::out_of_range&) {
-                cout << "Egzamino rezultatas per didelis arba per mazas! Leidziama: 0-10." << endl;
+            catch (const std::out_of_range& e) {
+                cout << e.what() << endl;
             }
+            input = "";//isvalome input, kad nebutu ivesta neteisinga ivestis ir nesikartotu nuolat
         }
-        i++;//loopas kartojasi kol studentai ivesti visi
+        i++;//loopas kartojasi kol neparasoma 'n' vedant varda
     }
 }
 
-void pusRandVek(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
+void pusRandVek(vector<stud> &S)
 {
-    int i = 0;
-    cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-    cin >> S[i].vardas;
-    for (int i = 0; i < n; i++)
-    {
-        if (i != 0)
-        {
-            cout << "Iveskite kito studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-            cin >> S[i].vardas;
-        }
-        if (S[i].vardas == "n")
-            break;
+    int m;
+    cout<<"Iveskite namu darbu pazymiu skaiciu:";
+    cin>>m;
 
+    int i = 0;
+    while (true)
+    {
+        S.push_back(stud());
+        cout << "Iveskite kito studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
+        cin >> S[i].vardas;
+        if (S[i].vardas == "n")
+        {
+            S.pop_back();
+            break;
+        }
         cout << "Iveskite studento pavarde: ";
         cin >> S[i].pavarde;
 
         cout << "Sugeneruoti namu darbu pazymiai: ";
         for (int j = 0; j < m; j++)
         {
-            C[i * m + j] = randominis();
-            cout << C[i * m + j] << " ";
-            sum[i] += C[i * m + j];
+            S[i].pazymiai.push_back(randominis());
+            cout << S[i].pazymiai[j] << " ";
         }
 
-        cout << endl
-             << "Sugeneruotas egzamino rezultato pazymys: ";
+        cout << endl << "Sugeneruotas egzamino rezultato pazymys: ";
         S[i].egzrez = randominis();
         cout << S[i].egzrez << endl;
+        i++;
     }
 }
 
-void visRandVek(vector<stud> &S, int n, int m, vector<int> &C, vector<int> &sum)
+void visRandVek(vector<stud> &S)
 {
+    int n,m;
+    cout<<"Iveskite studentu skaiciu:";
+    cin>>n;
+    cout<<"Iveskite namu darbu pazymiu skaiciu:";
+    cin>>m;
+
     for (int i = 0; i < n; i++)
     {
+        S.push_back(stud()); // alokuojama vieta naujam studentui
         S[i].vardas = Vardas[randominis()];
         S[i].pavarde = Pavarde[randominis()];
 
         for (int j = 0; j < m; j++)
         {
-            C[i * m + j] = randominis();
-            sum[i] += C[i * m + j];
+            S[i].pazymiai.push_back(randominis());
         }
         S[i].egzrez = randominis();
     }
@@ -144,7 +139,6 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
     {
         fileList.push_back(findFileData.cFileName);
         i++; // iskart indeksuojam failus
-        cout << i << " - " << findFileData.cFileName << endl;
     } while (FindNextFileA(hFind, &findFileData) != 0);
 
     FindClose(hFind);
@@ -165,7 +159,6 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
         if (filename.size() > 4 && filename.substr(filename.size() - 4) == ".txt")
         {
             i++;
-            cout << i << " - " << filename << endl;
             fileList.push_back(filename);
         }
     }
@@ -174,11 +167,11 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
 #endif
 }
 
-void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
+void skaityk(vector<stud> &S)
 {
-    cout << "Galite rinktis is siu failu:" << endl;
     string path = "."; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
     vector<string> fileList;
+    vector<string> patikrList;
     try 
     {// tikriname ar egzistuoja bent kokie failai
         txtfailai(path, fileList);
@@ -194,6 +187,11 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
     int tem;
     while (true)
     {
+        cout << "Galite rinktis is siu failu:" << endl;
+        for(int i=0; i<fileList.size(); i++)
+        {
+            cout << i+1 << " - " << fileList[i] << endl;
+        }
         cout << "Iveskite failo, kuri norite pasirinkti, numeri: ";
         cin >> tem;
         if (cin.fail()) // jei ivesti blogi duomenys
@@ -205,35 +203,45 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
         }
         if (tem >= 1 && tem <= (int)fileList.size())
         {
-            cout << "Pasirinkote: " << fileList[tem - 1] << endl;
-            break;
+            txtfailai(path, patikrList); //tikriname ar failai nebuvo istrinti ar pakeisti pries pasirenkant
+            try {
+                if (fileList[tem-1]!= patikrList[tem-1]) {
+                    throw runtime_error("Failas buvo pakeistas arba istrintas!");
+                }
+                cout << "Pasirinkote: " << fileList[tem - 1] << endl;
+                break;
+            }
+            catch (const exception &e) {
+                cerr << "Klaida: " << e.what() << endl; 
+            }
+            cout<<"Failai bus nuskaitomi is naujo!"<<endl;
+            fileList.clear(); // istriname failu sarasa, kad nebutu indeksavimo klaidu
+            txtfailai(path, fileList); // jei failas pakeistas programa is naujo patikrina kokie failai egzistuoja
         }
         else
             cout << "Blogas pasirinkimas, bandykite is naujo!" << endl;
+        patikrList.clear();
     }
     // baigta failo pasirinkimo dalis, zemiau pats duomenu nuskaitymas
     /*===============================================================*/
     ifstream in(fileList[tem - 1]);
     string pavadinimas;
-    getline(in, pavadinimas); // Praleidziame pirmaja eilute
+    getline(in, pavadinimas); // Praleidziame pirmaja eilute (turiu itarima, kad cia gali buti data leakas, bet nesu tikras)
 
     char simbolis;
     string zodis = ""; // tuscias zodzis, kuris sukaups visa varda ir irasys ji i struktura
     int temp = 0;      // integeris, padedantis atskirti kintamuju ivedima.
     int i = -1;
-    int max=-999;
     while (in.get(simbolis))
     {
         if (simbolis == ' ' || simbolis == '\n' || simbolis == '\t')
         {
             if (zodis.empty())
                 continue; // ignoruojam kelis tarpus ar tabs is eiles
-            if (temp == 0)
+            else if (temp == 0)
             {
                 S.push_back(stud()); // perejimas i kita  eilute, vietos alokavimas
-                sum.push_back(0);
                 i++;
-                m=0;//0 pazymiu is pradziu kiekvienam studentui
 
                 S[i].vardas = zodis;
                 zodis = "";
@@ -247,43 +255,32 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
             }
             else if (temp >= 2 && simbolis != '\n')
             {
-                S[i].ndpaz = zodis;
-                zodis = "";
-                if (arskaicius(S[i].ndpaz) || S[i].ndpaz == "10") // skaiciaus ivedimas is string i int
+                if(arskaicius(zodis)==true)// skaiciaus ivedimas is string i int
                 {
-                    int z = 0;
-                    if (S[i].ndpaz != "10")
+                    if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
-                        for (char laikinas : S[i].ndpaz)
-                        {
-                            if (laikinas >= '0' && laikinas <= '9')
-                                z = z * 10 + (laikinas - '0');
-                        }
-                        C.push_back(z); // pakeiciau nuo ivedimo ranka, nes ten ne iki galo igyvendinamas dinamiskumas
-                        sum[i] += z;
+                        S[i].pazymiai.push_back(stoi(zodis));
+                        cout<<"Pazymys: "<<stoi(zodis)<<endl;
                     }
                     else
                     {
-                        C.push_back(10);
-                        sum[i] += 10;
+                        cout << "Klaida faile: Pazymys turi buti tarp 0 ir 10!" << endl;
                     }
-                    m++;
                 }
-                S[i].ndpaz.clear();
+                zodis = "";
             }
             else if (simbolis == '\n') // reikia atskirti kad simbolis yra \n
             {
                 zodis.pop_back();//programa pries tai neveike nes zodis turejo \n gale
-                if(max<m) max=m;//tikriname tik viena karta, vietoj kaskart kai m dideja.
-                if (arskaicius(zodis)==true || zodis == "10") // skaiciaus ivedimas is string i int
+                if (arskaicius(zodis)==true) // skaiciaus ivedimas is string i int
                 {
-                    if (zodis != "10")
+                    if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
                         S[i].egzrez = stoi(zodis);
                     }
                     else
                     {
-                        S[i].egzrez = 10;
+                        cout << "Klaida: Pazymys turi buti tarp 0 ir 10!" << endl;
                     }
                 }
                 zodis = "";
@@ -298,54 +295,61 @@ void skaityk(vector<stud> &S, vector<int> &C, vector<int> &sum, int &m)
     {
         if (arskaicius(zodis) || zodis == "10") // skaiciaus ivedimas is string i int
         {
-            int z = 0;
-            if (zodis != "10")
+            if(arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
             {
                 S[i].egzrez = stoi(zodis);
             }
             else
             {
-                S[i].egzrez = 10;
+                cout << "Klaida faile: Pazymys turi buti tarp 0 ir 10!" << endl;
             }
         }
     }
-    //kiekvienam studentui turetu but irasyta po vienodai pazymiu, tad taip uztikrinu kitu funkciju veiksnuma
-    m=max;
     // duomenu nuskaitymo is failo pabaiga || NUSKAITYMAS VEIKIA, WOOHOO!!!
     in.close();
     fileList.clear();
 }
 
-void vidurk(vector<stud> &S, int m, vector<int> &sum)
+void vidurk(vector<stud> &S)
 {
     for (size_t i = 0; i < S.size(); i++) // dinamiskumas
     {
         if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
             S[i].galutinis=10;
-        else if (m == 0)
-            S[i].galutinis=S[i].egzrez;
-        else
+        else 
         {
-            double vid = sum[i] * 1.0 / m;
-            S[i].galutinis=(vid * 0.4 + S[i].egzrez * 0.6);
+            int sum=0;
+            if (S[i].pazymiai.empty())S[i].galutinis=S[i].egzrez;
+            else{
+                for(int j=0; j<S[i].pazymiai.size();j++)
+                {
+                    sum+=S[i].pazymiai[j];
+                }
+                int m = S[i].pazymiai.size();
+                double vid = sum * 1.0 / m * 1.0;
+                S[i].galutinis=(vid * 0.4 + S[i].egzrez * 0.6);
+            }
         }
     }
 }
 
-void median(vector<int> &C, int m, vector<stud> &S)
+void median(vector<stud> &S)
 {
     for (size_t i = 0; i < S.size(); i++)
     {
-        if (i == S.size() - 1)
-            sort(C.begin() + i * m, C.end()); // kad nesikreiptu i atminti, kuri neegzistuoja
+        if (S[i].pazymiai.empty()) S[i].med = S[i].egzrez;
         else
-            sort(C.begin() + i * m, C.begin() + (i + 1) * m); // Pataisyta rikiavimo funkcija
-        if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
-            S[i].med=10; // pasirasau sau 10
-        else if (m % 2 == 0)
-            S[i].med=(C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0 * 0.4 + S[i].egzrez * 0.6; // pataisyti skaiciavimai
-        else
-            S[i].med=C[i * m + m / 2] * 0.4 + S[i].egzrez * 0.6;
+        {
+            sort(S[i].pazymiai.begin(), S[i].pazymiai.end());
+            int m = S[i].pazymiai.size();
+            double median;
+
+            if (m % 2 == 0) median = (S[i].pazymiai[m/2 - 1] + S[i].pazymiai[m/2]) / 2.0;
+            else median = S[i].pazymiai[m/2];
+
+            if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys") S[i].med = 10;
+            else S[i].med = median * 0.4 + S[i].egzrez * 0.6;
+        }
     }
 }
 
@@ -353,22 +357,22 @@ void rikiuoti(int laikin, vector<stud> &S)
 {
     if(laikin==1)return;
     if (laikin == 2) { //pamazinau algoritmo sudetinguma, is O n^2 i O logn
-        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
             return a.vardas < b.vardas;
         });
     }
     else if (laikin == 3) {
-        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
             return a.pavarde < b.pavarde;
         });
     }
     else if (laikin == 4) {
-        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
             return a.galutinis > b.galutinis;
         });
     }
     else if (laikin == 5) {
-        std::sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
+        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
             return a.med > b.med;
         });
     }    

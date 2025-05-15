@@ -4,84 +4,58 @@
 void masyvaiRanka(stud S[], int n, int m, int C[], int sum[])
 {
     int i = 0;
-    cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-    cin >> S[i].vardas;                  // reikia saugoti vector tipo atmintyje, nuskaitome strukturoje
-    while (S[i].vardas != "n" && i != n) // kol nevirsytas ivedimu limitas arba nenutrauktas ciklas
+    while (true)
     {
-        if (i > 0)
-        {
-            cout << "Iveskite kito studento varda (arba n, jei ivedete visus studentu duomenis):" << endl;
-            cin >> S[i].vardas; // reikia saugoti vector tipo atmintyje, nuskaitome strukturoje
-        }
+        cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
+        cin >> S[i].vardas;
         if (S[i].vardas == "n")
-            break;
-        cout << "Iveskite studento pavarde" << endl;
-        cin >> S[i].pavarde; // reikia saugoti vector tipo atmintyje, nuskaitome strukturoje
-        if (m != 0)
-            cout << "Iveskite studento namu darbu pazymius, po kiekvieno spauskite enter, jei studentas negavo visu pazymiu, ivedus visus iveskite n:" << endl; // neisvedama eilute jei studentams nebuvo rasomi namu darbu pazymiai
-        sum[i] = 0;
-        for (int j = 0; j < m; j++) // nereikia loop su i kintamuoju, nes tai tvarko while loopas
-        {
-            cin >> S[i].ndpaz;
-            if (arskaicius(S[i].ndpaz) == true || S[i].ndpaz == "10") // jei skaicius ivestas teisingai, jis ivedamas i pazymiu masyva
             {
-                int z = 0;
-                if (S[i].ndpaz != "10")
-                {
-                    for (char laikinas : S[i].ndpaz) // char kintamasis eina per string kintamaji
-                    {
-                        if (laikinas >= '0' && laikinas <= '9')
-                            z = z * 10 + (laikinas - '0');
-                    }
-                    C[i * m + j] = z; // pazymiu masyvas (i-studento indeksas, j-pazymio indeksas)
-                }
-                else
-                    C[i * m + j] = 10;  // apsauga kad char nenuskaitytu "10" kaip 1 ir 0
-                sum[i] += C[i * m + j]; // iskart skaiciuojame pazymiu suma, kuria naudosime vidurkio skaiciavime
-            }
-            else
-            {
-                cout << "Ivedete klaidingus duomenis, ar norite baigti namu darbu pazymiu ivedima?[y/n]:";
-                string temp;
-                cin >> temp;
-                if (temp == "y")
-                    break;
-                else
-                {
-                    cout << "Galite testi ivedima" << endl;
-                    j--; // grazinam indeksa vienu atgal, kad ivestu teisinga skaiciu is naujo
-                }
-            }
-        }
-        // egzamino rezultatu ivedimas
-        cout << "Iveskite studento egzamino rezultata:";
-        string egzrez; // laikinas kintamasis nuskaitymui, kad butu ivesti teisingi simboliai
-        cin >> egzrez;
-        while (true) // nesibaigiantis ciklas, kad ivedus klaidingai galima butu vest is naujo
-        {
-            if (arskaicius(egzrez) == true || egzrez == "10")
-            {
-                int z = 0;
-                if (egzrez != "10")
-                {
-                    for (char laikinas : egzrez) // char kintamasis eina per string kintamaji
-                    {
-                        if (laikinas >= '0' && laikinas <= '9')
-                            z = z * 10 + (laikinas - '0'); // konvertavimas i integeri
-                    }
-                    S[i].egzrez = z; // pazymiu masyvas (i-studento indeksas, j-pazymio indeksas)
-                }
-                else
-                    S[i].egzrez = 10;
+                S[i].vardas = ""; // kad nebutu 'n' iraso
                 break;
             }
-            else
-            {
-                cout << "Ivedete neteisingo formato skaiciu, bandykite is naujo:" << endl;
-                cin >> egzrez;
+        cout << "Iveskite studento pavarde:" << endl;
+        cin >> S[i].pavarde;
+        cout << "Iveskite studento namu darbu pazymius, po kiekvieno spauskite enter, jei studentas negavo visu pazymiu, ivedus visus iveskite n:" << endl;
+        int j=0;
+        //pazymiu ivedimas
+        while (true)
+        {
+            string input;//reikia dar paziuret ar deklaravimas nesukels problemu
+            cout << "Iveskite studento " << j + 1 << " namu darbu pazymi (arba 'n', jei norite baigti pazymiu ivedima): ";
+            cin >> input;
+            if (input == "n");
+                break;
+            try {
+                if (arpazymys(stoi(input)) == false)
+                    {
+                        throw std::out_of_range("Pazymys turi buti tarp 0 ir 10!");
+                        j--;
+                    }
+                else S[i].pazymiai[j] = stoi(input);
+            }
+            catch (const std::invalid_argument&) {
+                cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
+            }
+            j++;
+        }
+
+        // Egzamino rezultato ivedimas
+        while (true)
+        {
+            string input;
+            cout << "Iveskite studento egzamino rezultata: ";
+            cin >> input;
+            try {
+                if (arpazymys(stoi(input)) == false)
+                    throw std::out_of_range("Egzamino rezultatas turi buti tarp 0 ir 10!");
+                S[i].egzrez = stoi(input);
+                break;
+            }
+            catch (const std::invalid_argument&) {
+                cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
             }
         }
-        i++;
+        i++;//loopas kartojasi kol neparasoma 'n'
     }
 }
 

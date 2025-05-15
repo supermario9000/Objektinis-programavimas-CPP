@@ -45,12 +45,21 @@ int randominis()
     return distrib(gen);
 }
 
-bool arskaicius(string a) // tikrina ar ivestas string yra pazymys (tikrinimas galbut neteisingas teoriskai, bet atitinka reikalavimus)
+bool arskaicius(string a) // tikrina ar ivestas string yra skaicius
 {
-    if (a.length() >= 2)
-        return false; // jei ivestas pazymys sudarytas is 2 ar daugiau skaitmenu, neleisti ivesti (10ukus apdoroju atskirai)
-    if (a >= "0" && a <= "9")
-        return true; // tikrinam ar charas yra numeris
+    try{
+        int num = stoi(a); // bandome konvertuoti string i int
+        return true;
+    }
+    catch (const std::invalid_argument&) {
+        return false; // jei konvertavimas nepavyko, graziname false
+    }
+}
+
+bool arpazymys(int a)
+{
+    if (a >= 0 && a <= 10)
+        return true;
     else
         return false;
 }

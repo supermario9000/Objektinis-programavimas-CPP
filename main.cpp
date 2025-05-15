@@ -1,6 +1,5 @@
 // pagrindine funkcija, kuri jungia visus kitus failus
 //ja galima vadinti ir misria programa
-#include "mylib.h"
 #include "Mmain.cpp"
 #include "Vmain.cpp"
 
@@ -39,7 +38,7 @@ int main() // is esmes pagrindinio meniu funkcija
          << endl;
     cout << "Aciu, kad naudojotes mano programa" << endl;
     cout << "Ar patiko?[y/n]:";
-    int temporarinis;
+    char temporarinis;
     cin >> temporarinis;//kad programa iskart neuzsidarytu
     return 0;
 }

@@ -7,7 +7,8 @@ using std::string;
 
 struct stud
 {
-    string vardas, pavarde, ndpaz; // ndpaz saugau kaip string, kad galima butu patogiai nutraukti cikla
+    string vardas, pavarde;
+    vector<int> pazymiai;
     int egzrez;
     double galutinis, med;
 };

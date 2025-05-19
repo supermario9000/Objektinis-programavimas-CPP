@@ -437,11 +437,6 @@ void generuotif()
     string failas;
     cin>>failas;
     ofstream out(failas + ".txt");
-    if (!out)
-    {
-        cout << "Nepavyko atidaryti failo!" << endl;
-        return;
-    }
     cout<<"Kiek studentu norite sugeneruoti? ";
     int n;
     while (true)
@@ -470,6 +465,9 @@ void generuotif()
         }
         else break; // jei ivestas teigiamas skaicius, nutraukiame cikla
     }
+    //skaiciuojam failo generavimo trukme
+    auto start = high_resolution_clock::now();
+
     out << left << setw(25) << "Vardas"<< left << setw(25) << "Pavarde";
     for(int i=0; i<m; i++)
     {
@@ -486,5 +484,8 @@ void generuotif()
         out << right << setw(15) << randominis() << endl;
     }
     out.close();
+    auto stop = high_resolution_clock::now();
+    duration<double> duration = (stop - start);
+    cout << "Failas sugeneruotas, generavimas uztruko: " << fixed << setprecision(5) << duration.count() << " sekundziu" << endl;
     cout << "Sugeneruotas failas: " << failas << ".txt" << endl;
 }

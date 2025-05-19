@@ -8,6 +8,7 @@
 #include <algorithm> //sort funkcijai
 #include <random>
 #include <fstream>
+#include <chrono>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -34,6 +35,9 @@ using std::string;
 using std::vector;
 using std::ifstream;
 using std::ofstream;
+using std::chrono::high_resolution_clock;
+using std::chrono::duration;
+using std::chrono::microseconds;
 
 // bendrai naudojamos funkcijos
 // saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom

@@ -275,7 +275,6 @@ void skaityk(vector<stud> &S)
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
                         S[i].egzrez = stoi(zodis);
-                        cout << "Egzamino rezultatas: " << S[i].egzrez << endl;
                     }
                     else
                     {

@@ -260,7 +260,6 @@ void skaityk(vector<stud> &S)
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
                         S[i].pazymiai.push_back(stoi(zodis));
-                        cout<<"Pazymys: "<<stoi(zodis)<<endl;
                     }
                     else
                     {
@@ -271,12 +270,12 @@ void skaityk(vector<stud> &S)
             }
             else if (simbolis == '\n') // reikia atskirti kad simbolis yra \n
             {
-                zodis.pop_back();//programa pries tai neveike nes zodis turejo \n gale
                 if (arskaicius(zodis)==true) // skaiciaus ivedimas is string i int
                 {
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
                         S[i].egzrez = stoi(zodis);
+                        cout << "Egzamino rezultatas: " << S[i].egzrez << endl;
                     }
                     else
                     {
@@ -380,46 +379,27 @@ void rikiuoti(int laikin, vector<stud> &S)
 
 void spausfail(vector<stud> &S)
 {
-    ofstream out("isvestis.txt");
+    ofstream out("nuskriaustieji.txt");
+    ofstream out2("rimtuoliai.txt");
 
-    //isvesties faila iskart atidarome default txt failu narsykleje
-    //tikrinam ar programa nepaleidziama per wsl
-    bool isWSL = false;
-    ifstream versionFile("/proc/version");
-    string version;
-    if (versionFile)
-    {
-        getline(versionFile, version);
-        if (version.find("Microsoft") != string::npos || version.find("WSL") != string::npos)
-        {
-            isWSL = true;
-        }
-    }
-
-    //atidarome faila
-    if (isWSL)
-    {
-        system("explorer.exe isvestis.txt");  //su wsl
-    }
-    else
-    {
-        #ifdef _WIN32
-            system("start isvestis.txt");  // Windows
-        #elif __APPLE__
-            system("open isvestis.txt");   // macOS
-        #elif __linux__
-            system("xdg-open isvestis.txt"); // Linux
-        #else
-            cout << "System OS not found" << endl;
-        #endif
-    }
     out << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
-    out<< "----------------------------------------------------------------"<<endl;
+    out << "----------------------------------------------------------------"<<endl;
+    out2 << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
+    out2 << "----------------------------------------------------------------"<<endl;
+
     for (size_t i = 0; i < S.size(); i++)
     {
-        out << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
+        if (S[i].galutinis<5)
+        {
+            out << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
+        }
+        else
+        {
+            out2 << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
+        }
     }
     out.close();
+    out2.close();
 }
 
 void spausdinti(vector<stud> &S)

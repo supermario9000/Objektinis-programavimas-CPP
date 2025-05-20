@@ -78,4 +78,16 @@ void pasirinkimai()
     cout << "3 - Sugeneruoti visus duomenis atsitiktine tvarka" << endl;
 }
 
+high_resolution_clock::time_point startTime;//globalus kintamasis laiko matavimui
+
+void startTimer() {
+    startTime = high_resolution_clock::now();
+}
+
+void stopTimer() {
+    auto stopTime = high_resolution_clock::now();
+    duration<double> duration = (stopTime - startTime);
+    cout << "Laikas: " << fixed << setprecision(5) << duration.count() << " sekundziu" << endl;
+}
+
 #endif // MYLIB_H_INCLUDED

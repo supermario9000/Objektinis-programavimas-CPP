@@ -2,7 +2,7 @@
 
 int vektoriai(int TEMP)
 {
-    vector<stud> S;
+    vector<stud> S, nuskriaustieji, rimtuoliai;
 
     if (TEMP == 1)
         vektoriaiRanka(S);
@@ -36,8 +36,9 @@ int vektoriai(int TEMP)
             laikin=1;
         }
         rikiuoti(laikin, S);
+        padalinti(S, nuskriaustieji, rimtuoliai);
         if(TEMP!=4)spausdinti(S);
-        else spausfail(S);
+        else spausfail(nuskriaustieji, rimtuoliai);
     }
     S.clear();
     return 0; //kazka grazinu, nes reikia kazka grazinti. Manau su 0 bus maziausia problemu.

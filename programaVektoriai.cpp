@@ -232,6 +232,7 @@ void skaityk(vector<stud> &S)
     string zodis = ""; // tuscias zodzis, kuris sukaups visa varda ir irasys ji i struktura
     int temp = 0;      // integeris, padedantis atskirti kintamuju ivedima.
     int i = -1;
+    startTimer(); // pradedame skaiciuoti laika
     while (in.get(simbolis))
     {
         if (simbolis == ' ' || simbolis == '\n' || simbolis == '\t')
@@ -376,7 +377,22 @@ void rikiuoti(int laikin, vector<stud> &S)
     }    
 }
 
-void spausfail(vector<stud> &S)
+void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
+{
+    nuskriaustieji.reserve(S.size());//gali buti kad visi studentai priklausys vienai grupei
+    rimtuoliai.reserve(S.size());
+    for(size_t i = 0; i < S.size(); i++)
+    {
+        if (S[i].galutinis >= 5)
+            rimtuoliai.push_back(S[i]);
+        else
+            nuskriaustieji.push_back(S[i]);
+    }
+    nuskriaustieji.shrink_to_fit();//sumazina atminties sunaudojima
+    rimtuoliai.shrink_to_fit();
+}
+
+void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
 {
     ofstream out("nuskriaustieji.txt");
     ofstream out2("rimtuoliai.txt");
@@ -386,19 +402,17 @@ void spausfail(vector<stud> &S)
     out2 << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     out2 << "----------------------------------------------------------------"<<endl;
 
-    for (size_t i = 0; i < S.size(); i++)
+    for (size_t i = 0; i < nuskriaustieji.size(); i++)
     {
-        if (S[i].galutinis<5)
-        {
-            out << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
-        }
-        else
-        {
-            out2 << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
-        }
+        out << setw(15) << left << nuskriaustieji[i].vardas << setw(15) << left << nuskriaustieji[i].pavarde << setw(10) << left << fixed << setprecision(2) << nuskriaustieji[i].galutinis << fixed << setprecision(2) << nuskriaustieji[i].med << endl;
+    }
+    for (size_t i = 0; i < rimtuoliai.size(); i++)
+    {
+        out2 << setw(15) << left << rimtuoliai[i].vardas << setw(15) << left << rimtuoliai[i].pavarde << setw(10) << left << fixed << setprecision(2) << rimtuoliai[i].galutinis << fixed << setprecision(2) << rimtuoliai[i].med << endl;
     }
     out.close();
     out2.close();
+    stopTimer(); // sustabdome laiko skaiciavima
 }
 
 void spausdinti(vector<stud> &S)
@@ -444,9 +458,6 @@ void generuotif()
         }
         else break; // jei ivestas teigiamas skaicius, nutraukiame cikla
     }
-    //skaiciuojam failo generavimo trukme
-    auto start = high_resolution_clock::now();
-
     out << left << setw(25) << "Vardas"<< left << setw(25) << "Pavarde";
     for(int i=0; i<m; i++)
     {
@@ -463,8 +474,5 @@ void generuotif()
         out << right << setw(15) << randominis() << endl;
     }
     out.close();
-    auto stop = high_resolution_clock::now();
-    duration<double> duration = (stop - start);
-    cout << "Failas sugeneruotas, generavimas uztruko: " << fixed << setprecision(5) << duration.count() << " sekundziu" << endl;
     cout << "Sugeneruotas failas: " << failas << ".txt" << endl;
 }

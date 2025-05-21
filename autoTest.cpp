@@ -191,7 +191,7 @@ void rikiuoti(int laikin, Container &S)
 
     // Sukuriu lambda funkcija, kuri bus naudojama rikiavimui
     // Lambda funkcija priima du studentus ir grazina true arba false
-    // [&] - tai lambda funkcijos uzdara, kuri leidzia pasiekti kintamuosius is isorines aplinkos
+    // [&] - tai lambda funkcijos uzdara, kuri leidzia pasiekti kintamuosius is isorines aplinkos (tai yra laikin kintamasis)
     // -> bool - grazinamo tipo nurodymas
     auto comparator = [&](const stud& a, const stud& b) -> bool {
         switch (laikin) {
@@ -203,29 +203,24 @@ void rikiuoti(int laikin, Container &S)
         }
     };
 
-    // Choose sort method based on iterator type
     if constexpr (std::is_same_v<typename std::iterator_traits<typename Container::iterator>::iterator_category,
                                  std::random_access_iterator_tag>) { // tikrina ar ar naudojamas random access konteineris (vector / deque)
-        sort(S.begin(), S.end(), comparator);
-    } else {
-        S.sort(comparator); // list::sort
-    }
+        sort(S.begin(), S.end(), comparator); //surikiuoja pagal comparator salyga
+    } 
+    else S.sort(comparator); // list::sort
 }
 
 template<typename Container>
 void padalinti(Container &S, Container &nuskriaustieji, Container &rimtuoliai)
 {
-    nuskriaustieji.reserve(S.size());//gali buti kad visi studentai priklausys vienai grupei
-    rimtuoliai.reserve(S.size());
-    for(size_t i = 0; i < S.size(); i++)
+    // ne visi konteineriai turi size() arba resize() funkcijas (jos veike tik su vector konteineriais)
+    for (const auto &student : S)
     {
-        if (S[i].galutinis >= 5)
-            rimtuoliai.push_back(S[i]);
+        if (student.galutinis >= 5)
+            rimtuoliai.push_back(student);
         else
-            nuskriaustieji.push_back(S[i]);
+            nuskriaustieji.push_back(student);
     }
-    nuskriaustieji.shrink_to_fit();//sumazina atminties sunaudojima
-    rimtuoliai.shrink_to_fit();
 }
 
 template<typename Container>

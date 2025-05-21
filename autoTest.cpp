@@ -226,22 +226,32 @@ void padalinti(Container &S, Container &nuskriaustieji, Container &rimtuoliai)
 template<typename Container>
 void spausfail(Container &nuskriaustieji, Container &rimtuoliai)
 {
-    ofstream out("nuskriaustieji.txt");
-    ofstream out2("rimtuoliai.txt");
+    std::ofstream out("nuskriaustieji.txt");
+    std::ofstream out2("rimtuoliai.txt");
 
-    out << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
-    out << "----------------------------------------------------------------"<<endl;
-    out2 << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
-    out2 << "----------------------------------------------------------------"<<endl;
+    // lambda funkcija, kuri spausdina header'i
+    const auto header = [](std::ostream &o) {
+        o << std::setw(15) << std::left << "Vardas"
+          << std::setw(15) << "Pavarde"
+          << std::setw(10) << "Vidurkis"
+          << "Mediana\n"
+          << "----------------------------------------------------------------\n";
+    };
 
-    for (size_t i = 0; i < nuskriaustieji.size(); i++)
-    {
-        out << setw(15) << left << nuskriaustieji[i].vardas << setw(15) << left << nuskriaustieji[i].pavarde << setw(10) << left << fixed << setprecision(2) << nuskriaustieji[i].galutinis << fixed << setprecision(2) << nuskriaustieji[i].med << endl;
-    }
-    for (size_t i = 0; i < rimtuoliai.size(); i++)
-    {
-        out2 << setw(15) << left << rimtuoliai[i].vardas << setw(15) << left << rimtuoliai[i].pavarde << setw(10) << left << fixed << setprecision(2) << rimtuoliai[i].galutinis << fixed << setprecision(2) << rimtuoliai[i].med << endl;
-    }
+    header(out);
+    header(out2);
+
+    // lambda funkcija, kuri spausdina studento duomenis
+    auto spausdinti = [](std::ostream &o, const stud &s) {
+        o << std::setw(15) << std::left << s.vardas
+          << std::setw(15) << s.pavarde
+          << std::setw(10) << std::fixed << std::setprecision(2) << s.galutinis
+          << std::fixed << std::setprecision(2) << s.med << '\n';
+    };
+
+    for (const auto &s : nuskriaustieji) spausdinti(out, s); // spausdiname nuskriaustuju studentus
+    for (const auto &s : rimtuoliai) spausdinti(out2, s); //naudojamas const auto, kad nebutu kopijuojami studentai i nauja objekta
+
     out.close();
     out2.close();
 }

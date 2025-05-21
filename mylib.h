@@ -9,6 +9,9 @@
 #include <random>
 #include <fstream>
 #include <chrono>
+#include <deque> //v1.0
+#include <list>
+#include <iterator> //naudosiu std::advance list iteraciju skaiciavime
 
 #ifdef _WIN32
 #include <windows.h>
@@ -37,7 +40,6 @@ using std::ifstream;
 using std::ofstream;
 using std::chrono::high_resolution_clock;
 using std::chrono::duration;
-using std::chrono::microseconds;
 
 // bendrai naudojamos funkcijos
 // saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom

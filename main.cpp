@@ -2,6 +2,7 @@
 //ja galima vadinti ir misria programa
 #include "Mmain.cpp"
 #include "Vmain.cpp"
+#include "TestMain.cpp"
 
 int main() // is esmes pagrindinio meniu funkcija
 {
@@ -16,7 +17,8 @@ int main() // is esmes pagrindinio meniu funkcija
          << endl;
     cout << "Kokia versija norite pasirinkti?" << endl;
     cout << "1-pasirinkti versija su masyvais" << endl;
-    cout << "2-pasirinkti versija su vektoriais" << endl;
+    cout << "2-pasirinkti versija su vektoriais (Pagrindine)" << endl;
+    cout << "3-pasirinkti testavimo versija" << endl;
     int temp;
     cin >> temp;//isskirstau programa i 2 dalis
     if (temp == 1)
@@ -32,6 +34,23 @@ int main() // is esmes pagrindinio meniu funkcija
         pasirinkimai();
         cout<<"4 - duomenu ivestis ir isvedimas is failu"<<endl;
         cout<<"5 - failu su studentu rezultatais generavimas"<<endl;
+        cin >> temp;
+        vektoriai(temp);
+    }
+    else if (temp == 3)
+    {
+        cout << "Pasirinkote testavimo versija, programa bus paleista su testiniais duomenimis" << endl;
+        cout << "Testavimo versija veikia tik su vektoriais"<< "\n" << endl;
+        cout << "Pasirinkite, kaip norite testuoti programa:" << endl;
+        cout << "1 - testuoti failu generavimo laika" << endl;
+        cout << "2 - testuoti failu skaitymo, perskirstymo, rikiavimo, apskaiciavimo ir isvedimo laika" << endl;
+        cin >> temp;
+        testai(temp);
+    }
+    else
+    {
+        cout << "Ivedete klaidinga pasirinkimo numeri, aktyvuosime pagrindine versija" << endl;
+        pasirinkimai();
         cin >> temp;
         vektoriai(temp);
     }

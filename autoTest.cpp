@@ -144,24 +144,6 @@ void vidurk(Container &S)
 template<typename Container>
 void median(Container &S)
 {
-    /*
-    for (size_t i = 0; i < S.size(); i++)
-    {
-        if (S[i].pazymiai.empty()) S[i].med = S[i].egzrez;
-        else
-        {
-            sort(S[i].pazymiai.begin(), S[i].pazymiai.end());
-            int m = S[i].pazymiai.size();
-            double median;
-
-            if (m % 2 == 0) median = (S[i].pazymiai[m/2 - 1] + S[i].pazymiai[m/2]) / 2.0;
-            else median = S[i].pazymiai[m/2];
-
-            if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys") S[i].med = 10;
-            else S[i].med = median * 0.4 + S[i].egzrez * 0.6;
-        }
-    }
-    */
     for (auto &student : S)
     {
         if (student.pazymiai.empty())student.med = student.egzrez;
@@ -185,10 +167,11 @@ void median(Container &S)
             if (m % 2 == 0)
             {
                 auto it1 = paz.begin();
-                std::advance(it1, m / 2 - 1);
+                std::advance(it1, m / 2 - 1); // iteratorius, kuris rodo i vidurini elementa
                 auto it2 = it1;
                 std::advance(it2, 1);
-                med = (*it1 + *it2) / 2.0;
+                med = (*it1 + *it2) / 2.0; // du viduriniai elementai
+                //rodykles naudojamos, kad gauti reiksmes is iteratoriu
             }
             else
             {
@@ -204,27 +187,29 @@ void median(Container &S)
 template<typename Container>
 void rikiuoti(int laikin, Container &S)
 {
-    if(laikin==1)return;
-    if (laikin == 2) { //pamazinau algoritmo sudetinguma, is O n^2 i O logn
-        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.vardas < b.vardas;
-        });
+    if (laikin == 1) return;
+
+    // Sukuriu lambda funkcija, kuri bus naudojama rikiavimui
+    // Lambda funkcija priima du studentus ir grazina true arba false
+    // [&] - tai lambda funkcijos uzdara, kuri leidzia pasiekti kintamuosius is isorines aplinkos
+    // -> bool - grazinamo tipo nurodymas
+    auto comparator = [&](const stud& a, const stud& b) -> bool {
+        switch (laikin) {
+            case 2: return a.vardas < b.vardas;
+            case 3: return a.pavarde < b.pavarde;
+            case 4: return a.galutinis > b.galutinis;
+            case 5: return a.med > b.med;
+            default: return false;
+        }
+    };
+
+    // Choose sort method based on iterator type
+    if constexpr (std::is_same_v<typename std::iterator_traits<typename Container::iterator>::iterator_category,
+                                 std::random_access_iterator_tag>) { // tikrina ar ar naudojamas random access konteineris (vector / deque)
+        sort(S.begin(), S.end(), comparator);
+    } else {
+        S.sort(comparator); // list::sort
     }
-    else if (laikin == 3) {
-        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.pavarde < b.pavarde;
-        });
-    }
-    else if (laikin == 4) {
-        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.galutinis > b.galutinis;
-        });
-    }
-    else if (laikin == 5) {
-        sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.med > b.med;
-        });
-    }    
 }
 
 template<typename Container>

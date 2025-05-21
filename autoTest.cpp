@@ -255,3 +255,29 @@ void spausfail(Container &nuskriaustieji, Container &rimtuoliai)
     out.close();
     out2.close();
 }
+
+template<typename Container>
+void testFunc1(int laikin, Container &S, Container &nuskriaustieji, Container &rimtuoliai)
+{
+    //1 dalis
+    startTimer();
+    skaityk(S, 1000*count);
+    vidurk(S);
+    median(S);
+    cout<<"Baigtas nuskaitymas is failo. ";
+    stopTimer();
+    //2 dalis
+    startTimer();
+    rikiuoti(laikin, S);
+    cout<<"Baigtas rikiavimas. ";
+    stopTimer();
+    //3 dalis
+    startTimer();
+    padalinti(S, nuskriaustieji, rimtuoliai);
+    cout<<"Baigtas studentu padalinimas. ";
+    stopTimer();
+
+    S.clear();//isvalome konteinerius pries kitus testus
+    nuskriaustieji.clear();
+    rimtuoliai.clear();
+}

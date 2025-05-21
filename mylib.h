@@ -36,6 +36,8 @@ using std::sort;
 using std::swap;
 using std::string;
 using std::vector;
+using std::deque;
+using std::list;
 using std::ifstream;
 using std::ofstream;
 using std::chrono::high_resolution_clock;
@@ -78,6 +80,15 @@ void pasirinkimai()
     cout << "1 - Visus duomenis suvesti ranka" << endl;
     cout << "2 - Ranka suvesti vardus ir pavardes, sugeneruoti namu darbu ir egzamino rezultatus" << endl;
     cout << "3 - Sugeneruoti visus duomenis atsitiktine tvarka" << endl;
+}
+
+void rpasirink()
+{
+    cout<<"1 - nerikiuoti"<<endl;
+    cout<<"2 - pagal varda"<<endl;
+    cout<<"3 - pagal pavarde"<<endl;
+    cout<<"4 - pagal Vid galutini rezultata"<<endl;
+    cout<<"5 - pagal Med galutini rezultata"<<endl;
 }
 
 high_resolution_clock::time_point startTime;//globalus kintamasis laiko matavimui

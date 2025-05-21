@@ -23,11 +23,7 @@ int vektoriai(int TEMP)
         vidurk(S);
         median(S);
         cout<<"Kaip noresite surikiuoti duomenis?:"<<endl;
-        cout<<"1 - nerikiuoti"<<endl;
-        cout<<"2 - pagal varda"<<endl;
-        cout<<"3 - pagal pavarde"<<endl;
-        cout<<"4 - pagal Vid galutini rezultata"<<endl;
-        cout<<"5 - pagal Med galutini rezultata"<<endl;
+        rpasirink();//rikiavimo pasirinkimai
         int laikin;
         cin>>laikin;
         if(laikin>5||cin.fail())

@@ -278,6 +278,9 @@ void testFunc1(int laikin, int count, Container &S, Container &nuskriaustieji, C
     stopTimer();
     cout<<endl;
 
+    //patikrinau ar viskas korektiskai veikia
+    // if (count==100)spausfail(nuskriaustieji, rimtuoliai); //spausdiname tik su 1,000,000 studentu failu, kad patikrinti ar teisingai paskirste
+
     S.clear();//isvalome konteinerius pries kitus testus
     nuskriaustieji.clear();
     rimtuoliai.clear();

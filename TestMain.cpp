@@ -35,7 +35,7 @@ int testai(int TEMP)
         for(int i=0; i<1; i++)//atliekamas tik 1 bandymas
         {
             int count=1;
-            for(int j=0; j<2; j++)//bandymas atliekamas su 5 failais
+            for(int j=0; j<5; j++)//bandymas atliekamas su 5 failais
             {
                 cout<<"Testuojamas failas: stud"<<1000*count<<".txt"<<endl;
                 cout<<"Testuojamas konteinerio tipas: vector"<<endl;
@@ -44,9 +44,12 @@ int testai(int TEMP)
                 cout<<"Testuojamas konteinerio tipas: deque"<<endl;
                 deque<stud> S1, nuskriaustieji1, rimtuoliai1;
                 testFunc1(laikin, count, S1, nuskriaustieji1, rimtuoliai1);
-                cout<<"Testuojamas konteinerio tipas: list"<<endl;
-                list<stud> S2, nuskriaustieji2, rimtuoliai2;
-                testFunc1(laikin, count, S2, nuskriaustieji2, rimtuoliai2);
+                if(count<=100)//skaitant 1,000,000 studentu faila list konteineriu uztrunkama labai daug laiko (virs 30 min.)
+                {
+                    cout<<"Testuojamas konteinerio tipas: list"<<endl;
+                    list<stud> S2, nuskriaustieji2, rimtuoliai2;
+                    testFunc1(laikin, count, S2, nuskriaustieji2, rimtuoliai2);
+                }
                 //testavimas kartosis su visais sugeneruotais failais.
                 count*=10; // kiekviena karta padidiname studentu skaiciu 10 kartu
             }

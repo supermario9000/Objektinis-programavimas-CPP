@@ -91,7 +91,7 @@ void skaityk(Container &S, int n)
                 {
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
-                        it->egzrez = egz;
+                        it->egzrez = stoi(zodis);
                     }
                     else
                     {
@@ -112,7 +112,7 @@ void skaityk(Container &S, int n)
         {
             if(arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
             {
-                it->egzrez = egz;
+                it->egzrez = stoi(zodis);
             }
             else
             {
@@ -151,7 +151,7 @@ void median(Container &S)
             auto &paz = student.pazymiai;
 
             // Sort marks
-            if constexpr (std::is_same_v<typename std::iterator_traits<typename decltype(paz)::iterator>::iterator_category,
+            if constexpr (std::is_same_v<typename std::iterator_traits<typename std::decay_t<decltype(paz)>::iterator>::iterator_category,
                                         std::random_access_iterator_tag>) // tikrina ar ar naudojamas random access konteineris (vector / deque)
             {
                 sort(paz.begin(), paz.end()); // veikia su vector ir deque konteineriais
@@ -257,7 +257,7 @@ void spausfail(Container &nuskriaustieji, Container &rimtuoliai)
 }
 
 template<typename Container>
-void testFunc1(int laikin, Container &S, Container &nuskriaustieji, Container &rimtuoliai)
+void testFunc1(int laikin, int count, Container &S, Container &nuskriaustieji, Container &rimtuoliai)
 {
     //1 dalis
     startTimer();
@@ -276,6 +276,7 @@ void testFunc1(int laikin, Container &S, Container &nuskriaustieji, Container &r
     padalinti(S, nuskriaustieji, rimtuoliai);
     cout<<"Baigtas studentu padalinimas. ";
     stopTimer();
+    cout<<endl;
 
     S.clear();//isvalome konteinerius pries kitus testus
     nuskriaustieji.clear();

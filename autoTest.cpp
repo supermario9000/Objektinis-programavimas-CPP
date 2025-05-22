@@ -224,6 +224,36 @@ void padalinti(Container &S, Container &nuskriaustieji, Container &rimtuoliai)
 }
 
 template<typename Container>
+void padalintiv2(Container &S, Container &nuskriaustieji) //varsija, skirta igyvendinti 2 dalijimo strategija
+{
+    // vietoj rimtuoliai konteinerio, isimame irasus is S konteinerio, kurie turi galutini rezultata maziau nei 5
+    // likes S konteineris bus rimtuoliai
+    for (auto i = S.begin(); i != S.end(); )
+    {
+        if (i->galutinis < 5)
+        {
+            nuskriaustieji.push_back(*i); // nukopijuojame studento duomenis i nuskriaustieji konteineri
+            i = S.erase(i);              // istriname irasa is S konteinerio
+        }
+        else ++i;//pakeliam iteratoriu tik tuomet, kai neistrinamas irasas is studentu
+    }
+}
+
+// 3 stretegija, kuria darysime pagal pirma strategija, nes antroje vector konteineris veikia labai lėtai
+template<typename Container>
+void padalintiv3(Container &S, Container &nuskriaustieji, Container &rimtuoliai) //varsija, skirta igyvendinti 2 dalijimo strategija
+{
+    // ne visi konteineriai turi size() arba resize() funkcijas (jos veike tik su vector konteineriais)
+    for (const auto &student : S)
+    {
+        if (student.galutinis >= 5)
+            rimtuoliai.push_back(student);
+        else
+            nuskriaustieji.push_back(student);
+    }
+}
+
+template<typename Container>
 void spausfail(Container &nuskriaustieji, Container &rimtuoliai)
 {
     std::ofstream out("nuskriaustieji.txt");
@@ -280,6 +310,36 @@ void testFunc1(int laikin, int count, Container &S, Container &nuskriaustieji, C
 
     //patikrinau ar viskas korektiskai veikia
     // if (count==100)spausfail(nuskriaustieji, rimtuoliai); //spausdiname tik su 1,000,000 studentu failu, kad patikrinti ar teisingai paskirste
+
+    S.clear();//isvalome konteinerius pries kitus testus
+    nuskriaustieji.clear();
+    rimtuoliai.clear();
+}
+
+template<typename Container> // funkcija duomenu padalinimo strategiju testavimui
+void testFunc2(int count, Container &S, Container &nuskriaustieji, Container &rimtuoliai)
+{
+    cout<<"Nuskaitomas failas."<<endl;
+    skaityk(S, 1000*count);
+    vidurk(S);
+
+    startTimer();
+    cout<<"Pradedama pirmoji strategija."<<endl;
+    padalinti(S, nuskriaustieji, rimtuoliai);
+    cout<<"Baigtas studentu padalinimas 1 strategija. ";
+    stopTimer();
+    nuskriaustieji.clear();//istriname konteinerius kad galetume isbandyti 2 strategija
+    rimtuoliai.clear();
+
+    startTimer();
+    cout<<"Pradedama antroji strategija."<<endl;
+    padalintiv2(S, nuskriaustieji);
+    cout<<"Baigtas studentu padalinimas 2 strategija. ";
+    stopTimer();
+    cout<<endl;
+
+    //patikrinau ar 2 strategija veikia
+    if (count==100)spausfail(nuskriaustieji, S); // S - rimtuoliai siuo atzvilgiu
 
     S.clear();//isvalome konteinerius pries kitus testus
     nuskriaustieji.clear();

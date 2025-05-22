@@ -44,6 +44,7 @@ int main() // is esmes pagrindinio meniu funkcija
         cout << "Pasirinkite, kaip norite testuoti programa:" << endl;
         cout << "1 - testuoti failu generavimo laika" << endl;
         cout << "2 - testuoti failu skaitymo, perskirstymo, rikiavimo, apskaiciavimo ir isvedimo laika" << endl;
+        cout << "3 - testuoti duomenu padalinimo i du failus strategijas" << endl;
         cin >> temp;
         testai(temp);
     }

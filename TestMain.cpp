@@ -1,4 +1,4 @@
-#include "autoTest.cpp"
+#include "programaTests.cpp"
 
 //sis kodas skirtas testavimo uzduotims atlikti.
 //kol kas jis naudojamas tik laiko skaiciavimui.

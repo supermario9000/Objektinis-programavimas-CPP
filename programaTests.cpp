@@ -241,16 +241,16 @@ void padalintiv2(Container &S, Container &nuskriaustieji) //varsija, skirta igyv
 
 // 3 stretegija, kuria darysime pagal pirma strategija, nes antroje vector konteineris veikia labai lėtai
 template<typename Container>
-void padalintiv3(Container &S, Container &nuskriaustieji, Container &rimtuoliai) //varsija, skirta igyvendinti 2 dalijimo strategija
+void padalintiv3(Container& S, Container& nuskriaustieji, Container& rimtuoliai)
 {
-    // ne visi konteineriai turi size() arba resize() funkcijas (jos veike tik su vector konteineriais)
-    for (const auto &student : S)
-    {
-        if (student.galutinis >= 5)
-            rimtuoliai.push_back(student);
-        else
-            nuskriaustieji.push_back(student);
-    }
+    // Kuriu particijos funkcija, kuri padalina studentus i dvi dalis (greiciausias sprendimas nepakeitus eiliskumo (ka daro ne stable partition))
+    auto i = std::stable_partition(S.begin(), S.end(), [](const auto& student) {
+        return student.galutinis >= 5;
+    });
+
+    //rezultatai nukopijuojami su insert funkcija
+    rimtuoliai.insert(rimtuoliai.end(), S.begin(), i);
+    nuskriaustieji.insert(nuskriaustieji.end(), i, S.end());
 }
 
 template<typename Container>
@@ -331,14 +331,30 @@ void testFunc2(int count, Container &S, Container &nuskriaustieji, Container &ri
     nuskriaustieji.clear();//istriname konteinerius kad galetume isbandyti 2 strategija
     rimtuoliai.clear();
 
+    if(count<1000) //2 strategija veikia per ilgai su vector ir deque konteineriais (1,000,000 studentu failas uztrunka virs 30 min.) 
+    {
+        startTimer();
+        cout<<"Pradedama antroji strategija."<<endl;
+        padalintiv2(S, nuskriaustieji);
+        cout<<"Baigtas studentu padalinimas 2 strategija. ";
+        stopTimer();
+        cout<<endl;
+        S.clear();//isvalome konteinerius pries kitus testus
+        nuskriaustieji.clear();
+        rimtuoliai.clear();
+        skaityk(S, 1000*count);//nuskaitome is naujo, nes istriname faila pries tai
+        vidurk(S);
+    }
+
+    //3 strategija
     startTimer();
-    cout<<"Pradedama antroji strategija."<<endl;
-    padalintiv2(S, nuskriaustieji);
-    cout<<"Baigtas studentu padalinimas 2 strategija. ";
+    cout<<"Pradedama trecioji strategija."<<endl;
+    padalintiv3(S, nuskriaustieji, rimtuoliai);
+    cout<<"Baigtas studentu padalinimas 3 strategija. ";
     stopTimer();
     cout<<endl;
 
-    //patikrinau ar 2 strategija veikia
+    //patikrinau ar 3 strategija veikia
     if (count==100)spausfail(nuskriaustieji, S); // S - rimtuoliai siuo atzvilgiu
 
     S.clear();//isvalome konteinerius pries kitus testus

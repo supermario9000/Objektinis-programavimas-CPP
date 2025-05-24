@@ -1,7 +1,7 @@
 // pagrindine funkcija, kuri jungia visus kitus failus
 //ja galima vadinti ir misria programa
-#include "Mmain.cpp"
-#include "Vmain.cpp"
+#include "MasyvMain.cpp"
+#include "VectorMain.cpp"
 #include "TestMain.cpp"
 
 int main() // is esmes pagrindinio meniu funkcija

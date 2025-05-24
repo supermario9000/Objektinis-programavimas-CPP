@@ -379,17 +379,14 @@ void rikiuoti(int laikin, vector<stud> &S)
 
 void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
 {
-    nuskriaustieji.reserve(S.size());//gali buti kad visi studentai priklausys vienai grupei
-    rimtuoliai.reserve(S.size());
-    for(size_t i = 0; i < S.size(); i++)
+    //patobulinta versija, veikianti greiciausiai is visu
+    for (const auto &student : S)
     {
-        if (S[i].galutinis >= 5)
-            rimtuoliai.push_back(S[i]);
+        if (student.galutinis >= 5)
+            rimtuoliai.push_back(student);
         else
-            nuskriaustieji.push_back(S[i]);
+            nuskriaustieji.push_back(student);
     }
-    nuskriaustieji.shrink_to_fit();//sumazina atminties sunaudojima
-    rimtuoliai.shrink_to_fit();
 }
 
 void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)

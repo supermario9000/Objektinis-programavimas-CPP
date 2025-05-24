@@ -1,3 +1,15 @@
+## __V1.0.final__
+
+In this version I tested different strategies for data splitting.
+
+The first strategy was: Bendro studentai konteinerio (vector, list ir deque tipų) skaidymas (rūšiavimas) į du naujus to paties tipo konteinerius: "vargšiukų" ir "kietiakų". Tokiu būdu tas pats studentas yra dvejuose konteineriuose: bendrame studentai ir viename iš suskaidytų (vargšiukai arba kietiakai). 
+This strategy turned out to be the best performance wise.
+
+The second strategy was: Bendro studentų konteinerio (vector, list ir deque) skaidymas (rūšiavimas) panaudojant tik vieną naują konteinerį: "vargšiukai". Tokiu būdu, jei studentas yra vargšiukas, jį turime įkelti į naująjį "vargšiukų" konteinerį ir ištrinti iš bendro studentai konteinerio. Po šio žingsnio studentai konteineryje liks vien tik kietiakai.
+This strategy took a hard toll on performance, therefore It wasn't even tested with bigger capacity files.
+
+The third strategy was: upgrading the best strategy (the first one in my case) to make vector containers work as fast as possible. The method i found to be the fastest, was by using partition. With partition, it outperformed the first strategy, however it was sometimes mixing the order of entries, which was determined before splitting data. To counter this, I used stable_partition method instead. That made the third strategy slower, so I concluded, that the first strategy was the fastest even without any fancy "updates".
+
 ## __V1.0.pradinis__
 
 Performance tests:

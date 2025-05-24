@@ -169,7 +169,7 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
 
 void skaityk(vector<stud> &S)
 {
-    string path = "."; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
+    string path = "./Student_Files"; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
     vector<string> fileList;
     vector<string> patikrList;
     try 

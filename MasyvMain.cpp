@@ -18,7 +18,7 @@ int masyvai(int TEMP)
     int *C = new int[n * m]; // m - nd pazymiu skaicius
     int *sum = new int[n];   // studentu pazymiu suma
     if (TEMP == 1)
-        masyvaiRanka(S, n, m, C, sum);
+        masyvaiRanka(S);
     else if (TEMP == 2)
         puseRandMas(S, n, m, C, sum);
     else

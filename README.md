@@ -1,3 +1,28 @@
+## __Naudojimosi Instrukcija / Usage Manual__
+
+Programa sukurta linux ir unix sistemoms, todėl jei naudojate Windows, reikės atsisiūsti wsl (Windows subsystem for linux), pagal instrukcijas apačioje.
+
+The program was made specifically for linux/unix systems, so if you use Windows, you might need to download wsl (Windows subsystem for linux) via instructions below.
+
+Lietuviškai:
+1. Atsisiūsti repozitoriją arba ją klonuoti.
+2. Atidaryti atsisiūstą aplanką.
+3. Aplanke atsidaryti terminalą ir jame atsidaryti WSL (windows subsystem for linux). Atsisiūsti galite parašydami "wsl --install", o atidaryti "wsl". Šis žingsnis nereikalingas, jei naudojate Linux ar MacOs.
+4. Atsisiūsti cmake, jei dar neturite, su komanda "sudo apt install cmake".
+5. Parašyti "cmake -S . -B build && cmake --build build && ./build/PSSP".
+6. Norint naudoti programą iš naujo, į terminalą (wsl ar linux/macOS) parašykite "./build/PSSP".
+6. Smagaus nuadojimo! :).
+
+
+English:
+1. Download or copy all source files from the repository (for example the .zip file from the 1.0.final realease).
+2. Open the terminal in the selected folder with files and open WSL. If you don't have wsl, you can download it with "wsl --install", and open it with "wsl". This is not needed if you are on Linux or MacOs.
+3. If you don't have it yet, download cmake with "sudo apt install cmake".
+4. Paste "cmake -S . -B build && cmake --build build && ./build/PSSP" into terminal.
+5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
+6. Have fun with the program :).
+
+
 ## __V1.0.final__
 
 In this version I tested different strategies for data splitting.

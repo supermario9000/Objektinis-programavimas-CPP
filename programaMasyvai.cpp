@@ -1,7 +1,7 @@
 #include "mylib.h"
 #include "structs.h"
 
-void masyvaiRanka(stud S[], int n, int m, int C[], int sum[])
+void masyvaiRanka(stud S[])
 {
     int i = 0;
     while (true)
@@ -23,7 +23,7 @@ void masyvaiRanka(stud S[], int n, int m, int C[], int sum[])
             string input;//reikia dar paziuret ar deklaravimas nesukels problemu
             cout << "Iveskite studento " << j + 1 << " namu darbu pazymi (arba 'n', jei norite baigti pazymiu ivedima): ";
             cin >> input;
-            if (input == "n");
+            if (input == "n")
                 break;
             try {
                 if (arpazymys(stoi(input)) == false)

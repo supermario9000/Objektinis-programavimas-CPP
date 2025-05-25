@@ -6,7 +6,8 @@
 void autogeneruotif(int n)
 {
     cout<<"Pradedamas failo generavimas..."<<endl;
-    ofstream out("stud" + to_string(n) + ".txt");//pavadiname faila pagal tai, kiek studentu jis talpins
+    create_directories("Student_Files"); // sukuria direktorija, jei jos nera
+    ofstream out("Student_Files/stud" + to_string(n) + ".txt");//pavadiname faila pagal tai, kiek studentu jis talpins
     out << left << setw(25) << "Vardas"<< left << setw(25) << "Pavarde";
     for(int i=0; i<15; i++)
     {

@@ -12,6 +12,7 @@
 #include <deque> //v1.0
 #include <list>
 #include <iterator> //naudosiu std::advance list iteraciju skaiciavime
+#include <filesystem>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -42,6 +43,7 @@ using std::ifstream;
 using std::ofstream;
 using std::chrono::high_resolution_clock;
 using std::chrono::duration;
+using std::filesystem::create_directories;
 
 // bendrai naudojamos funkcijos
 // saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom
@@ -58,7 +60,7 @@ int randominis()
 bool arskaicius(string a) // tikrina ar ivestas string yra skaicius
 {
     try{
-        int num = stoi(a); // bandome konvertuoti string i int
+        stoi(a); // bandome konvertuoti string i int
         return true;
     }
     catch (const std::invalid_argument&) {

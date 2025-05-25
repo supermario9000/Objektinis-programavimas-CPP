@@ -188,7 +188,7 @@ void skaityk(vector<stud> &S)
     while (true)
     {
         cout << "Galite rinktis is siu failu:" << endl;
-        for(int i=0; i<fileList.size(); i++)
+        for(size_t i=0; i<fileList.size(); i++)
         {
             cout << i+1 << " - " << fileList[i] << endl;
         }
@@ -320,7 +320,7 @@ void vidurk(vector<stud> &S)
             int sum=0;
             if (S[i].pazymiai.empty())S[i].galutinis=S[i].egzrez;
             else{
-                for(int j=0; j<S[i].pazymiai.size();j++)
+                for(size_t j=0; j<S[i].pazymiai.size();j++)
                 {
                     sum+=S[i].pazymiai[j];
                 }
@@ -426,7 +426,8 @@ void generuotif()
     cout<<"Irasykite, kaip norite pavadinti sugeneruota faila (be .txt): ";
     string failas;
     cin>>failas;
-    ofstream out(failas + ".txt");
+    create_directories("Student_Files"); // sukuria direktorija, jei jos nera
+    ofstream out("Student_Files/" + failas + ".txt");
     cout<<"Kiek studentu norite sugeneruoti? ";
     int n;
     while (true)

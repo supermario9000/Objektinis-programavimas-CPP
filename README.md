@@ -3,12 +3,43 @@
 In this version I tested different strategies for data splitting.
 
 The first strategy was: Bendro studentai konteinerio (vector, list ir deque tipų) skaidymas (rūšiavimas) į du naujus to paties tipo konteinerius: "vargšiukų" ir "kietiakų". Tokiu būdu tas pats studentas yra dvejuose konteineriuose: bendrame studentai ir viename iš suskaidytų (vargšiukai arba kietiakai). 
-This strategy turned out to be the best performance wise.
+This strategy turned out to be the best performance wise. Best for vector or deque containers.
 
 The second strategy was: Bendro studentų konteinerio (vector, list ir deque) skaidymas (rūšiavimas) panaudojant tik vieną naują konteinerį: "vargšiukai". Tokiu būdu, jei studentas yra vargšiukas, jį turime įkelti į naująjį "vargšiukų" konteinerį ir ištrinti iš bendro studentai konteinerio. Po šio žingsnio studentai konteineryje liks vien tik kietiakai.
-This strategy took a hard toll on performance, therefore It wasn't even tested with bigger capacity files.
+This strategy took a hard toll on performance, therefore It wasn't even tested with bigger capacity files. Best with list type containers.
 
 The third strategy was: upgrading the best strategy (the first one in my case) to make vector containers work as fast as possible. The method i found to be the fastest, was by using partition. With partition, it outperformed the first strategy, however it was sometimes mixing the order of entries, which was determined before splitting data. To counter this, I used stable_partition method instead. That made the third strategy slower, so I concluded, that the first strategy was the fastest even without any fancy "updates".
+
+Performance test results:
+
+The results will be displayed in different tables for different container types.
+
+__Vector:__
+| size       | 1str.    | 2str.    | 3str.    |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | _0.00043_  | 0.011452 | 0.008038 |
+| 10,000     | _0.00185_  | 0.961286 | 0.002136 |
+| 100,000    | _0.020136_ | 96.87775 | 0.017612 |
+| 1,000,000  | _0.170872_ | \-       | 0.18118  |
+| 10,000,000 | _1.848834_ | \-       | 2.13107  |
+
+__Deque:__
+| size       | 1str.    | 2str.    | 3str.    |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | _0.000246_ | 0.00392  | 0.000342 |
+| 10,000     | _0.001418_ | 0.41902  | 0.002016 |
+| 100,000    | _0.011860_  | 39.32599 | 0.018832 |
+| 1,000,000  | _0.169566_ | \-       | 0.22355  |
+| 10,000,000 | _1.794734_ | \-       | 2.53863  |
+
+__List:__
+| size       | 1str.    | 2str.    | 3str.    |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | 0.000136 | _0.000102_ | 0.000258 |
+| 10,000     | 0.001146 | _0.000778_ | 0.002296 |
+| 100,000    | 0.009326 | _0.007676_ | 0.024492 |
+| 1,000,000  | \-       | \-       | \-       |
+| 10,000,000 | \-       | \-       | \-       |
 
 ## __V1.0.pradinis__
 

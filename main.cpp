@@ -16,15 +16,32 @@ int main() // is esmes pagrindinio meniu funkcija
     cout << '\n'
          << endl;
     cout << "Kokia versija norite pasirinkti?" << endl;
-    cout << "1-pasirinkti versija su masyvais" << endl;
-    cout << "2-pasirinkti versija su vektoriais (Pagrindine)" << endl;
-    cout << "3-pasirinkti testavimo versija" << endl;
     int temp;
-    cin >> temp;//isskirstau programa i 2 dalis
+    string input;
+    while (true)
+    {
+        cout << "1 - pasirinkti versija su masyvais" << endl;
+        cout << "2 - pasirinkti versija su vektoriais (Pagrindine)" << endl;
+        cout << "3 - pasirinkti testavimo versija" << endl;
+        cout << "Pasirinkite: ";
+
+        cin >> input;
+
+        try {
+            temp = stoi(input); // convert string to int
+            if (temp < 1 || temp > 3) {
+                throw std::out_of_range("Pasirinkimas turi buti tarp 1 ir 3.");
+            }
+            break; // valid input, exit the loop
+        } catch (const std::invalid_argument&) {
+            cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
+        } catch (const std::out_of_range& e) {
+            cout << e.what() << endl;
+        }
+    }
+
     if (temp == 1)
     {
-        if (temp != 1 || temp != 2)
-            cout << "Ivedete klaidinga pasirinkimo numeri, aktyvuosime pirmaja versija" << endl;
         pasirinkimai();
         cin >> temp;
         masyvai(temp);
@@ -47,13 +64,6 @@ int main() // is esmes pagrindinio meniu funkcija
         cout << "3 - testuoti duomenu padalinimo i du failus strategijas" << endl;
         cin >> temp;
         testai(temp);
-    }
-    else
-    {
-        cout << "Ivedete klaidinga pasirinkimo numeri, aktyvuosime pagrindine versija" << endl;
-        pasirinkimai();
-        cin >> temp;
-        vektoriai(temp);
     }
     cout << '\n'
          << endl;

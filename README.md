@@ -51,6 +51,7 @@ Laptop specs used to perform the tests:
 | CPU       | 13th Gen Intel(R) Core(TM) i7-13700H   2.40 GHz    |
 | RAM       | DDR5 32GB  |
 | SSD       | 1TB  |
+| OS        | Windows 11 Home  |
 
 Tests were performed in WSL, with gnu gcc compiler.
 

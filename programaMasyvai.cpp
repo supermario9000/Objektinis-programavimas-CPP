@@ -6,15 +6,17 @@ void masyvaiRanka(stud S[])
     int i = 0;
     while (true)
     {
+        string vardas = "", pavarde = "";
         cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-        cin >> S[i].vardas;
-        if (S[i].vardas == "n")
+        cin >> vardas;
+        if (vardas == "n")
             {
-                S[i].vardas = ""; // kad nebutu 'n' iraso
                 break;
             }
+        S[i].setVardas(vardas);
         cout << "Iveskite studento pavarde:" << endl;
-        cin >> S[i].pavarde;
+        cin >> pavarde;
+        S[i].setPavarde(pavarde);
         cout << "Iveskite studento namu darbu pazymius, po kiekvieno spauskite enter, jei studentas negavo visu pazymiu, ivedus visus iveskite n:" << endl;
         int j=0;
         //pazymiu ivedimas
@@ -31,7 +33,7 @@ void masyvaiRanka(stud S[])
                         throw std::out_of_range("Pazymys turi buti tarp 0 ir 10!");
                         j--;
                     }
-                else S[i].pazymiai[j] = stoi(input);
+                else S[i].addPazymys(stoi(input));
             }
             catch (const std::invalid_argument&) {
                 cout << "Netinkama ivestis. Iveskite skaiciu!" << endl;
@@ -48,7 +50,7 @@ void masyvaiRanka(stud S[])
             try {
                 if (arpazymys(stoi(input)) == false)
                     throw std::out_of_range("Egzamino rezultatas turi buti tarp 0 ir 10!");
-                S[i].egzrez = stoi(input);
+                S[i].setEgzaminas(stoi(input));
                 break;
             }
             catch (const std::invalid_argument&) {
@@ -59,61 +61,53 @@ void masyvaiRanka(stud S[])
     }
 }
 
-void puseRandMas(stud S[], int n, int m, int C[], int sum[]) // puse random sugeneruotu reiksmiu masyvine versija
+void puseRandMas(stud S[], int n, int m) // puse random sugeneruotu reiksmiu masyvine versija
 {
     int i = 0; // nusinulinu indeksa
-    cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-    cin >> S[i].vardas;
     for (int i = 0; i < n; i++)
     {
-        if (i != 0)
+        string vardas = "", pavarde = "";
+        cout << "Iveskite kito studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
+        cin >> vardas;
+        if (vardas == "n")
         {
-            cout << "Iveskite kito studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-            cin >> S[i].vardas;
+            break; // jei ivedamas n, nutraukiam cikla
         }
+        S[i].setVardas(vardas);
         cout << "Iveskite studento pavarde:" << endl;
-        cin >> S[i].pavarde;
+        cin >> pavarde;
+        S[i].setPavarde(pavarde);
         cout << "Sugeneruoti namu darbu pazymiai:";
         for (int j = 0; j < m; j++)
         {
-            C[i * m + j] = randominis();
-            cout << C[i * m + j] << " ";
-            sum[i] += C[i * m + j];
+            S[i].addPazymys(randominis());
         }
         cout << endl
              << "Sugeneruotas egzamino rezultato pazymys:";
-        S[i].egzrez = randominis();
-        cout << S[i].egzrez << endl;
+        S[i].setEgzaminas(randominis());
+        cout << S[i].egzrez() << endl;
     }
 }
 
-void visRandMas(stud S[], int n, int m, int C[], int sum[])
+void visRandMas(stud S[], int n, int m) //pasirodo netvarkiau masyvu funkciju :(
 {
     for (int i = 0; i < n; i++)
     {
-        S[i].vardas = Vardas[randominis()];
-        S[i].pavarde = Pavarde[randominis()];
+        S[i].setVardas(Vardas[randominis()]);
+        S[i].setPavarde(Pavarde[randominis()]);
         for (int j = 0; j < m; j++)
         {
-            C[i * m + j] = randominis();
-            sum[i] += C[i * m + j];
+            S[i].addPazymys(randominis());
         }
-        S[i].egzrez = randominis();
+        S[i].setEgzaminas(randominis());
     }
 }
 
-void vidurkis(stud S[], int n, int m, int sum[], double galutinis[]) // vidurkio suskaiciavimo funkcija
+void vidurkis(stud S[], int n) // vidurkio suskaiciavimo funkcija
 {
     for (int i = 0; i < n; i++)
     {
-        if (m == 0)
-            galutinis[i] = S[i].egzrez;
-        else
-        {
-            double vid;
-            vid = (sum[i] * 1.0) / m; // skaiciuoja vidurki is tiek kiek turejo gauti pazymiu net jei studentas ju negavo
-            galutinis[i] = vid * 0.4 + S[i].egzrez * 0.6;
-        }
+        S[i].skaiciuotiVidurki(); // kiekvienam studentui skaiciuojame vidurki
     }
 }
 
@@ -122,17 +116,7 @@ void mediana(int C[], int n, int m, double med[], stud S[]) // medianos apskaici
 {
     for (int i = 0; i < n; i++)
     {
-        sort(C + i * m, C + i * m + m); // isrikiuoju masyva kiekvienam studentui
-        if (m % 2 == 0)
-        {
-            med[i] = (C[i * m + (m / 2 - 1)] + C[i * m + (m / 2)]) / 2.0; // randu mediana jei pazymiu yra lyginis sk.
-            med[i] = med[i] * 0.4 + S[i].egzrez * 0.6;                    // nelogiska, bet taip reikalauja
-        }
-        else
-        {
-            med[i] = 1.0 * C[i * m + (m / 2)]; // randu mediana jei pazymiu yra nelyginis sk.
-            med[i] = med[i] * 0.4 + S[i].egzrez * 0.6;
-        }
+        S[i].skaiciuotiMediana(); // kiekvienam studentui skaiciuojame mediana
     }
 }
 
@@ -141,8 +125,8 @@ void spausdinimas(stud S[], int n, double galutinis[], double med[])
     cout << setw(15) << left << "Vardas " << setw(15) << left << "Pavarde " << setw(10) << left << "Vidurkis " << "Mediana" << endl;
     for (int i = 0; i < n; i++)
     {
-        if (S[i].vardas == "n")
+        if (S[i].vardas() == "n") // jei netycia ivestas n
             break;
-        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << galutinis[i] << med[i] << endl;
+        cout << setw(15) << left << S[i].vardas() << setw(15) << left << S[i].pavarde() << setw(10) << left << fixed << setprecision(2) << galutinis[i] << med[i] << endl;
     }
 }

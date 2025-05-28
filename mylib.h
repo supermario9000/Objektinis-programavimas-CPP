@@ -43,7 +43,7 @@ using std::ifstream;
 using std::ofstream;
 using std::chrono::high_resolution_clock;
 using std::chrono::duration;
-using std::filesystem::create_directories;
+using std::filesystem::create_directories; //kad galetu sukurti student_files aplanka
 
 // bendrai naudojamos funkcijos
 // saugau po 11, kad uztikrinti jog nenuskaito pavardes vietoj vardo netyciom

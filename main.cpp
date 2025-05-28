@@ -21,7 +21,6 @@ int main() // is esmes pagrindinio meniu funkcija
     {
         cout << "1 - pasirinkti versija su masyvais" << endl;
         cout << "2 - pasirinkti versija su vektoriais (Pagrindine)" << endl;
-        cout << "3 - pasirinkti testavimo versija" << endl;
         cout << "Pasirinkite: ";
 
         cin >> input;

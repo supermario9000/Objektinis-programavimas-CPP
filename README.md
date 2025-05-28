@@ -1,0 +1,156 @@
+## __Naudojimosi Instrukcija / Usage Manual__
+
+Programa sukurta linux ir unix sistemoms, todėl jei naudojate Windows, reikės atsisiūsti wsl (Windows subsystem for linux), pagal instrukcijas apačioje.
+
+The program was made specifically for linux/unix systems, so if you use Windows, you might need to download wsl (Windows subsystem for linux) via instructions below.
+
+Lietuviškai:
+1. Atsisiūsti repozitoriją arba ją klonuoti.
+2. Atidaryti atsisiūstą aplanką.
+3. Aplanke atsidaryti terminalą ir jame atsidaryti WSL (windows subsystem for linux). Atsisiūsti galite parašydami "wsl --install", o atidaryti "wsl". Šis žingsnis nereikalingas, jei naudojate Linux ar MacOs.
+4. Atsisiūsti cmake, jei dar neturite, su komanda "sudo apt install cmake".
+5. Parašyti "cmake -S . -B build && cmake --build build && ./build/PSSP".
+6. Norint naudoti programą iš naujo, į terminalą (wsl ar linux/macOS) parašykite "./build/PSSP".
+6. Smagaus nuadojimo! :).
+
+
+English:
+1. Download or copy all source files from the repository (for example the .zip file from the 1.0.final realease).
+2. Open the terminal in the selected folder with files and open WSL. If you don't have wsl, you can download it with "wsl --install", and open it with "wsl". This is not needed if you are on Linux or MacOs.
+3. If you don't have it yet, download cmake with "sudo apt install cmake".
+4. Paste "cmake -S . -B build && cmake --build build && ./build/PSSP" into terminal.
+5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
+6. Have fun with the program :).
+
+
+## __V1.0.final__
+
+In this version I tested different strategies for data splitting.
+
+The first strategy was: Bendro studentai konteinerio (vector, list ir deque tipų) skaidymas (rūšiavimas) į du naujus to paties tipo konteinerius: "vargšiukų" ir "kietiakų". Tokiu būdu tas pats studentas yra dvejuose konteineriuose: bendrame studentai ir viename iš suskaidytų (vargšiukai arba kietiakai). 
+This strategy turned out to be the best performance wise. Best for vector or deque containers.
+
+The second strategy was: Bendro studentų konteinerio (vector, list ir deque) skaidymas (rūšiavimas) panaudojant tik vieną naują konteinerį: "vargšiukai". Tokiu būdu, jei studentas yra vargšiukas, jį turime įkelti į naująjį "vargšiukų" konteinerį ir ištrinti iš bendro studentai konteinerio. Po šio žingsnio studentai konteineryje liks vien tik kietiakai.
+This strategy took a hard toll on performance, therefore It wasn't even tested with bigger capacity files. Best with list type containers.
+
+The third strategy was: upgrading the best strategy (the first one in my case) to make vector containers work as fast as possible. The method i found to be the fastest, was by using partition. With partition, it outperformed the first strategy, however it was sometimes mixing the order of entries, which was determined before splitting data. To counter this, I used stable_partition method instead. That made the third strategy slower, so I concluded, that the first strategy was the fastest even without any fancy "updates".
+
+Performance test results:
+
+The results will be displayed in different tables for different container types.
+
+__Vector:__
+| size       | 1str.    | 2str.    | 3str.    |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | _0.00043_  | 0.011452 | 0.008038 |
+| 10,000     | _0.00185_  | 0.961286 | 0.002136 |
+| 100,000    | 0.020136 | 96.87775 | _0.017612_ |
+| 1,000,000  | _0.170872_ | \-       | 0.18118  |
+| 10,000,000 | _1.848834_ | \-       | 2.13107  |
+
+__Deque:__
+| size       | 1str.    | 2str.    | 3str.    |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | _0.000246_ | 0.00392  | 0.000342 |
+| 10,000     | _0.001418_ | 0.41902  | 0.002016 |
+| 100,000    | _0.011860_  | 39.32599 | 0.018832 |
+| 1,000,000  | _0.169566_ | \-       | 0.22355  |
+| 10,000,000 | _1.794734_ | \-       | 2.53863  |
+
+__List:__
+| size       | 1str.    | 2str.    | 3str.    |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | 0.000136 | _0.000102_ | 0.000258 |
+| 10,000     | 0.001146 | _0.000778_ | 0.002296 |
+| 100,000    | 0.009326 | _0.007676_ | 0.024492 |
+| 1,000,000  | \-       | \-       | \-       |
+| 10,000,000 | \-       | \-       | \-       |
+
+## __V1.0.pradinis__
+
+Performance tests:
+
+Laptop specs used to perform the tests:
+| Part       | specifics   |
+| ---------- | -------- |
+| CPU       | 13th Gen Intel(R) Core(TM) i7-13700H   2.40 GHz    |
+| RAM       | DDR5 32GB  |
+| SSD       | 1TB  |
+| OS        | Windows 11 Home  |
+
+Tests were performed in WSL, with gnu gcc compiler.
+
+The presented tables are an average representation of 5 tests.
+
+In this code, I tested how different container types work with 3 different categories of the program: reading from a file, sorting the entries, splitting entried data based on 1 criteria.
+
+Numbers in italics represent the best average values from each testing category.
+
+Overall average performance:
+| size       | vector   | deque    | list     |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | 0.03076  | *0.012428* | 0.016372 |
+| 10,000     | 0.117736 | *0.115878* | 0.424666 |
+| 100,000    | 1.144202 | *1.261344* | 27.46817 |
+| 1,000,000  | 12.31542 | *10.98947* |          |
+| 10,000,000 | 107.6915 | *102.1495* |          |
+
+Performance of file reading:
+| size       | vector   | deque    | list     |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | 0.030188 | *0.011774* | 0.01608  |
+| 10,000     | 0.1112   | *0.10869*  | 0.421896 |
+| 100,000    | *1.058244* | 1.165262 | 27.41412 |
+| 1,000,000  | 11.22911 | *9.769698* |          |
+| 10,000,000 | 94.44985 | *86.97129* |          |
+
+Performance of entry sorting:
+| size       | vector   | deque    | list     |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | 0.00042  | 0.000528 | *0.00017*  |
+| 10,000     | 0.00485  | 0.00573  | *0.001794* |
+| 100,000    | 0.064236 | 0.078698 | *0.036834* |
+| 1,000,000  | *0.821712* | 0.974098 |          |
+| 10,000,000 | *10.39225* | 12.32084 |          |
+
+Performance of data splitting:
+| size       | vector   | deque    | list     |
+| ---------- | -------- | -------- | -------- |
+| 1,000      | 0.000152 | 0.000126 | *0.000122* |
+| 10,000     | 0.001686 | 0.001458 | *0.000976* |
+| 100,000    | 0.021722 | 0.017384 | *0.017214* |
+| 1,000,000  | 0.264606 | *0.245676* |          |
+| 10,000,000 | *2.84937*  | 2.857383 |          |
+
+
+
+
+## __V0.4__
+
+Performance tests:
+
+Time was calculated as an average measurement from 5 tests.
+
+Size is in student entries (generated lines).
+Each test generated 15 marks for each student.
+
+Performance of file generation: 
+|    size    |  time, s  |
+|:-----------|:----------|
+| 1,000      | 0.14999   |
+| 10,000     | 0.78290   |
+| 100,000    | 9.27199   |
+| 1,000,000  | 87.97203  |
+| 10,000,000 | 913.54749 |
+
+Performance of file reading, splitting and generating the output:
+|    size    |  time, s   |
+|:-----------|:-----------|
+| 1,000      | 0.38349    |
+| 10,000     | 1.19842    |
+| 100,000    | 12.44007   |
+| 1,000,000  | 148.85819  |
+| 10,000,000 | 1135.89981 |
+
+Example of testing 100,000 entry file reading, splitting and outputting performance:
+![image](https://github.com/user-attachments/assets/40a07b1b-ba23-4f44-9dc3-b79ecd0d13d8)

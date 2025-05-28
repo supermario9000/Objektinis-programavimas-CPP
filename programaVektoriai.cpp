@@ -229,7 +229,7 @@ void skaityk(vector<stud> &S)
     }
     // baigta failo pasirinkimo dalis, zemiau pats duomenu nuskaitymas
     /*===============================================================*/
-    ifstream in(fileList[tem - 1]);
+    ifstream in(path+"/"+fileList[tem - 1]);
     string pavadinimas;
     getline(in, pavadinimas); // Praleidziame pirmaja eilute (turiu itarima, kad cia gali buti data leakas, bet nesu tikras)
 
@@ -312,6 +312,7 @@ void skaityk(vector<stud> &S)
     // duomenu nuskaitymo is failo pabaiga || NUSKAITYMAS VEIKIA, WOOHOO!!!
     in.close();
     fileList.clear();
+    cout << "Iš viso nuskaityta studentų: " << S.size() << endl; //patikriname ar veikia
 }
 
 void vidurk(vector<stud> &S)

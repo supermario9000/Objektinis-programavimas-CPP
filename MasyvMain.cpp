@@ -20,19 +20,19 @@ int masyvai(int TEMP)
     if (TEMP == 1)
         masyvaiRanka(S);
     else if (TEMP == 2)
-        puseRandMas(S, n, m, C, sum);
+        puseRandMas(S, n, m);
     else
     {
         if (TEMP != 3)
             cout << "Pasirinkote klaidingai, aktyvuosime visu duomenu sugeneravima" << endl;
-        visRandMas(S, n, m, C, sum);
+        visRandMas(S, n, m);
     }
     double *galutinis = new double[n]; // vidurkiui saugoti
-    vidurkis(S, n, m, sum, galutinis);
+    vidurkis(S, n);
     double *med = new double[n];
     if (m != 0)
-        mediana(C, n, m, med, S);
-    spausdinimas(S, n, galutinis, med);
+        mediana(n, m, S);
+    spausdinimas(S, n);
     delete[] S; // atminties atlaisvinimas
     delete[] C;
     delete[] sum;

@@ -112,7 +112,7 @@ void vidurkis(stud S[], int n) // vidurkio suskaiciavimo funkcija
 }
 
 // tikrinau funkcija, mediana tikrai surandama teisingai, tik keistai skiriasi nuo vidurkio po skaiciavimu
-void mediana(int C[], int n, int m, double med[], stud S[]) // medianos apskaiciavimas (pasirodo reik rezultata padaugint is 0.4 ir pridet egzo rezultata)
+void mediana(int n, int m, stud S[]) // medianos apskaiciavimas (pasirodo reik rezultata padaugint is 0.4 ir pridet egzo rezultata)
 {
     for (int i = 0; i < n; i++)
     {
@@ -120,13 +120,13 @@ void mediana(int C[], int n, int m, double med[], stud S[]) // medianos apskaici
     }
 }
 
-void spausdinimas(stud S[], int n, double galutinis[], double med[])
+void spausdinimas(stud S[], int n)
 {
     cout << setw(15) << left << "Vardas " << setw(15) << left << "Pavarde " << setw(10) << left << "Vidurkis " << "Mediana" << endl;
     for (int i = 0; i < n; i++)
     {
         if (S[i].vardas() == "n") // jei netycia ivestas n
             break;
-        cout << setw(15) << left << S[i].vardas() << setw(15) << left << S[i].pavarde() << setw(10) << left << fixed << setprecision(2) << galutinis[i] << med[i] << endl;
+        cout << setw(15) << left << S[i].vardas() << setw(15) << left << S[i].pavarde() << setw(10) << left << fixed << setprecision(2) << S[i].galutinis() << S[i].med() << endl;
     }
 }

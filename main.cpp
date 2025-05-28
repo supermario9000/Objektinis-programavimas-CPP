@@ -2,7 +2,6 @@
 //ja galima vadinti ir misria programa
 #include "MasyvMain.cpp"
 #include "VectorMain.cpp"
-#include "TestMain.cpp"
 
 int main() // is esmes pagrindinio meniu funkcija
 {
@@ -53,17 +52,6 @@ int main() // is esmes pagrindinio meniu funkcija
         cout<<"5 - failu su studentu rezultatais generavimas"<<endl;
         cin >> temp;
         vektoriai(temp);
-    }
-    else if (temp == 3)
-    {
-        cout << "Pasirinkote testavimo versija, programa bus paleista su testiniais duomenimis" << endl;
-        cout << "Testavimo versija veikia tik su vektoriais"<< "\n" << endl;
-        cout << "Pasirinkite, kaip norite testuoti programa:" << endl;
-        cout << "1 - testuoti failu generavimo laika" << endl;
-        cout << "2 - testuoti failu skaitymo, perskirstymo, rikiavimo, apskaiciavimo ir isvedimo laika" << endl;
-        cout << "3 - testuoti duomenu padalinimo i du failus strategijas" << endl;
-        cin >> temp;
-        testai(temp);
     }
     cout << '\n'
          << endl;

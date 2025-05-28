@@ -335,22 +335,22 @@ void rikiuoti(int laikin, vector<stud> &S)
     if(laikin==1)return;
     if (laikin == 2) { //pamazinau algoritmo sudetinguma, is O n^2 i O logn
         sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.vardas < b.vardas;
+            return a.vardas() < b.vardas();
         });
     }
     else if (laikin == 3) {
         sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.pavarde < b.pavarde;
+            return a.pavarde() < b.pavarde();
         });
     }
     else if (laikin == 4) {
         sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.galutinis > b.galutinis;
+            return a.galutinis() > b.galutinis();
         });
     }
     else if (laikin == 5) {
         sort(S.begin(), S.end(), [](const auto& a, const auto& b) {
-            return a.med > b.med;
+            return a.med() > b.med();
         });
     }    
 }

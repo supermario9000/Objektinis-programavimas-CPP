@@ -6,16 +6,19 @@ void vektoriaiRanka(vector<stud> &S)
     int i = 0;
     while (true)
     {
+        string vardas="", pavarde="";
         S.push_back(stud()); // perejimas i kita  eilute, vietos alokavimas
         cout << "Iveskite studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-        cin >> S[i].vardas;
-        if (S[i].vardas == "n")
+        cin >> vardas;
+        if (vardas == "n")
             {
                 S.pop_back(); // jei ivestas 'n', istriname paskutini studento objekta
                 break;
             }
+        S[i].setVardas(vardas); // nustatome varda studentui
         cout << "Iveskite studento pavarde:" << endl;
-        cin >> S[i].pavarde;
+        cin >> pavarde;
+        S[i].setPavarde(pavarde); // nustatome pavarde studentui
         cout << "Iveskite studento namu darbu pazymius, po kiekvieno spauskite enter, jei studentas negavo visu pazymiu, ivedus visus iveskite n:" << endl;
         int j=0;
         string input;
@@ -32,7 +35,7 @@ void vektoriaiRanka(vector<stud> &S)
                 if (!arpazymys(pazymys)) {
                     throw std::out_of_range("Pazymys turi buti tarp 0 ir 10!");
                 }
-                S[i].pazymiai.push_back(pazymys);
+                S[i].addPazymys(pazymys); //setteris pushbackina automatiskai
                 cout << pazymys << endl;
                 j++;
             }
@@ -52,7 +55,7 @@ void vektoriaiRanka(vector<stud> &S)
             try {
                 if (arpazymys(stoi(input)) == false) //input deklaruotas pries pazymiu ivedima
                     throw std::out_of_range("Egzamino rezultatas turi buti tarp 0 ir 10!");
-                S[i].egzrez = stoi(input);
+                S[i].setEgzaminas(stoi(input));
                 break;
             }
             catch (const std::invalid_argument&) {
@@ -76,27 +79,29 @@ void pusRandVek(vector<stud> &S)
     int i = 0;
     while (true)
     {
+        string vardas= "", pavarde= "";
         S.push_back(stud());
         cout << "Iveskite kito studento varda (arba 'n', jei ivedete visus studentu duomenis):" << endl;
-        cin >> S[i].vardas;
-        if (S[i].vardas == "n")
+        cin >> vardas;
+        if (vardas == "n")
         {
-            S.pop_back();
+            S.pop_back(); //istriname paskutini objekta
             break;
         }
+        S[i].setVardas(vardas);
         cout << "Iveskite studento pavarde: ";
-        cin >> S[i].pavarde;
+        cin >> pavarde;
 
         cout << "Sugeneruoti namu darbu pazymiai: ";
         for (int j = 0; j < m; j++)
         {
-            S[i].pazymiai.push_back(randominis());
-            cout << S[i].pazymiai[j] << " ";
+            S[i].addPazymys(randominis());
+            cout << S[i].pazymiai()[j] << " "; // prieiname prie j elemento pazymiai_ vektoriuje
         }
 
         cout << endl << "Sugeneruotas egzamino rezultato pazymys: ";
-        S[i].egzrez = randominis();
-        cout << S[i].egzrez << endl;
+        S[i].setEgzaminas(randominis());
+        cout << S[i].egzrez() << endl;
         i++;
     }
 }
@@ -112,14 +117,14 @@ void visRandVek(vector<stud> &S)
     for (int i = 0; i < n; i++)
     {
         S.push_back(stud()); // alokuojama vieta naujam studentui
-        S[i].vardas = Vardas[randominis()];
-        S[i].pavarde = Pavarde[randominis()];
+        S[i].setVardas(Vardas[randominis()]);
+        S[i].setPavarde(Pavarde[randominis()]);
 
         for (int j = 0; j < m; j++)
         {
-            S[i].pazymiai.push_back(randominis());
+            S[i].addPazymys(randominis());
         }
-        S[i].egzrez = randominis();
+        S[i].setEgzaminas(randominis());
     }
 }
 
@@ -244,13 +249,13 @@ void skaityk(vector<stud> &S)
                 S.push_back(stud()); // perejimas i kita  eilute, vietos alokavimas
                 i++;
 
-                S[i].vardas = zodis;
+                S[i].setVardas(zodis);
                 zodis = "";
                 temp++;
             }
             else if (temp == 1)
             {
-                S[i].pavarde = zodis;
+                S[i].setPavarde(zodis);
                 zodis = "";
                 temp++;
             }
@@ -260,7 +265,7 @@ void skaityk(vector<stud> &S)
                 {
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
-                        S[i].pazymiai.push_back(stoi(zodis));
+                        S[i].addPazymys(stoi(zodis));
                     }
                     else
                     {
@@ -275,7 +280,7 @@ void skaityk(vector<stud> &S)
                 {
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
-                        S[i].egzrez = stoi(zodis);
+                        S[i].setEgzaminas(stoi(zodis));
                     }
                     else
                     {
@@ -296,7 +301,7 @@ void skaityk(vector<stud> &S)
         {
             if(arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
             {
-                S[i].egzrez = stoi(zodis);
+                S[i].setEgzaminas(stoi(zodis));
             }
             else
             {
@@ -313,22 +318,7 @@ void vidurk(vector<stud> &S)
 {
     for (size_t i = 0; i < S.size(); i++) // dinamiskumas
     {
-        if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys")
-            S[i].galutinis=10;
-        else 
-        {
-            int sum=0;
-            if (S[i].pazymiai.empty())S[i].galutinis=S[i].egzrez;
-            else{
-                for(size_t j=0; j<S[i].pazymiai.size();j++)
-                {
-                    sum+=S[i].pazymiai[j];
-                }
-                int m = S[i].pazymiai.size();
-                double vid = sum * 1.0 / m * 1.0;
-                S[i].galutinis=(vid * 0.4 + S[i].egzrez * 0.6);
-            }
-        }
+        S[i].skaiciuotiVidurki(); // skaiciuojame galutini rezultata su klases metodu
     }
 }
 
@@ -336,19 +326,7 @@ void median(vector<stud> &S)
 {
     for (size_t i = 0; i < S.size(); i++)
     {
-        if (S[i].pazymiai.empty()) S[i].med = S[i].egzrez;
-        else
-        {
-            sort(S[i].pazymiai.begin(), S[i].pazymiai.end());
-            int m = S[i].pazymiai.size();
-            double median;
-
-            if (m % 2 == 0) median = (S[i].pazymiai[m/2 - 1] + S[i].pazymiai[m/2]) / 2.0;
-            else median = S[i].pazymiai[m/2];
-
-            if (S[i].vardas == "Marijus" && S[i].pavarde == "Kuprys") S[i].med = 10;
-            else S[i].med = median * 0.4 + S[i].egzrez * 0.6;
-        }
+        S[i].skaiciuotiMediana(); // skaiciuojame mediana su klases metodu
     }
 }
 
@@ -382,7 +360,7 @@ void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimt
     //patobulinta versija, veikianti greiciausiai is visu
     for (const auto &student : S)
     {
-        if (student.galutinis >= 5)
+        if (student.galutinis() >= 5)
             rimtuoliai.push_back(student);
         else
             nuskriaustieji.push_back(student);
@@ -401,11 +379,11 @@ void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
 
     for (size_t i = 0; i < nuskriaustieji.size(); i++)
     {
-        out << setw(15) << left << nuskriaustieji[i].vardas << setw(15) << left << nuskriaustieji[i].pavarde << setw(10) << left << fixed << setprecision(2) << nuskriaustieji[i].galutinis << fixed << setprecision(2) << nuskriaustieji[i].med << endl;
+        out << setw(15) << left << nuskriaustieji[i].vardas() << setw(15) << left << nuskriaustieji[i].pavarde() << setw(10) << left << fixed << setprecision(2) << nuskriaustieji[i].galutinis() << fixed << setprecision(2) << nuskriaustieji[i].med() << endl;
     }
     for (size_t i = 0; i < rimtuoliai.size(); i++)
     {
-        out2 << setw(15) << left << rimtuoliai[i].vardas << setw(15) << left << rimtuoliai[i].pavarde << setw(10) << left << fixed << setprecision(2) << rimtuoliai[i].galutinis << fixed << setprecision(2) << rimtuoliai[i].med << endl;
+        out2 << setw(15) << left << rimtuoliai[i].vardas() << setw(15) << left << rimtuoliai[i].pavarde() << setw(10) << left << fixed << setprecision(2) << rimtuoliai[i].galutinis() << fixed << setprecision(2) << rimtuoliai[i].med() << endl;
     }
     out.close();
     out2.close();
@@ -417,7 +395,7 @@ void spausdinti(vector<stud> &S)
     cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)
     {
-        cout << setw(15) << left << S[i].vardas << setw(15) << left << S[i].pavarde << setw(10) << left << fixed << setprecision(2) << S[i].galutinis << fixed << setprecision(2) << S[i].med << endl;
+        cout << setw(15) << left << S[i].vardas() << setw(15) << left << S[i].pavarde() << setw(10) << left << fixed << setprecision(2) << S[i].galutinis() << fixed << setprecision(2) << S[i].med() << endl;
     }
 }
 

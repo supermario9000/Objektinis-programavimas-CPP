@@ -72,6 +72,9 @@ class stud
         double median = (n % 2 == 0) ? (pazymiai_[n/2 - 1] + pazymiai_[n/2]) / 2.0 : pazymiai_[n/2]; //salyga ? teisinga : klaidinga
         med_ = 0.4 * median + 0.6 * egzrez_;
     }
+
+    //destruktorius
+    ~stud() = default; // defaultinis desgtruktorius, kurio kol kas uztenka siai klasei
 };
 
 #endif // STRUCTS_H

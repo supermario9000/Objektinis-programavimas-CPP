@@ -31,7 +31,7 @@ class stud
     stud(const string& vardas, const string& pavarde, const vector<int>& pazymiai, int egzrez) // konstruktorius su parametrais
         : vardas_(vardas), pavarde_(pavarde), pazymiai_(pazymiai), egzrez_(egzrez) {}
 
-    // Setteriai leidzia pakeisti privacius objekto duomenis
+    // Setteriai leidzia pakeisti privacius objekto duomenis, i juos galima irasyti salygas
     void setVardas(const string& vardas) { vardas_ = vardas; }
     void setPavarde(const string& pavarde) { pavarde_ = pavarde; }
     void addPazymys(int pazymys) { pazymiai_.push_back(pazymys); }
@@ -46,6 +46,32 @@ class stud
     int egzrez() const { return egzrez_; }
     double galutinis() const { return galutinis_; }
     double med() const { return med_; }
+
+    // metodai (prasmatnus setteriai)
+    void skaiciuotiVidurki() 
+    {
+        if (pazymiai_.empty()) 
+        {// jei pazymiu nera, tai galutinis rezultatas yra lygus egzaminų rezultatui
+            galutinis_ = egzrez_;
+            return;
+        }
+        double sum = 0;
+        for (int p : pazymiai_) sum += p;
+        double vid = sum / pazymiai_.size();
+        galutinis_ = 0.4 * vid + 0.6 * egzrez_;
+    }
+
+    void skaiciuotiMediana() 
+    {
+        if (pazymiai_.empty()) {
+            med_ = egzrez_;
+            return;
+        }
+        sort(pazymiai_.begin(), pazymiai_.end());
+        size_t n = pazymiai_.size();
+        double median = (n % 2 == 0) ? (pazymiai_[n/2 - 1] + pazymiai_[n/2]) / 2.0 : pazymiai_[n/2]; //salyga ? teisinga : klaidinga
+        med_ = 0.4 * median + 0.6 * egzrez_;
+    }
 };
 
 #endif // STRUCTS_H

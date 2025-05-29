@@ -1,0 +1,186 @@
+\doxysection{structs.\+h}
+\hypertarget{structs_8h_source}{}\label{structs_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ STRUCTS\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ STRUCTS\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <algorithm>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{using\ }std::string;}
+\DoxyCodeLine{00011\ \textcolor{keyword}{using\ }std::move;}
+\DoxyCodeLine{00012\ \textcolor{keyword}{using\ }std::istream;}
+\DoxyCodeLine{00013\ \textcolor{keyword}{using\ }std::ostream;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classZmogus}{Zmogus}}\ \{\ \textcolor{comment}{//\ Zmogus\ yra\ bazinė\ klasė,\ kuri\ bus\ naudojama\ kaip\ pagrindas\ kitoms\ klasėms}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{string}\ vardas\_,\ pavarde\_;\ \textcolor{comment}{//protected\ leidžia\ prieiti\ prie\ šių\ kintamųjų\ iš\ paveldėtų\ klasių}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \mbox{\hyperlink{classZmogus}{Zmogus}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00020\ \ \ \ \ \mbox{\hyperlink{classZmogus}{Zmogus}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ vardas,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ pavarde)\ \textcolor{comment}{//konstruktorius\ su\ parametrais}}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ :\ vardas\_(vardas),\ pavarde\_(pavarde)\ \{\}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classZmogus}{\string~Zmogus}}()\ =\ \textcolor{keywordflow}{default};\ \textcolor{comment}{//virtual\ destruktorius\ leidžia\ tinkamai\ išvalyti\ išteklius,\ jei\ klasė\ yra\ paveldima}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ Getteriai}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{string}\ vardas()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ vardas\_;\ \}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{string}\ pavarde()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ pavarde\_;\ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ Setteriai}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ setVardas(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ vardas)\ \{\ vardas\_\ =\ vardas;\ \}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ setPavarde(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ pavarde)\ \{\ pavarde\_\ =\ pavarde;\ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ abstraktus\ metodas,\ kuris\ bus\ privalomas\ visoms\ paveldėtoms\ klasėms}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ spausdinti()\ \textcolor{keyword}{const}\ =\ 0;\ \textcolor{comment}{//\ sis\ metodas\ padaro,\ kad\ Zmogus\ yra\ abstrakti\ klase,\ kuri\ negali\ buti\ sukurta\ tiesiogiai}}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classstud}{stud}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classZmogus}{Zmogus}}\ \{\ \textcolor{comment}{//\ stud\ yra\ studento\ klasė,\ kuri\ paveldi\ Zmogus\ klasę}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{private}:\ \textcolor{comment}{//\ privatus\ kintamieji,\ kurie\ bus\ naudojami\ tik\ klasės\ viduje\ (apibudinti\ objekta)}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ vector<int>\ pazymiai\_;}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ egzrez\_;\ \textcolor{comment}{//egzaminų\ rezultatas}}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ galutinis\_,\ med\_;\ \textcolor{comment}{//galutiniai\ rezultatai}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}()\ =\ \textcolor{keywordflow}{default};\ \textcolor{comment}{//defaultinis\ konstruktorius}}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ vardas,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ pavarde,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ vector<int>\&\ pazymiai,\ \textcolor{keywordtype}{int}\ egzrez)}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classZmogus}{Zmogus}}(vardas,\ pavarde),\ pazymiai\_(pazymiai),\ egzrez\_(egzrez)\ \{\}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ Copy}}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classstud}{stud}}\&\ other)}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classZmogus}{Zmogus}}(other.vardas\_,\ other.pavarde\_),}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ pazymiai\_(other.pazymiai\_),\ egzrez\_(other.egzrez\_),}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ galutinis\_(other.galutinis\_),\ med\_(other.med\_)\ \{\}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ Move}}
+\DoxyCodeLine{00055\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}(\mbox{\hyperlink{classstud}{stud}}\&\&\ other)\ noexcept}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ :\ \mbox{\hyperlink{classZmogus}{Zmogus}}(move(other.vardas\_),\ move(other.pavarde\_)),}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ pazymiai\_(move(other.pazymiai\_)),\ egzrez\_(other.egzrez\_),}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ galutinis\_(other.galutinis\_),\ med\_(other.med\_)\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ other.egzrez\_\ =\ 0;}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ other.galutinis\_\ =\ 0.0;}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ other.med\_\ =\ 0.0;}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ Copy\ }}
+\DoxyCodeLine{00065\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}\&\ operator=(\textcolor{keyword}{const}\ \mbox{\hyperlink{classstud}{stud}}\&\ other)\ \textcolor{comment}{//iskvieciamas\ taip:\ stud\ a,b;\ a=b;}}
+\DoxyCodeLine{00066\ \ \ \ \ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&other)\textcolor{comment}{//this\ -\/\ tas\ objektas,\ i\ kuri\ kopijuojame\ arba\ perkeliame\ duomenis}}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \ \ \ \ vardas\_\ =\ other.vardas\_;}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \ \ \ \ pavarde\_\ =\ other.pavarde\_;}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \ \ \ \ pazymiai\_\ =\ other.pazymiai\_;}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \ \ \ \ egzrez\_\ =\ other.egzrez\_;}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ galutinis\_\ =\ other.galutinis\_;}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ med\_\ =\ other.med\_;}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00077\ \ \ \ \ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ Move\ operatorius\ (kuris\ perkelia\ objekto\ vertes\ i\ kita\ objekta)}}
+\DoxyCodeLine{00080\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}\&\ operator=(\mbox{\hyperlink{classstud}{stud}}\&\&\ other)\ \textcolor{keyword}{noexcept}\ \textcolor{comment}{//noexcept\ leidzia\ nurodyti,\ kad\ operacija\ gali\ nepavykti}}
+\DoxyCodeLine{00081\ \ \ \ \ \{\ \textcolor{comment}{//iskvieciamas\ taip:\ stud\ a,b;\ a=move(b);\ Tai\ reiskia,\ b\ bus\ perkeltas\ i\ a.}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\textcolor{keyword}{this}\ !=\ \&other)\ }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \ \ \ \ vardas\_\ =\ move(other.vardas\_);}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \ \ \ \ pavarde\_\ =\ move(other.pavarde\_);}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \ \ \ \ pazymiai\_\ =\ move(other.pazymiai\_);}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \ \ \ \ egzrez\_\ =\ other.egzrez\_;\ \textcolor{comment}{//sitie\ perkeliami\ automatiskai,\ nes\ tai\ yra\ primityvus\ tipas}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \ \ \ \ galutinis\_\ =\ other.galutinis\_;}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \ \ \ \ med\_\ =\ other.med\_;}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ other.egzrez\_\ =\ 0;\ \textcolor{comment}{//panaikiname\ objekte\ uzsilikusius\ skaicius\ (kadangi\ jie\ nera\ sudetingesni\ konteineriai,\ ju\ move\ nepanaikina)}}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \ \ \ \ other.galutinis\_\ =\ 0.0;}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \ \ \ \ other.med\_\ =\ 0.0;}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ destruktorius}}
+\DoxyCodeLine{00099\ \ \ \ \ \mbox{\hyperlink{classstud}{\string~stud}}()\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ cout<<\ \textcolor{stringliteral}{"{}Destruktorius\ iskvietas\ studentui:\ "{}}\ <<\ vardas\_\ <<\ \textcolor{stringliteral}{"{}\ "{}}\ <<\ pavarde\_\ <<\ endl;}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ destruktorius\ automatiškai\ išvalys\ vektorius\ ir\ kitus\ primityvius\ tipus}}
+\DoxyCodeLine{00102\ \ \ \ \ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ Setteriai}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{void}\ addPazymys(\textcolor{keywordtype}{int}\ pazymys)\ \{\ pazymiai\_.push\_back(pazymys);\ \}}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ setEgzaminas(\textcolor{keywordtype}{int}\ egz)\ \{\ egzrez\_\ =\ egz;\ \}}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{void}\ setGalutinis(\textcolor{keywordtype}{double}\ g)\ \{\ galutinis\_\ =\ g;\ \}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{void}\ setMediana(\textcolor{keywordtype}{double}\ m)\ \{\ med\_\ =\ m;\ \}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{comment}{//\ Getteriai}}
+\DoxyCodeLine{00111\ \ \ \ \ vector<int>\ pazymiai()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ pazymiai\_;\ \}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{int}\ egzrez()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ egzrez\_;\ \}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{double}\ galutinis()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ galutinis\_;\ \}}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{double}\ med()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ med\_;\ \}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{comment}{//\ metodai\ (prasmatnus\ setteriai)}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{void}\ skaiciuotiVidurki()\ }
+\DoxyCodeLine{00118\ \ \ \ \ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pazymiai\_.empty())\ }
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \{\textcolor{comment}{//\ jei\ pazymiu\ nera,\ tai\ galutinis\ rezultatas\ yra\ lygus\ egzaminų\ rezultatui}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ \ \ \ \ galutinis\_\ =\ egzrez\_;}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ sum\ =\ 0;}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ p\ :\ pazymiai\_)\ sum\ +=\ p;}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ vid\ =\ sum\ /\ pazymiai\_.size();}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ galutinis\_\ =\ 0.4\ *\ vid\ +\ 0.6\ *\ egzrez\_;}
+\DoxyCodeLine{00128\ \ \ \ \ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{void}\ skaiciuotiMediana()\ }
+\DoxyCodeLine{00131\ \ \ \ \ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (pazymiai\_.empty())\ \{}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ \ \ \ \ med\_\ =\ egzrez\_;}
+\DoxyCodeLine{00134\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00135\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00136\ \ \ \ \ \ \ \ \ sort(pazymiai\_.begin(),\ pazymiai\_.end());}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ n\ =\ pazymiai\_.size();}
+\DoxyCodeLine{00138\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ median\ =\ (n\ \%\ 2\ ==\ 0)\ ?\ (pazymiai\_[n/2\ -\/\ 1]\ +\ pazymiai\_[n/2])\ /\ 2.0\ :\ pazymiai\_[n/2];\ \textcolor{comment}{//salyga\ ?\ teisinga\ :\ klaidinga}}
+\DoxyCodeLine{00139\ \ \ \ \ \ \ \ \ med\_\ =\ 0.4\ *\ median\ +\ 0.6\ *\ egzrez\_;}
+\DoxyCodeLine{00140\ \ \ \ \ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{//\ Išvesties\ metodas\ (perdengia\ abstraktų\ Zmogus\ klasės\ metodą)}}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{void}\ spausdinti()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00144\ \ \ \ \ \ \ \ \ cout\ <<\ setw(15)\ <<\ left\ <<\ vardas\_\ <<\ setw(15)\ <<\ left\ <<\ pavarde\_\ <<\ setw(10)\ <<\ fixed\ <<\ setprecision(2)\ <<\ galutinis\_<<\ fixed\ <<\ setprecision(2)\ <<\ med\_\ <<\ endl;}
+\DoxyCodeLine{00145\ \ \ \ \ \}}
+\DoxyCodeLine{00146\ \ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{comment}{//\ friend\ funkcijos\ leidzia\ naudoti\ operatorius\ su\ klase\ stud}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keyword}{friend}\ istream\&\ operator>>(istream\&\ in,\ \mbox{\hyperlink{classstud}{stud}}\&\ s);}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keyword}{friend}\ ostream\&\ operator<<(ostream\&\ out,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classstud}{stud}}\&\ s);}
+\DoxyCodeLine{00150\ \};}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ \textcolor{comment}{//skaitymo\ ir\ rasymo\ operatoriai:}}
+\DoxyCodeLine{00153\ istream\&\ operator\ >>(istream\&\ in,\ \mbox{\hyperlink{classstud}{stud}}\&\ s)\ \{}
+\DoxyCodeLine{00154\ \ \ \ \ in\ >>\ s.vardas\_\ >>\ s.pavarde\_;}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{int}\ paz;}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{char}\ simbolis;}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordflow}{while}\ (in\ >>\ paz)\ \{}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ simbolis\ =\ in.peek();\ \textcolor{comment}{//\ in.peek\ pasiziuri\ koks\ kitas\ charas\ yra\ sraute.}}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (simbolis\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})\ \{}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ s.egzrez\_\ =\ paz;\ \textcolor{comment}{//\ paskutinis\ pazymys\ yra\ egzaminų\ rezultatas\ (nukopijuojama\ reiksme)}}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ \ \ \ \ \ in.get();\ \textcolor{comment}{//panaikiname\ \(\backslash\)n\ is\ srauto}}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \ \ \ \ s.pazymiai\_.push\_back(paz);}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ in.get();\ \textcolor{comment}{//panaikiname\ tarpa\ arba\ kita\ simboli\ po\ pazymio}}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00167\ \ \ \ \ \}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ s.skaiciuotiVidurki();}
+\DoxyCodeLine{00170\ \ \ \ \ s.skaiciuotiMediana();}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordflow}{return}\ in;}
+\DoxyCodeLine{00172\ \}}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{comment}{//\ isvesties\ operatorius\ <<}}
+\DoxyCodeLine{00175\ ostream\&\ operator\ <<(ostream\&\ out,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classstud}{stud}}\&\ s)\ \{}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{comment}{//antraste\ apdorojama\ atskirai}}
+\DoxyCodeLine{00177\ \ \ \ \ out\ <<\ setw(15)\ <<\ left\ <<\ s.vardas\_\ <<\ setw(15)\ <<\ left\ <<\ s.pavarde\_\ <<\ setw(10)\ <<\ left\ <<\ fixed\ <<\ setprecision(2)\ <<\ s.galutinis\_\ <<\ fixed\ <<\ setprecision(2)\ <<\ s.med\_\ <<\ endl;}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordflow}{return}\ out;}
+\DoxyCodeLine{00179\ \}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ STRUCTS\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,113 @@
+\doxysection{mylib.\+h}
+\hypertarget{mylib_8h_source}{}\label{mylib_8h_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MYLIB\_H\_INCLUDED}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MYLIB\_H\_INCLUDED}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <iomanip>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <algorithm>}\ \textcolor{comment}{//sort\ funkcijai}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <random>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <chrono>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <deque>}\ \textcolor{comment}{//v1.0}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <list>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <iterator>}\ \textcolor{comment}{//naudosiu\ std::advance\ list\ iteraciju\ skaiciavime}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <filesystem>}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#ifdef\ \_WIN32}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <dirent.h>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{keyword}{using\ }std::cin;}
+\DoxyCodeLine{00024\ \textcolor{keyword}{using\ }std::cout;}
+\DoxyCodeLine{00025\ \textcolor{keyword}{using\ }std::endl;}
+\DoxyCodeLine{00026\ \textcolor{keyword}{using\ }std::fixed;}
+\DoxyCodeLine{00027\ \textcolor{keyword}{using\ }std::left;}
+\DoxyCodeLine{00028\ \textcolor{keyword}{using\ }std::right;}
+\DoxyCodeLine{00029\ \textcolor{keyword}{using\ }std::setprecision;}
+\DoxyCodeLine{00030\ \textcolor{keyword}{using\ }std::setw;}
+\DoxyCodeLine{00031\ \textcolor{keyword}{using\ }std::stoi;}
+\DoxyCodeLine{00032\ \textcolor{keyword}{using\ }std::to\_string;}
+\DoxyCodeLine{00033\ \textcolor{keyword}{using\ }std::exception;}
+\DoxyCodeLine{00034\ \textcolor{keyword}{using\ }std::runtime\_error;}
+\DoxyCodeLine{00035\ \textcolor{keyword}{using\ }std::cerr;}
+\DoxyCodeLine{00036\ \textcolor{keyword}{using\ }std::sort;}
+\DoxyCodeLine{00037\ \textcolor{keyword}{using\ }std::swap;}
+\DoxyCodeLine{00038\ \textcolor{keyword}{using\ }std::string;}
+\DoxyCodeLine{00039\ \textcolor{keyword}{using\ }std::vector;}
+\DoxyCodeLine{00040\ \textcolor{keyword}{using\ }std::deque;}
+\DoxyCodeLine{00041\ \textcolor{keyword}{using\ }std::list;}
+\DoxyCodeLine{00042\ \textcolor{keyword}{using\ }std::ifstream;}
+\DoxyCodeLine{00043\ \textcolor{keyword}{using\ }std::ofstream;}
+\DoxyCodeLine{00044\ \textcolor{keyword}{using\ }std::chrono::high\_resolution\_clock;}
+\DoxyCodeLine{00045\ \textcolor{keyword}{using\ }std::chrono::duration;}
+\DoxyCodeLine{00046\ \textcolor{keyword}{using\ }std::filesystem::create\_directories;\ \textcolor{comment}{//kad\ galetu\ sukurti\ student\_files\ aplanka}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ bendrai\ naudojamos\ funkcijos}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ saugau\ po\ 11,\ kad\ uztikrinti\ jog\ nenuskaito\ pavardes\ vietoj\ vardo\ netyciom}}
+\DoxyCodeLine{00050\ \textcolor{keywordtype}{string}\ Vardas[11]\ =\ \{\textcolor{stringliteral}{"{}Tomas"{}},\ \textcolor{stringliteral}{"{}Rokas"{}},\ \textcolor{stringliteral}{"{}Teofilija"{}},\ \textcolor{stringliteral}{"{}Remigijus"{}},\ \textcolor{stringliteral}{"{}Sigmute"{}},\ \textcolor{stringliteral}{"{}Tautvile"{}},\ \textcolor{stringliteral}{"{}Ona"{}},\ \textcolor{stringliteral}{"{}Jonas"{}},\ \textcolor{stringliteral}{"{}Stasys"{}},\ \textcolor{stringliteral}{"{}Marijus"{}},\ \textcolor{stringliteral}{"{}Arvydas"{}}\};}
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{string}\ Pavarde[11]\ =\ \{\textcolor{stringliteral}{"{}Povilaitis"{}},\ \textcolor{stringliteral}{"{}Mikutavicius"{}},\ \textcolor{stringliteral}{"{}Surajev"{}},\ \textcolor{stringliteral}{"{}Meschino"{}},\ \textcolor{stringliteral}{"{}Paulauskas"{}},\ \textcolor{stringliteral}{"{}Stonkus"{}},\ \textcolor{stringliteral}{"{}Katleris"{}},\ \textcolor{stringliteral}{"{}Nauseda"{}},\ \textcolor{stringliteral}{"{}Teodosija"{}},\ \textcolor{stringliteral}{"{}Kuprys"{}},\ \textcolor{stringliteral}{"{}Sabonis"{}}\};}
+\DoxyCodeLine{00052\ std::mt19937\ gen(std::random\_device\{\}());\ \textcolor{comment}{//\ atsitiktiniu\ skaiciu\ generatorius,\ sugeneruotas\ viena\ karta\ kad\ kaskart\ nereiktu\ sukurti\ atskiro\ mt19937}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{int}\ randominis()}
+\DoxyCodeLine{00055\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{static}\ std::uniform\_int\_distribution<int>\ distrib(0,\ 10);\ \textcolor{comment}{//\ paskirsto\ sugeneruotus\ skaicius\ vienodu\ desningumu}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordflow}{return}\ distrib(gen);}
+\DoxyCodeLine{00058\ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{bool}\ arskaicius(\textcolor{keywordtype}{string}\ a)\ \textcolor{comment}{//\ tikrina\ ar\ ivestas\ string\ yra\ skaicius}}
+\DoxyCodeLine{00061\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordflow}{try}\{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ stoi(a);\ \textcolor{comment}{//\ bandome\ konvertuoti\ string\ i\ int}}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::invalid\_argument\&)\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \textcolor{comment}{//\ jei\ konvertavimas\ nepavyko,\ graziname\ false}}
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{keywordtype}{bool}\ arpazymys(\textcolor{keywordtype}{int}\ a)}
+\DoxyCodeLine{00072\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordflow}{if}\ (a\ >=\ 0\ \&\&\ a\ <=\ 10)}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00077\ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{void}\ pasirinkimai()}
+\DoxyCodeLine{00080\ \{}
+\DoxyCodeLine{00081\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Pasirinkite\ kokiu\ budu\ norite,\ kad\ programa\ nuskaitytu\ duomenis"{}}\ <<\ endl;}
+\DoxyCodeLine{00082\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}1\ -\/\ Visus\ duomenis\ suvesti\ ranka"{}}\ <<\ endl;}
+\DoxyCodeLine{00083\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}2\ -\/\ Ranka\ suvesti\ vardus\ ir\ pavardes,\ sugeneruoti\ namu\ darbu\ ir\ egzamino\ rezultatus"{}}\ <<\ endl;}
+\DoxyCodeLine{00084\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}3\ -\/\ Sugeneruoti\ visus\ duomenis\ atsitiktine\ tvarka"{}}\ <<\ endl;}
+\DoxyCodeLine{00085\ \}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \textcolor{keywordtype}{void}\ rpasirink()}
+\DoxyCodeLine{00088\ \{}
+\DoxyCodeLine{00089\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}1\ -\/\ nerikiuoti"{}}<<endl;}
+\DoxyCodeLine{00090\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}2\ -\/\ pagal\ varda"{}}<<endl;}
+\DoxyCodeLine{00091\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}3\ -\/\ pagal\ pavarde"{}}<<endl;}
+\DoxyCodeLine{00092\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}4\ -\/\ pagal\ Vid\ galutini\ rezultata"{}}<<endl;}
+\DoxyCodeLine{00093\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}5\ -\/\ pagal\ Med\ galutini\ rezultata"{}}<<endl;}
+\DoxyCodeLine{00094\ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ high\_resolution\_clock::time\_point\ startTime;\textcolor{comment}{//globalus\ kintamasis\ laiko\ matavimui}}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{void}\ startTimer()\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ startTime\ =\ high\_resolution\_clock::now();}
+\DoxyCodeLine{00100\ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \textcolor{keywordtype}{void}\ stopTimer()\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keyword}{auto}\ stopTime\ =\ high\_resolution\_clock::now();}
+\DoxyCodeLine{00104\ \ \ \ \ duration<double>\ duration\ =\ (stopTime\ -\/\ startTime);}
+\DoxyCodeLine{00105\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Laikas:\ "{}}\ <<\ fixed\ <<\ setprecision(5)\ <<\ duration.count()\ <<\ \textcolor{stringliteral}{"{}\ sekundziu"{}}\ <<\ endl;}
+\DoxyCodeLine{00106\ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MYLIB\_H\_INCLUDED}}
+
+\end{DoxyCode}

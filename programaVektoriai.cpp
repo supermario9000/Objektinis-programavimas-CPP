@@ -66,6 +66,8 @@ void vektoriaiRanka(vector<stud> &S)
             }
             input = "";//isvalome input, kad nebutu ivesta neteisinga ivestis ir nesikartotu nuolat
         }
+        S[i].skaiciuotiVidurki(); // skaiciuojame vidurki
+        S[i].skaiciuotiMediana(); // skaiciuojame mediana
         i++;//loopas kartojasi kol neparasoma 'n' vedant varda
     }
 }
@@ -102,6 +104,8 @@ void pusRandVek(vector<stud> &S)
         cout << endl << "Sugeneruotas egzamino rezultato pazymys: ";
         S[i].setEgzaminas(randominis());
         cout << S[i].egzrez() << endl;
+        S[i].skaiciuotiVidurki(); // skaiciuojame vidurki
+        S[i].skaiciuotiMediana(); // skaiciuojame mediana
         i++;
     }
 }
@@ -125,6 +129,8 @@ void visRandVek(vector<stud> &S)
             S[i].addPazymys(randominis());
         }
         S[i].setEgzaminas(randominis());
+        S[i].skaiciuotiVidurki(); // skaiciuojame vidurki
+        S[i].skaiciuotiMediana(); // skaiciuojame mediana
     }
 }
 
@@ -281,6 +287,8 @@ void skaityk(vector<stud> &S)
                     if (arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
                     {
                         S[i].setEgzaminas(stoi(zodis));
+                        S[i].skaiciuotiVidurki(); // skaiciuojame vidurki
+                        S[i].skaiciuotiMediana(); // skaiciuojame mediana
                     }
                     else
                     {
@@ -302,6 +310,8 @@ void skaityk(vector<stud> &S)
             if(arpazymys(stoi(zodis))==true) // tikriname ar ivestas skaicius yra pazymys
             {
                 S[i].setEgzaminas(stoi(zodis));
+                S[i].skaiciuotiVidurki(); // skaiciuojame vidurki
+                S[i].skaiciuotiMediana(); // skaiciuojame mediana
             }
             else
             {
@@ -313,22 +323,6 @@ void skaityk(vector<stud> &S)
     in.close();
     fileList.clear();
     cout << "Iš viso nuskaityta studentų: " << S.size() << endl; //patikriname ar veikia
-}
-
-void vidurk(vector<stud> &S)
-{
-    for (size_t i = 0; i < S.size(); i++) // dinamiskumas
-    {
-        S[i].skaiciuotiVidurki(); // skaiciuojame galutini rezultata su klases metodu
-    }
-}
-
-void median(vector<stud> &S)
-{
-    for (size_t i = 0; i < S.size(); i++)
-    {
-        S[i].skaiciuotiMediana(); // skaiciuojame mediana su klases metodu
-    }
 }
 
 void rikiuoti(int laikin, vector<stud> &S)
@@ -362,10 +356,11 @@ void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimt
     for (const auto &student : S)
     {
         if (student.galutinis() >= 5)
-            rimtuoliai.push_back(student);
+            rimtuoliai.push_back(move(student)); //taip iskart perkeliamas studentas i kita vektoriu, o ne kopijuojamas - sutaupom laiko ir resursu
         else
-            nuskriaustieji.push_back(student);
+            nuskriaustieji.push_back(move(student));
     }
+    S.clear(); // isvalome originalu vektoriu, kad jis neuzimtu vietos
 }
 
 void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
@@ -488,5 +483,9 @@ void testClass()
     in.close();
     cout<<"Nuskaitytas studentas is failo: " << endl;
     cout<< a << endl; // turetu buti toks pats kaip b, nes nuskaitytas is failo
-    cout<<"testavimas baigtas!" << endl;
+    cout<<"Nuskaitytas studentas is failo: " << endl;
+
+    //a.~stud(); destruktoriai veikia, bet jie ir taip automatiskai iskvieciami, kai objektas baigia gyvavimo cikla
+    //tuomet atminti bandoma atlaisvinti 2 kartus, programa baigia darba su klaida
+    //del to ju netestuosime
 }

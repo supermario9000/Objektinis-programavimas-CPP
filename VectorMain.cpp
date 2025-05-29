@@ -25,8 +25,6 @@ int vektoriai(int TEMP)
     }
     if (TEMP!=5) //jei nepasirinktas failu generavimas, programa vykdoma kaip iprasta
     {
-        vidurk(S);
-        median(S);
         cout<<"Kaip noresite surikiuoti duomenis?:"<<endl;
         rpasirink();//rikiavimo pasirinkimai
         int laikin;

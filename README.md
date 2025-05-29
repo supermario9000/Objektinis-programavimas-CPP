@@ -22,8 +22,52 @@ English:
 5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
 6. Have fun with the program :).
 
+## __V1.2__
 
-## __V1.1.__
+This version introduces higher level of class operators.
+
+I have designed 4 different operators for overriden methods (perdengti metodai):
+
+1. copy operator = :
+    Works by accessing an existing object of stud class. It copies it's values without doing anything to the object in itself (more similar to reading it).
+    Usage example:
+    "stud a,b; //constructing 2 objects without any primary values
+    cin>>a; //entering student data by hand
+    b=a;" //copying all values from student a to student b. Now the objects have the same values
+2. move operator = :
+    Works by accessing an existing object of stud class. It moves it's values to a selected object.
+    That means that the primary object loses its data.
+    This operator sets simple values, which aren't removed automatically after moving to 0.
+    Usage example:
+    "stud a,b; //same as in the previous example
+    cin>>a;
+    b=move(a); //moving the values from stud a to stud b
+    cout<< b; //now b displays the data of stud a
+    cout<< a;" //stud a displays nothing or 0
+3. read operator >> :
+    Works by reading input from files or by hand. However the inputs have to be of certain formulation ("name surname homework1 2 3 <...> exam")
+    Usage example:
+    "stud a;
+    cin>>a;"
+    Or:
+    "stud a;
+    ifstream in("filename.txt");
+    in>>a;
+    in.close();"
+4. write operator << :
+    Works by directly outputting data from the stud class. It has special structure, designed as a standart for all functions.
+    Usage example:
+    "stud a;
+    cin>>a;
+    cout<< a;" //outputs student's name, surname, end results
+    This method also works with files:
+    "stud a;
+    cin>>a;
+    ofstream out("filename.txt");
+    out<< a; //uses the same logic for outputting data into files
+    out.close();" 
+
+## __V1.1__
 
 This version totally changed the main data structure. I am slowly moving towards a total OOP approach.
 

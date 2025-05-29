@@ -484,7 +484,7 @@ void testClass()
     in.close();
     cout<<"Nuskaitytas studentas is failo: " << endl;
     cout<< a << endl; // turetu buti toks pats kaip b, nes nuskaitytas is failo
-    cout<<"Nuskaitytas studentas is failo: " << endl;
+    cout<<"Testavimas baigtas!" << endl;
 
     //a.~stud(); destruktoriai veikia, bet jie ir taip automatiskai iskvieciami, kai objektas baigia gyvavimo cikla
     //tuomet atminti bandoma atlaisvinti 2 kartus, programa baigia darba su klaida

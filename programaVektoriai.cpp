@@ -178,7 +178,7 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
 #endif
 }
 
-void skaityk(vector<stud> &S)
+bool skaityk(vector<stud> &S)
 {
     string path = "./Student_Files"; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
     vector<string> fileList;
@@ -323,6 +323,7 @@ void skaityk(vector<stud> &S)
     in.close();
     fileList.clear();
     cout << "Iš viso nuskaityta studentų: " << S.size() << endl; //patikriname ar veikia
+    return true; // graziname true, jei pavyko nuskaityti faila
 }
 
 void rikiuoti(int laikin, vector<stud> &S)
@@ -350,7 +351,7 @@ void rikiuoti(int laikin, vector<stud> &S)
     }    
 }
 
-void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
+bool padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
 {
     //patobulinta versija, veikianti greiciausiai is visu
     for (const auto &student : S)
@@ -361,9 +362,10 @@ void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimt
             nuskriaustieji.push_back(move(student));
     }
     S.clear(); // isvalome originalu vektoriu, kad jis neuzimtu vietos
+    return true;
 }
 
-void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
+bool spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
 {
     ofstream out("nuskriaustieji.txt");
     ofstream out2("rimtuoliai.txt");
@@ -385,6 +387,7 @@ void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
     out.close();
     out2.close();
     stopTimer(); // sustabdome laiko skaiciavima
+    return true;
 }
 
 void spausdinti(vector<stud> &S)
@@ -450,7 +453,7 @@ void generuotif()
     cout << "Sugeneruotas failas: " << failas << ".txt" << endl;
 }
 
-void testClass()
+bool testClass()
 {
     stud a, b, c;
     //sukuriame pradini studenta
@@ -489,4 +492,5 @@ void testClass()
     //a.~stud(); destruktoriai veikia, bet jie ir taip automatiskai iskvieciami, kai objektas baigia gyvavimo cikla
     //tuomet atminti bandoma atlaisvinti 2 kartus, programa baigia darba su klaida
     //del to ju netestuosime
+    return true; // graziname true, jei testas pavyko
 }

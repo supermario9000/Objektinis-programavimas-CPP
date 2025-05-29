@@ -26,6 +26,14 @@ English:
 
 This version focuses on testing and documentation.
 
+__Unit Tests__  
+I added unit tests to my program, to make testing not only easier, but also more efficient.  
+The framework I used to create these tests was __Catch2__, so to compile and run these tests a user would need to download it.  
+How to compile and run the tests:  
+1. open the terminal
+2. type "g++ -g test.cpp -o test_exec" //creates a runnable compiled program for testing
+3. type "./test_exec" //execute the created program and test it!
+
 __Documentation__  
 First of all, I generated a documentation using doxygen. It is simple and doesn't use any templates.  
 To generate one yourself, you would need these tools:  
@@ -39,6 +47,12 @@ To generate the documentation, you will have to:
 1. type "doxygen Doxyfile"  //this loads the config and reads the file
 2. cd Documentation/latex   //navigate to where the analyzed data is
 3. type "make pdf"  //this will generate a .pdf file inside latex
+
+## __V1.5__
+
+This version introduces a parent class "Zmogus", which holds the student name and surname.  
+It is an abstract class, so I created methods in "stud" class to access data inside it.  
+The tests run correctly, everything is essentially the same as in the previous version, except that the data is a little safer.
 
 ## __V1.2__
 

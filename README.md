@@ -33,21 +33,23 @@ I discovered that bigger file processing lasts for a really long time, however I
 
 Here are the test results with different optimisation flags:
 
-| struct program (v1.0) |
-| -------------------- |
-| kompiliat            | 1,000,000 | 10,000,000 |
+struct program (v1.0):
+| compiler flag            | 1,000,000 | 10,000,000 |
+| -------------------- | ---------- | --------- |
 | g                    | 183.2385 | 2068.5155 |
 | o1                   | 194.009 | 2151.2211 |
 | o2                   | 244.7038 | 2131.2762 |
 | o3                   | 281.5756 | _1838.5983_ |
 
-| class program (v1.1) |
-| ------------------- |
-| kompiliat           | 1,000,000 | 10,000,000 |
+class program (v1.1):
+| compiler flag           | 1,000,000 | 10,000,000 |
+| -------------------- | ---------- | --------- |
 | g                   | 211.92563 | 2100.8763 |
 | o1                  | _178.18559_ | 2052.4107 |
 | o2                  | 191.08189 | 2029.7401 |
 | o3                  | 228.712 | 2196.6803 |
+
+With flags O1 and O2, the class oriented project worked faster than the struct realisation, however the struct realisation with O3 flag had the best overall time compared to others.
 
 ## __V1.0.final__
 

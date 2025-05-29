@@ -34,6 +34,10 @@ How to compile and run the tests:
 2. type "g++ -g test.cpp -o test_exec" //creates a runnable compiled program for testing
 3. type "./test_exec" //execute the created program and test it!
 
+An example of how my Unit testing realisation works:
+![Screenshot 2025-05-30 010151](https://github.com/user-attachments/assets/495ffb86-b2ac-448e-86b5-222a46abac76)
+
+
 __Documentation__  
 First of all, I generated a documentation using doxygen. It is simple and doesn't use any templates.  
 To generate one yourself, you would need these tools:  

@@ -375,11 +375,12 @@ void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
 
     for (size_t i = 0; i < nuskriaustieji.size(); i++)
     {
-        out << setw(15) << left << nuskriaustieji[i].vardas() << setw(15) << left << nuskriaustieji[i].pavarde() << setw(10) << left << fixed << setprecision(2) << nuskriaustieji[i].galutinis() << fixed << setprecision(2) << nuskriaustieji[i].med() << endl;
+        out << nuskriaustieji[i]; // isvesime i faila nuskriaustuju studentus
+        // tai daro operatorius <<, kuris yra apibrėžtas klasėje stud
     }
     for (size_t i = 0; i < rimtuoliai.size(); i++)
     {
-        out2 << setw(15) << left << rimtuoliai[i].vardas() << setw(15) << left << rimtuoliai[i].pavarde() << setw(10) << left << fixed << setprecision(2) << rimtuoliai[i].galutinis() << fixed << setprecision(2) << rimtuoliai[i].med() << endl;
+        out2 << rimtuoliai[i]; // isvesime i faila rimtuoliu studentus
     }
     out.close();
     out2.close();
@@ -391,7 +392,7 @@ void spausdinti(vector<stud> &S)
     cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)
     {
-        cout << setw(15) << left << S[i].vardas() << setw(15) << left << S[i].pavarde() << setw(10) << left << fixed << setprecision(2) << S[i].galutinis() << fixed << setprecision(2) << S[i].med() << endl;
+        cout << S[i]; // isvesime i ekrana studentus
     }
 }
 

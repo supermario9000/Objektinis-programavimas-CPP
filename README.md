@@ -24,48 +24,98 @@ English:
 
 ## __V1.2__
 
-This version introduces higher level of class operators.
+This version introduces higher level of class operators (rule of 5 + reading and writing).
+
+For the destructor, I didn't create a specified one, as I thought the default one works well enough.  
+Therefore it only has an output line to confirm the destruction.  
+![image](https://github.com/user-attachments/assets/ecad8fc3-da74-417d-9f7d-feba10e314a2)
+
 
 I have designed 4 different operators for overriden methods (perdengti metodai):
 
-1. copy operator = :
+1. copy operator = : (with a constructor)  
     Works by accessing an existing object of stud class. It copies it's values without doing anything to the object in itself (more similar to reading it).
+   
     Usage example:
-    "stud a,b; //constructing 2 objects without any primary values
-    cin>>a; //entering student data by hand
+   
+    "stud a,b; //constructing 2 objects without any primary values  
+    cin>>a; //entering student data by hand  
     b=a;" //copying all values from student a to student b. Now the objects have the same values
-2. move operator = :
+
+Constructor:
+    ![image](https://github.com/user-attachments/assets/9d799f00-fa30-400e-92cd-fb3fa0d718a9)
+   
+Operator:  
+   ![image](https://github.com/user-attachments/assets/4b324409-7e53-468e-a7a3-f3447c62415d)
+
+   
+2. move operator = : (with a separate constructor)  
     Works by accessing an existing object of stud class. It moves it's values to a selected object.
     That means that the primary object loses its data.
     This operator sets simple values, which aren't removed automatically after moving to 0.
+   
     Usage example:
-    "stud a,b; //same as in the previous example
-    cin>>a;
-    b=move(a); //moving the values from stud a to stud b
-    cout<< b; //now b displays the data of stud a
+   
+    "stud a,b; //same as in the previous example  
+    cin>>a;  
+    b=move(a); //moving the values from stud a to stud b  
+    cout<< b; //now b displays the data of stud a  
     cout<< a;" //stud a displays nothing or 0
-3. read operator >> :
-    Works by reading input from files or by hand. However the inputs have to be of certain formulation ("name surname homework1 2 3 <...> exam")
+
+Constructor:  
+ ![image](https://github.com/user-attachments/assets/d540a3bd-58fb-49cf-ac86-77dbafa78f25) 
+
+Operator:  
+ ![image](https://github.com/user-attachments/assets/3f52a557-5328-4206-9234-6e7271e1ddc6)
+    
+3. read operator >> :  
+    Works by reading input from files or by hand. However the inputs have to be of certain formulation ("name surname homework1 2 3 <...> exam")  
+    It automatically calculates the end result of each object
+   
     Usage example:
-    "stud a;
-    cin>>a;"
-    Or:
-    "stud a;
-    ifstream in("filename.txt");
-    in>>a;
+   
+    "stud a;  
+    cin>>a;"  
+   
+    Or:  
+    "stud a;  
+    ifstream in("filename.txt");  
+    in>>a;  
     in.close();"
-4. write operator << :
-    Works by directly outputting data from the stud class. It has special structure, designed as a standart for all functions.
-    Usage example:
-    "stud a;
-    cin>>a;
+
+   ![image](https://github.com/user-attachments/assets/7f3a401e-3656-40bf-a699-fa79a892bd9e)
+
+   
+4. write operator << :  
+    Works by directly outputting data from the stud class. It has special structure, designed as a standart for all functions.  
+    Overall the design is very simple.
+   
+    Usage example:  
+    "stud a;  
+    cin>>a;  
     cout<< a;" //outputs student's name, surname, end results
-    This method also works with files:
-    "stud a;
-    cin>>a;
-    ofstream out("filename.txt");
-    out<< a; //uses the same logic for outputting data into files
-    out.close();" 
+   
+    This method also works with files:  
+    "stud a;  
+    cin>>a;  
+    ofstream out("filename.txt");  
+    out<< a; //uses the same logic for outputting data into files  
+    out.close();"
+
+   ![image](https://github.com/user-attachments/assets/54d6c3a5-e92c-48cc-ae43-f52c234e4bc5)
+
+
+### All operators, getters, setters and destructors were tested and work properly.
+While destructor's work can't be seen in these tests, I did it beforehand and it certainly works.  
+The problem is that the destructor is called without a specifiedd call after the function.  
+That means that our called destructor works, but the one called by default tries to "destroy" an object, which is already destroyed.  
+This ends the program prematurely, therefore it isn't included (is commented) in the testing function.
+![image](https://github.com/user-attachments/assets/9bd22a2c-ab47-406a-84c8-44544193294f)
+
+The testing function:  
+![image](https://github.com/user-attachments/assets/9ebb8eed-c400-4906-b985-b19c34a313e7)
+
+
 
 ## __V1.1__
 

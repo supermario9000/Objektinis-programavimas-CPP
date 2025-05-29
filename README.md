@@ -22,6 +22,24 @@ English:
 5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
 6. Have fun with the program :).
 
+## __V2.0__
+
+This version focuses on testing and documentation.
+
+__Documentation__  
+First of all, I generated a documentation using doxygen. It is simple and doesn't use any templates.  
+To generate one yourself, you would need these tools:  
+doxygen  
+texlive  
+graphviz  
+cmake  
+(all of which I downloaded and used in WSL terminal)
+
+To generate the documentation, you will have to:
+1. type "doxygen Doxyfile"  //this loads the config and reads the file
+2. cd Documentation/latex   //navigate to where the analyzed data is
+3. type "make pdf"  //this will generate a .pdf file inside latex
+
 ## __V1.2__
 
 This version introduces higher level of class operators (rule of 5 + reading and writing).

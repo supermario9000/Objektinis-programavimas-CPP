@@ -138,6 +138,11 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
         double median = (n % 2 == 0) ? (pazymiai_[n/2 - 1] + pazymiai_[n/2]) / 2.0 : pazymiai_[n/2]; //salyga ? teisinga : klaidinga
         med_ = 0.4 * median + 0.6 * egzrez_;
     }
+
+    // Išvesties metodas (perdengia abstraktų Zmogus klasės metodą)
+    void spausdinti() const override {
+        cout << setw(15) << left << vardas_ << setw(15) << left << pavarde_ << setw(10) << fixed << setprecision(2) << galutinis_<< fixed << setprecision(2) << med_ << endl;
+    }
  
     // friend funkcijos leidzia naudoti operatorius su klase stud
     friend istream& operator>>(istream& in, stud& s);

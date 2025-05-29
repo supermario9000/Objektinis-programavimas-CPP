@@ -23,6 +23,32 @@ English:
 6. Have fun with the program :).
 
 
+## __V1.1.__
+
+This version totally changed the main data structure. I am slowly moving towards a total OOP approach.
+
+When moving from struct to a class, I needed to check the performance of my program. This time the experiment was done on the performance of the main loop with different compiler flags (O1, O2 and O3). I also included the default compiling method in the table for comparison.
+
+I discovered that bigger file processing lasts for a really long time, however I didn't change it because of the previous version. I wanted to compare how my solution works in the new scenario without making any changes. Perhaps that was my mistake, therefore I will most likely fix this issue in both repositories with the next version (v1.2).
+
+Here are the test results with different optimisation flags:
+
+| struct program (v1.0) |
+| -------------------- |
+| kompiliat            | 1,000,000 | 10,000,000 |
+| g                    | 183.2385 | 2068.5155 |
+| o1                   | 194.009 | 2151.2211 |
+| o2                   | 244.7038 | 2131.2762 |
+| o3                   | 281.5756 | _1838.5983_ |
+
+| class program (v1.1) |
+| ------------------- |
+| kompiliat           | 1,000,000 | 10,000,000 |
+| g                   | 211.92563 | 2100.8763 |
+| o1                  | _178.18559_ | 2052.4107 |
+| o2                  | 191.08189 | 2029.7401 |
+| o3                  | 228.712 | 2196.6803 |
+
 ## __V1.0.final__
 
 In this version I tested different strategies for data splitting.

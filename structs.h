@@ -6,6 +6,7 @@
 #include <algorithm>
 
 using std::string;
+using std::move;
 
 /*
 struct stud
@@ -31,6 +32,54 @@ class stud
     stud() = default; //defaultinis konstruktorius
     stud(const string& vardas, const string& pavarde, const vector<int>& pazymiai, int egzrez) // konstruktorius su parametrais
         : vardas_(vardas), pavarde_(pavarde), pazymiai_(pazymiai), egzrez_(egzrez) {}
+
+    // Copy konstruktorius
+    stud(const stud& other) //& leidžia perduoti objekto adresą, kad būtų galima naudoti jo duomenis (kaip perskaityti)
+        : vardas_(other.vardas_), pavarde_(other.pavarde_),
+          pazymiai_(other.pazymiai_), egzrez_(other.egzrez_),
+          galutinis_(other.galutinis_), med_(other.med_) {}
+
+    // Move konstruktorius (sukuriamas other adresas)
+    stud(stud&& other) noexcept //&& leidzia objekto vertes pakeisti, siuo atveju perkelti i kita objekta
+        : vardas_(move(other.vardas_)),
+          pavarde_(move(other.pavarde_)),
+          pazymiai_(move(other.pazymiai_)),
+          egzrez_(other.egzrez_),
+          galutinis_(other.galutinis_),
+          med_(other.med_) {}
+
+    // Copy assignment operator
+    stud& operator=(const stud& other)
+    {
+        if (this != &other)
+        {
+            vardas_ = other.vardas_;
+            pavarde_ = other.pavarde_;
+            pazymiai_ = other.pazymiai_;
+            egzrez_ = other.egzrez_;
+            galutinis_ = other.galutinis_;
+            med_ = other.med_;
+        }
+        return *this;
+    }
+
+    // Move operatorius (kuris perkelia objekto vertes i kita objekta)
+    stud& operator=(stud&& other) noexcept //noexcept leidzia nurodyti, kad operacija gali nepavykti
+    {
+        if (this != &other)
+        {
+            vardas_ = std::move(other.vardas_);
+            pavarde_ = std::move(other.pavarde_);
+            pazymiai_ = std::move(other.pazymiai_);
+            egzrez_ = other.egzrez_;
+            galutinis_ = other.galutinis_;
+            med_ = other.med_;
+        }
+        return *this;
+    }
+
+    // destruktorius
+    ~stud() = default;
 
     // Setteriai leidzia pakeisti privacius objekto duomenis, i juos galima irasyti salygas
     void setVardas(const string& vardas) { vardas_ = vardas; }
@@ -74,8 +123,8 @@ class stud
         med_ = 0.4 * median + 0.6 * egzrez_;
     }
 
-    //destruktorius
-    ~stud() = default; // defaultinis desgtruktorius, kurio kol kas uztenka siai klasei
+    //skaitymo ir rasymo operatoriai:
+    
 };
 
 #endif // STRUCTS_H

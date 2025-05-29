@@ -75,9 +75,13 @@ class stud
             vardas_ = move(other.vardas_);
             pavarde_ = move(other.pavarde_);
             pazymiai_ = move(other.pazymiai_);
-            egzrez_ = other.egzrez_;
+            egzrez_ = other.egzrez_; //sitie perkeliami automatiskai, nes tai yra primityvus tipas
             galutinis_ = other.galutinis_;
             med_ = other.med_;
+
+            other.egzrez_ = 0; //panaikiname objekte uzsilikusius skaicius (kadangi jie nera sudetingesni konteineriai, ju move nepanaikina)
+            other.galutinis_ = 0.0;
+            other.med_ = 0.0;
         }
         return *this;
     }
@@ -134,6 +138,7 @@ class stud
 
 //skaitymo ir rasymo operatoriai:
 // ivesties operatorius >>
+//sis operatorius gali nuskaityti studento vardą, pavardę, namų darbų pažymius ir egzaminų rezultatą iš srauto ir failo
 istream& operator >>(istream& in, stud& s) {
     in >> s.vardas_ >> s.pavarde_;
     int paz;

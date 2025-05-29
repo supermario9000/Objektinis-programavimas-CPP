@@ -10,9 +10,14 @@ int vektoriai(int TEMP)
         pusRandVek(S);
     else if (TEMP == 4)
         skaityk(S);
+    else if (TEMP == 6)//ikisau cia, maniau taip lengviau surasti
+        {
+            testClass();
+            return 0; // testavimas baigtas, graziname 0, kad programa baigtu darba
+        }
     else if (TEMP == 5)
         generuotif();//failu generavimas, kuriam nereikalingas jokio studento ivedimas
-    else
+    else //pvz if == 3
     {
         if (TEMP != 3)
             cout << "Pasirinkote klaidingai, aktyvuosime visu duomenu generavima..." << endl;

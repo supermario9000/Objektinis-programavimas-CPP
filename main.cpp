@@ -49,6 +49,7 @@ int main() // is esmes pagrindinio meniu funkcija
         pasirinkimai();
         cout<<"4 - duomenu ivestis ir isvedimas is failu"<<endl;
         cout<<"5 - failu su studentu rezultatais generavimas"<<endl;
+        cout<<"6 - klases operatoriu, konstruktoriu testavimas"<<endl; 
         cin >> temp;
         vektoriai(temp);
     }

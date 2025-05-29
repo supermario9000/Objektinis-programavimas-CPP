@@ -453,3 +453,40 @@ void generuotif()
     out.close();
     cout << "Sugeneruotas failas: " << failas << ".txt" << endl;
 }
+
+void testClass()
+{
+    stud a, b, c;
+    //sukuriame pradini studenta
+    a.setVardas("Jonas");
+    a.setPavarde("Jonaitis");
+    a.addPazymys(8);
+    a.addPazymys(9);
+    a.addPazymys(10);
+    a.addPazymys(7);
+    a.addPazymys(6);
+    a.setEgzaminas(9);
+    a.skaiciuotiVidurki();
+    a.skaiciuotiMediana();
+    cout<<"sukurtas studentas: " << endl;
+    cout<< a << endl;
+    b = a; // copy assignment operatorius
+    cout<<"kopijuotas studentas: " << endl;
+    cout<< b << endl;
+    c = move(a); // move assignment operatorius
+    cout<<"perkeliamas studentas: " << endl;
+    cout<< c << endl;
+    cout<<"originalus studentas po perkėlimo: " << endl;
+    cout<< a << endl; // a turetu buti tuscias, nes buvo perkeltas i c
+
+    //nuskaitysime a is failo
+    //norint, kad sita funkcija veiktu, reikia sukurti 1 iraso faila su generavimo funkcija (t.y. pasirinkti 5 ir generuoti test.txt faila)
+    ifstream in("Student_Files/test.txt");
+    string pavadinimas;
+    getline(in, pavadinimas); // praleidziame pirmaja eilute
+    in>>a; // naudosime operatoriu >>, kuris yra friend funkcija
+    in.close();
+    cout<<"Nuskaitytas studentas is failo: " << endl;
+    cout<< a << endl; // turetu buti toks pats kaip b, nes nuskaitytas is failo
+    cout<<"testavimas baigtas!" << endl;
+}

@@ -139,8 +139,8 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
         size_t n = pazymiai_.size();
         double median = (n % 2 == 0) ? (pazymiai_[n/2 - 1] + pazymiai_[n/2]) / 2.0 : pazymiai_[n/2]; //salyga ? teisinga : klaidinga
         med_ = 0.4 * median + 0.6 * egzrez_;
-    }
-
+    } //sad 
+ 
     // friend funkcijos leidzia naudoti operatorius su klase stud
     friend istream& operator>>(istream& in, stud& s);
     friend ostream& operator<<(ostream& out, const stud& s);

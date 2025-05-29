@@ -12,23 +12,30 @@ using std::move;
 using std::istream;
 using std::ostream;
 
-/*
-struct stud
-{
-    string vardas, pavarde;
-    vector<int> pazymiai;
-    int egzrez; //nemaniau kad reikai rasyti viska double
-    double galutinis, med; //galutiniai rezultatai
+class Zmogus { // Zmogus yra bazinė klasė, kuri bus naudojama kaip pagrindas kitoms klasėms
+protected:
+    string vardas_, pavarde_; //protected leidžia prieiti prie šių kintamųjų iš paveldėtų klasių
+public:
+    Zmogus() = default;
+    Zmogus(const string& vardas, const string& pavarde) //konstruktorius su parametrais
+        : vardas_(vardas), pavarde_(pavarde) {}
+
+    virtual ~Zmogus() = default; //virtual destruktorius leidžia tinkamai išvalyti išteklius, jei klasė yra paveldima
+
+    // Getteriai
+    string vardas() const { return vardas_; }
+    string pavarde() const { return pavarde_; }
+
+    // Setteriai
+    void setVardas(const string& vardas) { vardas_ = vardas; }
+    void setPavarde(const string& pavarde) { pavarde_ = pavarde; }
+
+    // Pure virtual function (abstract)
+    // virtual void spausdinti() const = 0;
 };
-*/
 
-//getteriai leidzia perskaityti privacius kintamuosius, bet ne juos keisti
-//setteriai leidzia irasyti privacius kintamuosius, bet ne juos skaityti
-
-class stud
-{
+class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus klasę
     private: // privatus kintamieji, kurie bus naudojami tik klasės viduje (apibudinti objekta)
-        string vardas_, pavarde_;
         vector<int> pazymiai_;
         int egzrez_; //egzaminų rezultatas
         double galutinis_, med_; //galutiniai rezultatai

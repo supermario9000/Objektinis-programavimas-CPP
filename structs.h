@@ -87,7 +87,10 @@ class stud
     }
 
     // destruktorius
-    ~stud() = default;
+    ~stud() {
+        cout<< "Destruktorius iskvietas studentui: " << vardas_ << " " << pavarde_ << endl;
+        // destruktorius automatiškai išvalys vektorius ir kitus primityvius tipus
+    }
 
     // Setteriai leidzia pakeisti privacius objekto duomenis, i juos galima irasyti salygas
     void setVardas(const string& vardas) { vardas_ = vardas; }

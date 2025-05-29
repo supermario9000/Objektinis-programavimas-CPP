@@ -41,25 +41,27 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
         double galutinis_, med_; //galutiniai rezultatai
     public:
     stud() = default; //defaultinis konstruktorius
-    stud(const string& vardas, const string& pavarde, const vector<int>& pazymiai, int egzrez) // konstruktorius su parametrais
-        : vardas_(vardas), pavarde_(pavarde), pazymiai_(pazymiai), egzrez_(egzrez) {}
+    stud(const string& vardas, const string& pavarde,
+              const vector<int>& pazymiai, int egzrez)
+        : Zmogus(vardas, pavarde), pazymiai_(pazymiai), egzrez_(egzrez) {}
 
-    // Copy konstruktorius
-    stud(const stud& other) //& leidžia perduoti objekto adresą, kad būtų galima naudoti jo duomenis (kaip perskaityti)
-        : vardas_(other.vardas_), pavarde_(other.pavarde_),
+    // Copy
+    stud(const stud& other)
+        : Zmogus(other.vardas_, other.pavarde_),
           pazymiai_(other.pazymiai_), egzrez_(other.egzrez_),
           galutinis_(other.galutinis_), med_(other.med_) {}
 
-    // Move konstruktorius (sukuriamas other adresas)
-    stud(stud&& other) noexcept //&& leidzia objekto vertes pakeisti, siuo atveju perkelti i kita objekta
-        : vardas_(move(other.vardas_)),
-          pavarde_(move(other.pavarde_)),
-          pazymiai_(move(other.pazymiai_)),
-          egzrez_(other.egzrez_),
-          galutinis_(other.galutinis_),
-          med_(other.med_) {}
+    // Move
+    stud(stud&& other) noexcept
+        : Zmogus(move(other.vardas_), move(other.pavarde_)),
+          pazymiai_(move(other.pazymiai_)), egzrez_(other.egzrez_),
+          galutinis_(other.galutinis_), med_(other.med_) {
+        other.egzrez_ = 0;
+        other.galutinis_ = 0.0;
+        other.med_ = 0.0;
+    }
 
-    // Copy assignment operator
+    // Copy 
     stud& operator=(const stud& other) //iskvieciamas taip: stud a,b; a=b;
     {
         if (this != &other)//this - tas objektas, i kuri kopijuojame arba perkeliame duomenis
@@ -99,17 +101,13 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
         // destruktorius automatiškai išvalys vektorius ir kitus primityvius tipus
     }
 
-    // Setteriai leidzia pakeisti privacius objekto duomenis, i juos galima irasyti salygas
-    void setVardas(const string& vardas) { vardas_ = vardas; }
-    void setPavarde(const string& pavarde) { pavarde_ = pavarde; }
+    // Setteriai
     void addPazymys(int pazymys) { pazymiai_.push_back(pazymys); }
     void setEgzaminas(int egz) { egzrez_ = egz; }
     void setGalutinis(double g) { galutinis_ = g; }
     void setMediana(double m) { med_ = m; }
 
-    // Getteriai leidzia pasiekti (skaityti) privacius objekto duomenis
-    string vardas() const { return vardas_; }
-    string pavarde() const { return pavarde_; }
+    // Getteriai
     vector<int> pazymiai() const { return pazymiai_; }
     int egzrez() const { return egzrez_; }
     double galutinis() const { return galutinis_; }
@@ -139,7 +137,7 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
         size_t n = pazymiai_.size();
         double median = (n % 2 == 0) ? (pazymiai_[n/2 - 1] + pazymiai_[n/2]) / 2.0 : pazymiai_[n/2]; //salyga ? teisinga : klaidinga
         med_ = 0.4 * median + 0.6 * egzrez_;
-    } //sad 
+    }
  
     // friend funkcijos leidzia naudoti operatorius su klase stud
     friend istream& operator>>(istream& in, stud& s);
@@ -147,8 +145,6 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
 };
 
 //skaitymo ir rasymo operatoriai:
-// ivesties operatorius >>
-//sis operatorius gali nuskaityti studento vardą, pavardę, namų darbų pažymius ir egzaminų rezultatą iš srauto ir failo
 istream& operator >>(istream& in, stud& s) {
     in >> s.vardas_ >> s.pavarde_;
     int paz;

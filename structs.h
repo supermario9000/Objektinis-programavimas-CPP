@@ -30,8 +30,8 @@ public:
     void setVardas(const string& vardas) { vardas_ = vardas; }
     void setPavarde(const string& pavarde) { pavarde_ = pavarde; }
 
-    // Pure virtual function (abstract)
-    // virtual void spausdinti() const = 0;
+    // abstraktus metodas, kuris bus privalomas visoms paveldėtoms klasėms
+    virtual void spausdinti() const = 0; // sis metodas padaro, kad Zmogus yra abstrakti klase, kuri negali buti sukurta tiesiogiai
 };
 
 class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus klasę

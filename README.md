@@ -22,6 +22,12 @@ English:
 5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
 6. Have fun with the program :).
 
+## __V1.5__
+
+This version introduces a parent class "Zmogus", which holds the student name and surname.  
+It is an abstract class, so I created methods in "stud" class to access data inside it.  
+The tests run correctly, everything is essentially the same as in the previous version, except that the data is a little safer.
+
 ## __V1.2__
 
 This version introduces higher level of class operators (rule of 5 + reading and writing).

@@ -4,9 +4,13 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <iostream>
+
 
 using std::string;
 using std::move;
+using std::istream;
+using std::ostream;
 
 /*
 struct stud
@@ -49,9 +53,9 @@ class stud
           med_(other.med_) {}
 
     // Copy assignment operator
-    stud& operator=(const stud& other)
+    stud& operator=(const stud& other) //iskvieciamas taip: stud a,b; a=b;
     {
-        if (this != &other)
+        if (this != &other)//this - tas objektas, i kuri kopijuojame arba perkeliame duomenis
         {
             vardas_ = other.vardas_;
             pavarde_ = other.pavarde_;
@@ -65,12 +69,12 @@ class stud
 
     // Move operatorius (kuris perkelia objekto vertes i kita objekta)
     stud& operator=(stud&& other) noexcept //noexcept leidzia nurodyti, kad operacija gali nepavykti
-    {
-        if (this != &other)
+    { //iskvieciamas taip: stud a,b; a=move(b); Tai reiskia, b bus perkeltas i a.
+        if (this != &other) 
         {
-            vardas_ = std::move(other.vardas_);
-            pavarde_ = std::move(other.pavarde_);
-            pazymiai_ = std::move(other.pazymiai_);
+            vardas_ = move(other.vardas_);
+            pavarde_ = move(other.pavarde_);
+            pazymiai_ = move(other.pazymiai_);
             egzrez_ = other.egzrez_;
             galutinis_ = other.galutinis_;
             med_ = other.med_;
@@ -123,8 +127,39 @@ class stud
         med_ = 0.4 * median + 0.6 * egzrez_;
     }
 
-    //skaitymo ir rasymo operatoriai:
-    
+    // friend funkcijos leidzia naudoti operatorius su klase stud
+    friend istream& operator>>(istream& in, stud& s);
+    friend ostream& operator<<(ostream& out, const stud& s);
 };
+
+//skaitymo ir rasymo operatoriai:
+// ivesties operatorius >>
+istream& operator >>(istream& in, stud& s) {
+    in >> s.vardas_ >> s.pavarde_;
+    int paz;
+    char simbolis;
+    while (in >> paz) {
+        simbolis = in.peek(); // in.peek pasiziuri koks kitas charas yra sraute.
+        if (simbolis == '\n') {
+            s.egzrez_ = paz; // paskutinis pazymys yra egzaminų rezultatas (nukopijuojama reiksme)
+            in.get(); //panaikiname \n is srauto
+            break;
+        } else {
+            s.pazymiai_.push_back(paz);
+            in.get(); //panaikiname tarpa arba kita simboli po pazymio
+        }
+    }
+
+    s.skaiciuotiVidurki();
+    s.skaiciuotiMediana();
+    return in;
+}
+
+    // isvesties operatorius <<
+ostream& operator <<(ostream& out, const stud& s) {
+    //antraste apdorojama atskirai
+    out << setw(15) << left << s.vardas_ << setw(15) << left << s.pavarde_ << setw(10) << left << fixed << setprecision(2) << s.galutinis_ << fixed << setprecision(2) << s.med_ << endl;
+    return out;
+}
 
 #endif // STRUCTS_H

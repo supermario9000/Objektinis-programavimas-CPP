@@ -20,7 +20,7 @@ public:
     Zmogus(const string& vardas, const string& pavarde) //konstruktorius su parametrais
         : vardas_(vardas), pavarde_(pavarde) {}
 
-    virtual ~Zmogus() = default; //virtual destruktorius leidžia tinkamai išvalyti išteklius, jei klasė yra paveldima
+    virtual ~Zmogus() = default;  //virtual destruktorius leidžia tinkamai išvalyti išteklius, jei klasė yra paveldima
 
     // Getteriai
     string vardas() const { return vardas_; }

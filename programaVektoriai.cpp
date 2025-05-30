@@ -1,7 +1,8 @@
 #include "mylib.h"
 #include "structs.h"
+#include "vector.hpp"
 
-void vektoriaiRanka(vector<stud> &S)
+void vektoriaiRanka(Vector<stud> &S)
 {
     int i = 0;
     while (true)
@@ -72,7 +73,7 @@ void vektoriaiRanka(vector<stud> &S)
     }
 }
 
-void pusRandVek(vector<stud> &S)
+void pusRandVek(Vector<stud> &S)
 {
     int m;
     cout<<"Iveskite namu darbu pazymiu skaiciu:";
@@ -110,7 +111,7 @@ void pusRandVek(vector<stud> &S)
     }
 }
 
-void visRandVek(vector<stud> &S)
+void visRandVek(Vector<stud> &S)
 {
     int n,m;
     cout<<"Iveskite studentu skaiciu:";
@@ -134,7 +135,7 @@ void visRandVek(vector<stud> &S)
     }
 }
 
-void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas pagal operacine sistema
+void txtfailai(const string &path, Vector<string> &fileList) // Failu parodymas pagal operacine sistema
 {
     int i = 0; // i - indeksas, kuri gali naudoti abi operacines sistemos.
 #ifdef _WIN32
@@ -178,11 +179,11 @@ void txtfailai(const string &path, vector<string> &fileList) // Failu parodymas 
 #endif
 }
 
-void skaityk(vector<stud> &S)
+void skaityk(Vector<stud> &S)
 {
     string path = "./Student_Files"; // kur ieskoti failu. Irasydami . gausime visus esame aplanke
-    vector<string> fileList;
-    vector<string> patikrList;
+    Vector<string> fileList;
+    Vector<string> patikrList;
     try 
     {// tikriname ar egzistuoja bent kokie failai
         txtfailai(path, fileList);
@@ -325,7 +326,7 @@ void skaityk(vector<stud> &S)
     cout << "Iš viso nuskaityta studentų: " << S.size() << endl; //patikriname ar veikia
 }
 
-void rikiuoti(int laikin, vector<stud> &S)
+void rikiuoti(int laikin, Vector<stud> &S)
 {
     if(laikin==1)return;
     if (laikin == 2) { //pamazinau algoritmo sudetinguma, is O n^2 i O logn
@@ -350,7 +351,7 @@ void rikiuoti(int laikin, vector<stud> &S)
     }    
 }
 
-void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
+void padalinti(Vector<stud> &S, Vector<stud> &nuskriaustieji, Vector<stud> &rimtuoliai)
 {
     //patobulinta versija, veikianti greiciausiai is visu
     for (const auto &student : S)
@@ -363,7 +364,7 @@ void padalinti(vector<stud> &S, vector<stud> &nuskriaustieji, vector<stud> &rimt
     S.clear(); // isvalome originalu vektoriu, kad jis neuzimtu vietos
 }
 
-void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
+void spausfail(Vector<stud> &nuskriaustieji, Vector<stud> &rimtuoliai)
 {
     ofstream out("nuskriaustieji.txt");
     ofstream out2("rimtuoliai.txt");
@@ -387,7 +388,7 @@ void spausfail(vector<stud> &nuskriaustieji, vector<stud> &rimtuoliai)
     stopTimer(); // sustabdome laiko skaiciavima
 }
 
-void spausdinti(vector<stud> &S)
+void spausdinti(Vector<stud> &S)
 {
     cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
     for (size_t i = 0; i < S.size(); i++)

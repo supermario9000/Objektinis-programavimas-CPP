@@ -2,7 +2,7 @@
 
 int vektoriai(int TEMP)
 {
-    vector<stud> S, nuskriaustieji, rimtuoliai;
+    Vector<stud> S, nuskriaustieji, rimtuoliai;
 
     if (TEMP == 1)
         vektoriaiRanka(S);

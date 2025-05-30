@@ -142,7 +142,6 @@ class Vector {
 
         void pop_back() {
             if (size_ > 0) {
-                data_[size_ - 1] = ~A(); // Isvalome paskutinį elementą
                 --size_;
             }
         }
@@ -220,6 +219,12 @@ class Vector {
         
         size_t capacity() const {
             return capacity_;
+        }
+
+        //=================kiti metodai======================== (neveikia v1.5)
+
+        void sort(bool (*compare)(const A&, const A&)) {
+            std::sort(data_, data_ + size_, compare); // Rikiuoja elementus pagal pateiktą palyginimo funkciją
         }
 };
 

@@ -96,10 +96,7 @@ class stud : public Zmogus { // stud yra studento klasė, kuri paveldi Zmogus kl
     }
 
     // destruktorius
-    ~stud() {
-        cout<< "Destruktorius iskvietas studentui: " << vardas_ << " " << pavarde_ << endl;
-        // destruktorius automatiškai išvalys vektorius ir kitus primityvius tipus
-    }
+    ~stud() = default; // default destruktorius, kuris automatiškai išvalys išteklius (neisveda kai istrina, nes trukdo testavimui)
 
     // Setteriai
     void addPazymys(int pazymys) { pazymiai_.push_back(pazymys); }

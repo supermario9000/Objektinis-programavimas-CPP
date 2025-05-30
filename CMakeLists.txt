@@ -1,7 +1,11 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Project name and version
-project(PSSP VERSION 1.0)
+project(PSSP VERSION 3.0)
+
+# pridedu pagrindines bibliotekas
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static-libgcc -static-libstdc++")
+
 
 # Use C++17
 set(CMAKE_CXX_STANDARD 17)

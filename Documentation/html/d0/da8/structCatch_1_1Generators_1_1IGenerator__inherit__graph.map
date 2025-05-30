@@ -1,0 +1,19 @@
+<map id="Catch::Generators::IGenerator&lt; T &gt;" name="Catch::Generators::IGenerator&lt; T &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="556,173,695,273"/>
+<area shape="rect" id="Node000003" href="$d0/d2d/classCatch_1_1Generators_1_1FilterGenerator.html" title=" " alt="" coords="5,321,144,456"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="542,233,459,242,361,259,257,286,157,324,146,330,143,325,155,319,255,280,359,254,458,237,542,227"/>
+<area shape="rect" id="Node000004" href="$d5/de5/classCatch_1_1Generators_1_1FixedValuesGenerator.html" title=" " alt="" coords="168,329,363,449"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="544,255,462,286,376,324,362,331,360,326,374,319,460,281,542,250"/>
+<area shape="rect" id="Node000005" href="$d9/dbd/classCatch_1_1Generators_1_1Generators.html" title=" " alt="" coords="387,329,525,449"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="567,285,519,330,516,326,563,281"/>
+<area shape="rect" id="Node000006" href="$dc/d4f/classCatch_1_1Generators_1_1MapGenerator.html" title=" " alt="" coords="549,321,701,456"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="628,287,628,321,623,321,623,287"/>
+<area shape="rect" id="Node000007" href="$de/dd1/classCatch_1_1Generators_1_1RepeatGenerator.html" title=" " alt="" coords="725,329,888,449"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="692,281,743,326,739,330,688,285"/>
+<area shape="rect" id="Node000008" href="$d0/d54/classCatch_1_1Generators_1_1SingleValueGenerator.html" title=" " alt="" coords="913,329,1106,449"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="709,246,802,278,901,319,916,326,913,331,899,324,801,283,707,251"/>
+<area shape="rect" id="Node000009" href="$d9/d00/classCatch_1_1Generators_1_1TakeGenerator.html" title=" " alt="" coords="1131,329,1277,449"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="709,227,797,236,901,253,1012,280,1067,298,1120,319,1134,326,1131,331,1118,324,1065,303,1011,285,900,258,796,241,708,232"/>
+<area shape="rect" id="Node000002" href="$da/d17/classCatch_1_1Generators_1_1GeneratorUntypedBase.html" title=" " alt="" coords="525,5,726,125"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="628,139,628,173,623,173,623,139"/>
+</map>

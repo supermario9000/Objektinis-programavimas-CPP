@@ -1,0 +1,497 @@
+\doxysection{programa\+Vektoriai.\+cpp}
+\hypertarget{programaVektoriai_8cpp_source}{}\label{programaVektoriai_8cpp_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ "{}mylib.h"{}}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}structs.h"{}}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{keywordtype}{void}\ vektoriaiRanka(vector<stud>\ \&S)}
+\DoxyCodeLine{00005\ \{}
+\DoxyCodeLine{00006\ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ 0;}
+\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00008\ \ \ \ \ \{}
+\DoxyCodeLine{00009\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ vardas=\textcolor{stringliteral}{"{}"{}},\ pavarde=\textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ S.push\_back(\mbox{\hyperlink{classstud}{stud}}());\ \textcolor{comment}{//\ perejimas\ i\ kita\ \ eilute,\ vietos\ alokavimas}}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ studento\ varda\ (arba\ 'n',\ jei\ ivedete\ visus\ studentu\ duomenis):"{}}\ <<\ endl;}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ cin\ >>\ vardas;}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (vardas\ ==\ \textcolor{stringliteral}{"{}n"{}})}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S.pop\_back();\ \textcolor{comment}{//\ jei\ ivestas\ 'n',\ istriname\ paskutini\ studento\ objekta}}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ S[i].setVardas(vardas);\ \textcolor{comment}{//\ nustatome\ varda\ studentui}}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ studento\ pavarde:"{}}\ <<\ endl;}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ cin\ >>\ pavarde;}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ S[i].setPavarde(pavarde);\ \textcolor{comment}{//\ nustatome\ pavarde\ studentui}}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ studento\ namu\ darbu\ pazymius,\ po\ kiekvieno\ spauskite\ enter,\ jei\ studentas\ negavo\ visu\ pazymiu,\ ivedus\ visus\ iveskite\ n:"{}}\ <<\ endl;}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ j=0;}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ input;}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{comment}{//pazymiu\ ivedimas}}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ studento\ "{}}\ <<\ j\ +\ 1\ <<\ \textcolor{stringliteral}{"{}\ namu\ darbu\ pazymi\ (arba\ 'n',\ jei\ norite\ baigti\ pazymiu\ ivedima):\ "{}};}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ cin\ >>\ input;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (input\ ==\ \textcolor{stringliteral}{"{}n"{}})}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ pazymys\ =\ stoi(input);}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!arpazymys(pazymys))\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Pazymys\ turi\ buti\ tarp\ 0\ ir\ 10!"{}});}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].addPazymys(pazymys);\ \textcolor{comment}{//setteris\ pushbackina\ automatiskai}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ pazymys\ <<\ endl;}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ j++;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::invalid\_argument\&)\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Netinkama\ ivestis.\ Iveskite\ skaiciu!"{}}\ <<\ endl;}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::out\_of\_range\&\ e)\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ e.what()\ <<\ endl;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Egzamino\ rezultato\ ivedimas}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ studento\ egzamino\ rezultata:\ "{}};}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ cin\ >>\ input;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arpazymys(stoi(input))\ ==\ \textcolor{keyword}{false})\ \textcolor{comment}{//input\ deklaruotas\ pries\ pazymiu\ ivedima}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ std::out\_of\_range(\textcolor{stringliteral}{"{}Egzamino\ rezultatas\ turi\ buti\ tarp\ 0\ ir\ 10!"{}});}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].setEgzaminas(stoi(input));}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::invalid\_argument\&)\ \{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Netinkama\ ivestis.\ Iveskite\ skaiciu!"{}}\ <<\ endl;}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ std::out\_of\_range\&\ e)\ \{}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ e.what()\ <<\ endl;}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \ \ \ \ input\ =\ \textcolor{stringliteral}{"{}"{}};\textcolor{comment}{//isvalome\ input,\ kad\ nebutu\ ivesta\ neteisinga\ ivestis\ ir\ nesikartotu\ nuolat}}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ S[i].skaiciuotiVidurki();\ \textcolor{comment}{//\ skaiciuojame\ vidurki}}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ S[i].skaiciuotiMediana();\ \textcolor{comment}{//\ skaiciuojame\ mediana}}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ i++;\textcolor{comment}{//loopas\ kartojasi\ kol\ neparasoma\ 'n'\ vedant\ varda}}
+\DoxyCodeLine{00072\ \ \ \ \ \}}
+\DoxyCodeLine{00073\ \}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \textcolor{keywordtype}{void}\ pusRandVek(vector<stud>\ \&S)}
+\DoxyCodeLine{00076\ \{}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{int}\ m;}
+\DoxyCodeLine{00078\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Iveskite\ namu\ darbu\ pazymiu\ skaiciu:"{}};}
+\DoxyCodeLine{00079\ \ \ \ \ cin>>m;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ 0;}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00083\ \ \ \ \ \{}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ vardas=\ \textcolor{stringliteral}{"{}"{}},\ pavarde=\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ S.push\_back(\mbox{\hyperlink{classstud}{stud}}());}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ kito\ studento\ varda\ (arba\ 'n',\ jei\ ivedete\ visus\ studentu\ duomenis):"{}}\ <<\ endl;}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ cin\ >>\ vardas;}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (vardas\ ==\ \textcolor{stringliteral}{"{}n"{}})}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \ \ \ \ S.pop\_back();\ \textcolor{comment}{//istriname\ paskutini\ objekta}}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ S[i].setVardas(vardas);}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ studento\ pavarde:\ "{}};}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ cin\ >>\ pavarde;}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Sugeneruoti\ namu\ darbu\ pazymiai:\ "{}};}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ m;\ j++)}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \ \ \ \ S[i].addPazymys(randominis());}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ S[i].pazymiai()[j]\ <<\ \textcolor{stringliteral}{"{}\ "{}};\ \textcolor{comment}{//\ prieiname\ prie\ j\ elemento\ pazymiai\_\ vektoriuje}}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ cout\ <<\ endl\ <<\ \textcolor{stringliteral}{"{}Sugeneruotas\ egzamino\ rezultato\ pazymys:\ "{}};}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ S[i].setEgzaminas(randominis());}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ cout\ <<\ S[i].egzrez()\ <<\ endl;}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ S[i].skaiciuotiVidurki();\ \textcolor{comment}{//\ skaiciuojame\ vidurki}}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ S[i].skaiciuotiMediana();\ \textcolor{comment}{//\ skaiciuojame\ mediana}}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00111\ \}}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{keywordtype}{void}\ visRandVek(vector<stud>\ \&S)}
+\DoxyCodeLine{00114\ \{}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{int}\ n,m;}
+\DoxyCodeLine{00116\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Iveskite\ studentu\ skaiciu:"{}};}
+\DoxyCodeLine{00117\ \ \ \ \ cin>>n;}
+\DoxyCodeLine{00118\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Iveskite\ namu\ darbu\ pazymiu\ skaiciu:"{}};}
+\DoxyCodeLine{00119\ \ \ \ \ cin>>m;}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n;\ i++)}
+\DoxyCodeLine{00122\ \ \ \ \ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ S.push\_back(\mbox{\hyperlink{classstud}{stud}}());\ \textcolor{comment}{//\ alokuojama\ vieta\ naujam\ studentui}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ S[i].setVardas(Vardas[randominis()]);}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ S[i].setPavarde(Pavarde[randominis()]);}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ m;\ j++)}
+\DoxyCodeLine{00128\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00129\ \ \ \ \ \ \ \ \ \ \ \ \ S[i].addPazymys(randominis());}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00131\ \ \ \ \ \ \ \ \ S[i].setEgzaminas(randominis());}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ S[i].skaiciuotiVidurki();\ \textcolor{comment}{//\ skaiciuojame\ vidurki}}
+\DoxyCodeLine{00133\ \ \ \ \ \ \ \ \ S[i].skaiciuotiMediana();\ \textcolor{comment}{//\ skaiciuojame\ mediana}}
+\DoxyCodeLine{00134\ \ \ \ \ \}}
+\DoxyCodeLine{00135\ \}}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \textcolor{keywordtype}{void}\ txtfailai(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&path,\ vector<string>\ \&fileList)\ \textcolor{comment}{//\ Failu\ parodymas\ pagal\ operacine\ sistema}}
+\DoxyCodeLine{00138\ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ 0;\ \textcolor{comment}{//\ i\ -\/\ indeksas,\ kuri\ gali\ naudoti\ abi\ operacines\ sistemos.}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#ifdef\ \_WIN32}}
+\DoxyCodeLine{00141\ \ \ \ \ WIN32\_FIND\_DATAA\ findFileData;}
+\DoxyCodeLine{00142\ \ \ \ \ HANDLE\ hFind\ =\ FindFirstFileA((path\ +\ \textcolor{stringliteral}{"{}\(\backslash\)\(\backslash\)*.txt"{}}).c\_str(),\ \&findFileData);}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordflow}{if}\ (hFind\ ==\ INVALID\_HANDLE\_VALUE)}
+\DoxyCodeLine{00145\ \ \ \ \ \{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}No\ .txt\ files\ found\ or\ error\ opening\ directory!"{}}\ <<\ endl;}
+\DoxyCodeLine{00147\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00148\ \ \ \ \ \}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordflow}{do}}
+\DoxyCodeLine{00150\ \ \ \ \ \{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ fileList.push\_back(findFileData.cFileName);}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ i++;\ \textcolor{comment}{//\ iskart\ indeksuojam\ failus}}
+\DoxyCodeLine{00153\ \ \ \ \ \}\ \textcolor{keywordflow}{while}\ (FindNextFileA(hFind,\ \&findFileData)\ !=\ 0);}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ FindClose(hFind);}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{comment}{//\ \ Linux/macOS\ su\ dirent.h}}
+\DoxyCodeLine{00159\ \ \ \ \ DIR\ *dir\ =\ opendir(path.c\_str());\ \textcolor{comment}{//\ linuxine\ versija\ netestuota}}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordflow}{if}\ (dir\ ==\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00161\ \ \ \ \ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Error\ opening\ directory!"{}}\ <<\ endl;}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{00164\ \ \ \ \ \}}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keyword}{struct\ }dirent\ *entry;}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordflow}{while}\ ((entry\ =\ readdir(dir))\ !=\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00168\ \ \ \ \ \{}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ filename\ =\ entry-\/>d\_name;}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (filename.size()\ >\ 4\ \&\&\ filename.substr(filename.size()\ -\/\ 4)\ ==\ \textcolor{stringliteral}{"{}.txt"{}})}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ fileList.push\_back(filename);}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00175\ \ \ \ \ \}}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \ \ \ \ closedir(dir);}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00179\ \}}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \textcolor{keywordtype}{void}\ skaityk(vector<stud>\ \&S)}
+\DoxyCodeLine{00182\ \{}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{string}\ path\ =\ \textcolor{stringliteral}{"{}./Student\_Files"{}};\ \textcolor{comment}{//\ kur\ ieskoti\ failu.\ Irasydami\ .\ gausime\ visus\ esame\ aplanke}}
+\DoxyCodeLine{00184\ \ \ \ \ vector<string>\ fileList;}
+\DoxyCodeLine{00185\ \ \ \ \ vector<string>\ patikrList;}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordflow}{try}\ }
+\DoxyCodeLine{00187\ \ \ \ \ \{\textcolor{comment}{//\ tikriname\ ar\ egzistuoja\ bent\ kokie\ failai}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ txtfailai(path,\ fileList);}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fileList.empty())\ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Nerasta\ .txt\ failu!"{}});}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00192\ \ \ \ \ \}\ }
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ exception\ \&e)\ }
+\DoxyCodeLine{00194\ \ \ \ \ \{}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ std::cerr\ <<\ \textcolor{stringliteral}{"{}Klaida:\ "{}}\ <<\ e.what()\ <<\ endl;}
+\DoxyCodeLine{00196\ \ \ \ \ \ \ \ \ exit(1);\ \textcolor{comment}{//\ nustoja\ veikti\ programa\ jei\ failu\ nerasta.}}
+\DoxyCodeLine{00197\ \ \ \ \ \}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{int}\ tem;}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00200\ \ \ \ \ \{}
+\DoxyCodeLine{00201\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Galite\ rinktis\ is\ siu\ failu:"{}}\ <<\ endl;}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{size\_t}\ i=0;\ i<fileList.size();\ i++)}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ i+1\ <<\ \textcolor{stringliteral}{"{}\ -\/\ "{}}\ <<\ fileList[i]\ <<\ endl;}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iveskite\ failo,\ kuri\ norite\ pasirinkti,\ numeri:\ "{}};}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ cin\ >>\ tem;}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (cin.fail())\ \textcolor{comment}{//\ jei\ ivesti\ blogi\ duomenys}}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \{\ \textcolor{comment}{//cia\ exeptions\ kaip\ ir\ handlinama\ be\ try/catch\ metodo,\ tad\ nieko\ nekeisiu}}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ cin.clear();}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ cin.ignore(1000,\ \textcolor{charliteral}{'\(\backslash\)n'});\ \textcolor{comment}{//\ ignoruoja\ enter}}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Neteisinga\ ivestis,\ bandykite\ dar\ karta!"{}}\ <<\ endl;}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\textcolor{comment}{//ciklas\ pasikartoja\ iki\ kol\ ivesti\ duomenys\ atitinka\ pasirinkimo\ logika}}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tem\ >=\ 1\ \&\&\ tem\ <=\ (\textcolor{keywordtype}{int})fileList.size())}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ \ \ \ \ txtfailai(path,\ patikrList);\ \textcolor{comment}{//tikriname\ ar\ failai\ nebuvo\ istrinti\ ar\ pakeisti\ pries\ pasirenkant}}
+\DoxyCodeLine{00218\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{try}\ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (fileList[tem-\/1]!=\ patikrList[tem-\/1])\ \{}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ runtime\_error(\textcolor{stringliteral}{"{}Failas\ buvo\ pakeistas\ arba\ istrintas!"{}});}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Pasirinkote:\ "{}}\ <<\ fileList[tem\ -\/\ 1]\ <<\ endl;}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{catch}\ (\textcolor{keyword}{const}\ exception\ \&e)\ \{}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cerr\ <<\ \textcolor{stringliteral}{"{}Klaida:\ "{}}\ <<\ e.what()\ <<\ endl;\ }
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Failai\ bus\ nuskaitomi\ is\ naujo!"{}}<<endl;}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ fileList.clear();\ \textcolor{comment}{//\ istriname\ failu\ sarasa,\ kad\ nebutu\ indeksavimo\ klaidu}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \ \ \ \ txtfailai(path,\ fileList);\ \textcolor{comment}{//\ jei\ failas\ pakeistas\ programa\ is\ naujo\ patikrina\ kokie\ failai\ egzistuoja}}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Blogas\ pasirinkimas,\ bandykite\ is\ naujo!"{}}\ <<\ endl;}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ patikrList.clear();}
+\DoxyCodeLine{00235\ \ \ \ \ \}}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{comment}{//\ baigta\ failo\ pasirinkimo\ dalis,\ zemiau\ pats\ duomenu\ nuskaitymas}}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{comment}{/*===============================================================*/}}
+\DoxyCodeLine{00238\ \ \ \ \ ifstream\ in(path+\textcolor{stringliteral}{"{}/"{}}+fileList[tem\ -\/\ 1]);}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{string}\ pavadinimas;}
+\DoxyCodeLine{00240\ \ \ \ \ getline(in,\ pavadinimas);\ \textcolor{comment}{//\ Praleidziame\ pirmaja\ eilute\ (turiu\ itarima,\ kad\ cia\ gali\ buti\ data\ leakas,\ bet\ nesu\ tikras)}}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{keywordtype}{char}\ simbolis;}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{string}\ zodis\ =\ \textcolor{stringliteral}{"{}"{}};\ \textcolor{comment}{//\ tuscias\ zodzis,\ kuris\ sukaups\ visa\ varda\ ir\ irasys\ ji\ i\ struktura}}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordtype}{int}\ temp\ =\ 0;\ \ \ \ \ \ \textcolor{comment}{//\ integeris,\ padedantis\ atskirti\ kintamuju\ ivedima.}}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordtype}{int}\ i\ =\ -\/1;}
+\DoxyCodeLine{00246\ \ \ \ \ startTimer();\ \textcolor{comment}{//\ pradedame\ skaiciuoti\ laika}}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{keywordflow}{while}\ (in.get(simbolis))}
+\DoxyCodeLine{00248\ \ \ \ \ \{}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (simbolis\ ==\ \textcolor{charliteral}{'\ '}\ ||\ simbolis\ ==\ \textcolor{charliteral}{'\(\backslash\)n'}\ ||\ simbolis\ ==\ \textcolor{charliteral}{'\(\backslash\)t'})}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (zodis.empty())}
+\DoxyCodeLine{00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ ignoruojam\ kelis\ tarpus\ ar\ tabs\ is\ eiles}}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (temp\ ==\ 0)}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S.push\_back(\mbox{\hyperlink{classstud}{stud}}());\ \textcolor{comment}{//\ perejimas\ i\ kita\ \ eilute,\ vietos\ alokavimas}}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i++;}
+\DoxyCodeLine{00257\ }
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].setVardas(zodis);}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ zodis\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp++;}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (temp\ ==\ 1)}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].setPavarde(zodis);}
+\DoxyCodeLine{00265\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ zodis\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00266\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp++;}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (temp\ >=\ 2\ \&\&\ simbolis\ !=\ \textcolor{charliteral}{'\(\backslash\)n'})}
+\DoxyCodeLine{00269\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00270\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(arskaicius(zodis)==\textcolor{keyword}{true})\textcolor{comment}{//\ skaiciaus\ ivedimas\ is\ string\ i\ int}}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arpazymys(stoi(zodis))==\textcolor{keyword}{true})\ \textcolor{comment}{//\ tikriname\ ar\ ivestas\ skaicius\ yra\ pazymys}}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].addPazymys(stoi(zodis));}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Klaida\ faile:\ Pazymys\ turi\ buti\ tarp\ 0\ ir\ 10!"{}}\ <<\ endl;}
+\DoxyCodeLine{00279\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ zodis\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (simbolis\ ==\ \textcolor{charliteral}{'\(\backslash\)n'})\ \textcolor{comment}{//\ reikia\ atskirti\ kad\ simbolis\ yra\ \(\backslash\)n}}
+\DoxyCodeLine{00284\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00285\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arskaicius(zodis)==\textcolor{keyword}{true})\ \textcolor{comment}{//\ skaiciaus\ ivedimas\ is\ string\ i\ int}}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00287\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arpazymys(stoi(zodis))==\textcolor{keyword}{true})\ \textcolor{comment}{//\ tikriname\ ar\ ivestas\ skaicius\ yra\ pazymys}}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00289\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].setEgzaminas(stoi(zodis));}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].skaiciuotiVidurki();\ \textcolor{comment}{//\ skaiciuojame\ vidurki}}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].skaiciuotiMediana();\ \textcolor{comment}{//\ skaiciuojame\ mediana}}
+\DoxyCodeLine{00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00293\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00295\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Klaida:\ Pazymys\ turi\ buti\ tarp\ 0\ ir\ 10!"{}}\ <<\ endl;}
+\DoxyCodeLine{00296\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00297\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00298\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ zodis\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00299\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ temp\ =\ 0;\textcolor{comment}{//parodome,\ kad\ kita\ elementa\ irasytu\ i\ s.vardas\ \ }}
+\DoxyCodeLine{00300\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00301\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00302\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00303\ \ \ \ \ \ \ \ \ \ \ \ \ zodis\ +=\ simbolis;}
+\DoxyCodeLine{00304\ \ \ \ \ \}}
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{comment}{//\ nuskaitome\ paskutini\ egzamino\ rezultata\ (kai\ dokumentas\ nebepasibaigia\ newline)}}
+\DoxyCodeLine{00306\ \ \ \ \ \textcolor{keywordflow}{if}\ (!zodis.empty()\ \&\&\ temp\ >=\ 2)}
+\DoxyCodeLine{00307\ \ \ \ \ \{}
+\DoxyCodeLine{00308\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (arskaicius(zodis)\ ||\ zodis\ ==\ \textcolor{stringliteral}{"{}10"{}})\ \textcolor{comment}{//\ skaiciaus\ ivedimas\ is\ string\ i\ int}}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(arpazymys(stoi(zodis))==\textcolor{keyword}{true})\ \textcolor{comment}{//\ tikriname\ ar\ ivestas\ skaicius\ yra\ pazymys}}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].setEgzaminas(stoi(zodis));}
+\DoxyCodeLine{00313\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].skaiciuotiVidurki();\ \textcolor{comment}{//\ skaiciuojame\ vidurki}}
+\DoxyCodeLine{00314\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ S[i].skaiciuotiMediana();\ \textcolor{comment}{//\ skaiciuojame\ mediana}}
+\DoxyCodeLine{00315\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00316\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00317\ \ \ \ \ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00318\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Klaida\ faile:\ Pazymys\ turi\ buti\ tarp\ 0\ ir\ 10!"{}}\ <<\ endl;}
+\DoxyCodeLine{00319\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00320\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00321\ \ \ \ \ \}}
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{comment}{//\ duomenu\ nuskaitymo\ is\ failo\ pabaiga\ ||\ NUSKAITYMAS\ VEIKIA,\ WOOHOO!!!}}
+\DoxyCodeLine{00323\ \ \ \ \ in.close();}
+\DoxyCodeLine{00324\ \ \ \ \ fileList.clear();}
+\DoxyCodeLine{00325\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Iš\ viso\ nuskaityta\ studentų:\ "{}}\ <<\ S.size()\ <<\ endl;\ \textcolor{comment}{//patikriname\ ar\ veikia}}
+\DoxyCodeLine{00326\ \}}
+\DoxyCodeLine{00327\ }
+\DoxyCodeLine{00328\ \textcolor{keywordtype}{void}\ rikiuoti(\textcolor{keywordtype}{int}\ laikin,\ vector<stud>\ \&S)}
+\DoxyCodeLine{00329\ \{}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{keywordflow}{if}(laikin==1)\textcolor{keywordflow}{return};}
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{keywordflow}{if}\ (laikin\ ==\ 2)\ \{\ \textcolor{comment}{//pamazinau\ algoritmo\ sudetinguma,\ is\ O\ n\string^2\ i\ O\ logn}}
+\DoxyCodeLine{00332\ \ \ \ \ \ \ \ \ sort(S.begin(),\ S.end(),\ [](\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ a,\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ b)\ \{}
+\DoxyCodeLine{00333\ \ \ \ \ \ \ \ \ \ \ \ \ return\ a.vardas()\ <\ b.vardas();}
+\DoxyCodeLine{00334\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00335\ \ \ \ \ \}}
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (laikin\ ==\ 3)\ \{}
+\DoxyCodeLine{00337\ \ \ \ \ \ \ \ \ sort(S.begin(),\ S.end(),\ [](\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ a,\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ b)\ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ \ \ \ \ \ \ return\ a.pavarde()\ <\ b.pavarde();}
+\DoxyCodeLine{00339\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00340\ \ \ \ \ \}}
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (laikin\ ==\ 4)\ \{}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ sort(S.begin(),\ S.end(),\ [](\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ a,\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ b)\ \{}
+\DoxyCodeLine{00343\ \ \ \ \ \ \ \ \ \ \ \ \ return\ a.galutinis()\ >\ b.galutinis();}
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00345\ \ \ \ \ \}}
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (laikin\ ==\ 5)\ \{}
+\DoxyCodeLine{00347\ \ \ \ \ \ \ \ \ sort(S.begin(),\ S.end(),\ [](\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ a,\ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\&\ b)\ \{}
+\DoxyCodeLine{00348\ \ \ \ \ \ \ \ \ \ \ \ \ return\ a.med()\ >\ b.med();}
+\DoxyCodeLine{00349\ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{00350\ \ \ \ \ \}\ \ \ \ }
+\DoxyCodeLine{00351\ \}}
+\DoxyCodeLine{00352\ }
+\DoxyCodeLine{00353\ \textcolor{keywordtype}{void}\ padalinti(vector<stud>\ \&S,\ vector<stud>\ \&nuskriaustieji,\ vector<stud>\ \&rimtuoliai)}
+\DoxyCodeLine{00354\ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{comment}{//patobulinta\ versija,\ veikianti\ greiciausiai\ is\ visu}}
+\DoxyCodeLine{00356\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&student\ :\ S)}
+\DoxyCodeLine{00357\ \ \ \ \ \{}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (student.galutinis()\ >=\ 5)}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \ \ \ \ rimtuoliai.push\_back(move(student));\ \textcolor{comment}{//taip\ iskart\ perkeliamas\ studentas\ i\ kita\ vektoriu,\ o\ ne\ kopijuojamas\ -\/\ sutaupom\ laiko\ ir\ resursu}}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \ \ \ \ nuskriaustieji.push\_back(move(student));}
+\DoxyCodeLine{00362\ \ \ \ \ \}}
+\DoxyCodeLine{00363\ \ \ \ \ S.clear();\ \textcolor{comment}{//\ isvalome\ originalu\ vektoriu,\ kad\ jis\ neuzimtu\ vietos}}
+\DoxyCodeLine{00364\ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \textcolor{keywordtype}{void}\ spausfail(vector<stud>\ \&nuskriaustieji,\ vector<stud>\ \&rimtuoliai)}
+\DoxyCodeLine{00367\ \{}
+\DoxyCodeLine{00368\ \ \ \ \ ofstream\ out(\textcolor{stringliteral}{"{}nuskriaustieji.txt"{}});}
+\DoxyCodeLine{00369\ \ \ \ \ ofstream\ out2(\textcolor{stringliteral}{"{}rimtuoliai.txt"{}});}
+\DoxyCodeLine{00370\ }
+\DoxyCodeLine{00371\ \ \ \ \ out\ <<\ setw(15)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Vardas"{}}\ <<\ setw(15)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Pavarde"{}}\ <<\ setw(10)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Vidurkis"{}}\ <<\ \textcolor{stringliteral}{"{}Mediana"{}}\ <<\ endl;}
+\DoxyCodeLine{00372\ \ \ \ \ out\ <<\ \textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/"{}}<<endl;}
+\DoxyCodeLine{00373\ \ \ \ \ out2\ <<\ setw(15)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Vardas"{}}\ <<\ setw(15)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Pavarde"{}}\ <<\ setw(10)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Vidurkis"{}}\ <<\ \textcolor{stringliteral}{"{}Mediana"{}}\ <<\ endl;}
+\DoxyCodeLine{00374\ \ \ \ \ out2\ <<\ \textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/"{}}<<endl;}
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ nuskriaustieji.size();\ i++)}
+\DoxyCodeLine{00377\ \ \ \ \ \{}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ \ \ out\ <<\ nuskriaustieji[i];\ \textcolor{comment}{//\ isvesime\ i\ faila\ nuskriaustuju\ studentus}}
+\DoxyCodeLine{00379\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ tai\ daro\ operatorius\ <<,\ kuris\ yra\ apibrėžtas\ klasėje\ stud}}
+\DoxyCodeLine{00380\ \ \ \ \ \}}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ rimtuoliai.size();\ i++)}
+\DoxyCodeLine{00382\ \ \ \ \ \{}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ out2\ <<\ rimtuoliai[i];\ \textcolor{comment}{//\ isvesime\ i\ faila\ rimtuoliu\ studentus}}
+\DoxyCodeLine{00384\ \ \ \ \ \}}
+\DoxyCodeLine{00385\ \ \ \ \ out.close();}
+\DoxyCodeLine{00386\ \ \ \ \ out2.close();}
+\DoxyCodeLine{00387\ \ \ \ \ stopTimer();\ \textcolor{comment}{//\ sustabdome\ laiko\ skaiciavima}}
+\DoxyCodeLine{00388\ \}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \textcolor{keywordtype}{void}\ spausdinti(vector<stud>\ \&S)}
+\DoxyCodeLine{00391\ \{}
+\DoxyCodeLine{00392\ \ \ \ \ cout\ <<\ setw(15)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Vardas"{}}\ <<\ setw(15)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Pavarde"{}}\ <<\ setw(10)\ <<\ left\ <<\ \textcolor{stringliteral}{"{}Vidurkis"{}}\ <<\ \textcolor{stringliteral}{"{}Mediana"{}}\ <<\ endl;}
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{size\_t}\ i\ =\ 0;\ i\ <\ S.size();\ i++)}
+\DoxyCodeLine{00394\ \ \ \ \ \{}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ \ \ cout\ <<\ S[i];\ \textcolor{comment}{//\ isvesime\ i\ ekrana\ studentus}}
+\DoxyCodeLine{00396\ \ \ \ \ \}}
+\DoxyCodeLine{00397\ \}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \textcolor{keywordtype}{void}\ generuotif()}
+\DoxyCodeLine{00400\ \{}
+\DoxyCodeLine{00401\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Irasykite,\ kaip\ norite\ pavadinti\ sugeneruota\ faila\ (be\ .txt):\ "{}};}
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordtype}{string}\ failas;}
+\DoxyCodeLine{00403\ \ \ \ \ cin>>failas;}
+\DoxyCodeLine{00404\ \ \ \ \ create\_directories(\textcolor{stringliteral}{"{}Student\_Files"{}});\ \textcolor{comment}{//\ sukuria\ direktorija,\ jei\ jos\ nera}}
+\DoxyCodeLine{00405\ \ \ \ \ ofstream\ out(\textcolor{stringliteral}{"{}Student\_Files/"{}}\ +\ failas\ +\ \textcolor{stringliteral}{"{}.txt"{}});}
+\DoxyCodeLine{00406\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Kiek\ studentu\ norite\ sugeneruoti?\ "{}};}
+\DoxyCodeLine{00407\ \ \ \ \ \textcolor{keywordtype}{int}\ n;}
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00409\ \ \ \ \ \{}
+\DoxyCodeLine{00410\ \ \ \ \ \ \ \ \ cin\ >>\ n;}
+\DoxyCodeLine{00411\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (cin.fail()\ ||\ n\ <=\ 0)\ \textcolor{comment}{//\ tikriname\ ar\ ivestas\ skaicius\ yra\ teigiamas}}
+\DoxyCodeLine{00412\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00413\ \ \ \ \ \ \ \ \ \ \ \ \ cin.clear();}
+\DoxyCodeLine{00414\ \ \ \ \ \ \ \ \ \ \ \ \ cin.ignore(1000,\ \textcolor{charliteral}{'\(\backslash\)n'});\ \textcolor{comment}{//\ ignoruoja\ enter}}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Neteisinga\ ivestis,\ bandykite\ dar\ karta!"{}}\ <<\ endl;}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ ciklas\ pasikartoja\ iki\ kol\ ivesti\ duomenys\ atitinka\ pasirinkimo\ logika}}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{break};\ \textcolor{comment}{//\ jei\ ivestas\ teigiamas\ skaicius,\ nutraukiame\ cikla}}
+\DoxyCodeLine{00419\ \ \ \ \ \}}
+\DoxyCodeLine{00420\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Kiek\ namu\ darbu\ pazymiu\ norite\ sugeneruoti?\ "{}};}
+\DoxyCodeLine{00421\ \ \ \ \ \textcolor{keywordtype}{int}\ m;}
+\DoxyCodeLine{00422\ \ \ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})}
+\DoxyCodeLine{00423\ \ \ \ \ \{}
+\DoxyCodeLine{00424\ \ \ \ \ \ \ \ \ cin\ >>\ m;}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (cin.fail()\ ||\ m\ <=\ 0)\ \textcolor{comment}{//\ tikriname\ ar\ ivestas\ skaicius\ yra\ teigiamas}}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00427\ \ \ \ \ \ \ \ \ \ \ \ \ cin.clear();}
+\DoxyCodeLine{00428\ \ \ \ \ \ \ \ \ \ \ \ \ cin.ignore(1000,\ \textcolor{charliteral}{'\(\backslash\)n'});\ \textcolor{comment}{//\ ignoruoja\ enter}}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Neteisinga\ ivestis,\ bandykite\ dar\ karta!"{}}\ <<\ endl;}
+\DoxyCodeLine{00430\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};\ \textcolor{comment}{//\ ciklas\ pasikartoja\ iki\ kol\ ivesti\ duomenys\ atitinka\ pasirinkimo\ logika}}
+\DoxyCodeLine{00431\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00432\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{break};\ \textcolor{comment}{//\ jei\ ivestas\ teigiamas\ skaicius,\ nutraukiame\ cikla}}
+\DoxyCodeLine{00433\ \ \ \ \ \}}
+\DoxyCodeLine{00434\ \ \ \ \ out\ <<\ left\ <<\ setw(25)\ <<\ \textcolor{stringliteral}{"{}Vardas"{}}<<\ left\ <<\ setw(25)\ <<\ \textcolor{stringliteral}{"{}Pavarde"{}};}
+\DoxyCodeLine{00435\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ i=0;\ i<m;\ i++)}
+\DoxyCodeLine{00436\ \ \ \ \ \{}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ \ \ out\ <<\ right\ <<\ setw(15)\ <<\ (\textcolor{stringliteral}{"{}ND"{}}\ +\ to\_string(i\ +\ 1));\ \textcolor{comment}{//\ naudoju\ to\_string,\ kad\ nebutu\ klaidu\ su\ setw}}
+\DoxyCodeLine{00438\ \ \ \ \ \}}
+\DoxyCodeLine{00439\ \ \ \ \ out\ <<\ right\ <<\ setw(15)\ <<\ \textcolor{stringliteral}{"{}Egz."{}}\ <<\ endl;}
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n;\ i++)\ }
+\DoxyCodeLine{00441\ \ \ \ \ \{}
+\DoxyCodeLine{00442\ \ \ \ \ \ \ \ \ out\ <<\ left\ <<\ setw(25)\ <<\ (\textcolor{stringliteral}{"{}Vardas"{}}\ +\ to\_string(i\ +\ 1))<<\ left\ <<\ setw(25)\ <<\ (\textcolor{stringliteral}{"{}Pavarde"{}}\ +\ to\_string(i\ +\ 1));}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ m;\ j++)\ }
+\DoxyCodeLine{00444\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00445\ \ \ \ \ \ \ \ \ \ \ \ \ out\ <<\ right\ <<\ setw(15)\ <<\ randominis();}
+\DoxyCodeLine{00446\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ \ \ out\ <<\ right\ <<\ setw(15)\ <<\ randominis()\ <<\ endl;}
+\DoxyCodeLine{00448\ \ \ \ \ \}}
+\DoxyCodeLine{00449\ \ \ \ \ out.close();}
+\DoxyCodeLine{00450\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Sugeneruotas\ failas:\ "{}}\ <<\ failas\ <<\ \textcolor{stringliteral}{"{}.txt"{}}\ <<\ endl;}
+\DoxyCodeLine{00451\ \}}
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00453\ \textcolor{keywordtype}{void}\ testClass()}
+\DoxyCodeLine{00454\ \{}
+\DoxyCodeLine{00455\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}\ a,\ b,\ c;}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{comment}{//sukuriame\ pradini\ studenta}}
+\DoxyCodeLine{00457\ \ \ \ \ a.setVardas(\textcolor{stringliteral}{"{}Jonas"{}});}
+\DoxyCodeLine{00458\ \ \ \ \ a.setPavarde(\textcolor{stringliteral}{"{}Jonaitis"{}});}
+\DoxyCodeLine{00459\ \ \ \ \ a.addPazymys(8);}
+\DoxyCodeLine{00460\ \ \ \ \ a.addPazymys(9);}
+\DoxyCodeLine{00461\ \ \ \ \ a.addPazymys(10);}
+\DoxyCodeLine{00462\ \ \ \ \ a.addPazymys(7);}
+\DoxyCodeLine{00463\ \ \ \ \ a.addPazymys(6);}
+\DoxyCodeLine{00464\ \ \ \ \ a.setEgzaminas(9);}
+\DoxyCodeLine{00465\ \ \ \ \ a.skaiciuotiVidurki();}
+\DoxyCodeLine{00466\ \ \ \ \ a.skaiciuotiMediana();}
+\DoxyCodeLine{00467\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}sukurtas\ studentas:\ "{}}\ <<\ endl;}
+\DoxyCodeLine{00468\ \ \ \ \ cout<<\ a\ <<\ endl;}
+\DoxyCodeLine{00469\ \ \ \ \ b\ =\ a;\ \textcolor{comment}{//\ copy\ assignment\ operatorius}}
+\DoxyCodeLine{00470\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}kopijuotas\ studentas:\ "{}}\ <<\ endl;}
+\DoxyCodeLine{00471\ \ \ \ \ cout<<\ b\ <<\ endl;}
+\DoxyCodeLine{00472\ \ \ \ \ c\ =\ move(a);\ \textcolor{comment}{//\ move\ assignment\ operatorius}}
+\DoxyCodeLine{00473\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}perkeliamas\ studentas:\ "{}}\ <<\ endl;}
+\DoxyCodeLine{00474\ \ \ \ \ cout<<\ c\ <<\ endl;}
+\DoxyCodeLine{00475\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}originalus\ studentas\ po\ perkėlimo:\ "{}}\ <<\ endl;}
+\DoxyCodeLine{00476\ \ \ \ \ cout<<\ a\ <<\ endl;\ \textcolor{comment}{//\ a\ turetu\ buti\ tuscias,\ nes\ buvo\ perkeltas\ i\ c}}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00478\ \ \ \ \ \textcolor{comment}{//nuskaitysime\ a\ is\ failo}}
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{comment}{//norint,\ kad\ sita\ funkcija\ veiktu,\ reikia\ sukurti\ 1\ iraso\ faila\ su\ generavimo\ funkcija\ (t.y.\ pasirinkti\ 5\ ir\ generuoti\ test.txt\ faila)}}
+\DoxyCodeLine{00480\ \ \ \ \ ifstream\ in(\textcolor{stringliteral}{"{}Student\_Files/test.txt"{}});}
+\DoxyCodeLine{00481\ \ \ \ \ \textcolor{keywordtype}{string}\ pavadinimas;}
+\DoxyCodeLine{00482\ \ \ \ \ getline(in,\ pavadinimas);\ \textcolor{comment}{//\ praleidziame\ pirmaja\ eilute}}
+\DoxyCodeLine{00483\ \ \ \ \ in>>a;\ \textcolor{comment}{//\ naudosime\ operatoriu\ >>,\ kuris\ yra\ friend\ funkcija}}
+\DoxyCodeLine{00484\ \ \ \ \ in.close();}
+\DoxyCodeLine{00485\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Nuskaitytas\ studentas\ is\ failo:\ "{}}\ <<\ endl;}
+\DoxyCodeLine{00486\ \ \ \ \ cout<<\ a\ <<\ endl;\ \textcolor{comment}{//\ turetu\ buti\ toks\ pats\ kaip\ b,\ nes\ nuskaitytas\ is\ failo}}
+\DoxyCodeLine{00487\ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Testavimas\ baigtas!"{}}\ <<\ endl;}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \ \ \ \ \textcolor{comment}{//a.\string~stud();\ destruktoriai\ veikia,\ bet\ jie\ ir\ taip\ automatiskai\ iskvieciami,\ kai\ objektas\ baigia\ gyvavimo\ cikla}}
+\DoxyCodeLine{00490\ \ \ \ \ \textcolor{comment}{//tuomet\ atminti\ bandoma\ atlaisvinti\ 2\ kartus,\ programa\ baigia\ darba\ su\ klaida}}
+\DoxyCodeLine{00491\ \ \ \ \ \textcolor{comment}{//del\ to\ ju\ netestuosime}}
+\DoxyCodeLine{00492\ \}}
+
+\end{DoxyCode}

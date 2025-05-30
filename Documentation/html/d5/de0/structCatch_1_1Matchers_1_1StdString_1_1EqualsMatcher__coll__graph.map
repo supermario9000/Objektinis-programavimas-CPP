@@ -1,0 +1,17 @@
+<map id="Catch::Matchers::StdString::EqualsMatcher" name="Catch::Matchers::StdString::EqualsMatcher">
+<area shape="rect" id="Node000001" title=" " alt="" coords="95,800,282,900"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/structCatch_1_1Matchers_1_1StdString_1_1StringMatcherBase.html" title=" " alt="" coords="95,651,282,751"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,764,191,800,186,800,186,764"/>
+<area shape="rect" id="Node000003" href="$d8/d94/structCatch_1_1Matchers_1_1Impl_1_1MatcherBase.html" title=" " alt="" coords="324,481,480,601"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,611,256,653,253,649,311,606"/>
+<area shape="rect" id="Node000004" href="$d9/d7c/classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase.html" title=" " alt="" coords="143,133,332,313"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="322,324,330,336,364,410,388,480,383,482,359,412,325,339,318,327"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="80,5,131,71"/>
+<area shape="poly" id="edge8_Node000002_Node000005" title=" " alt="" coords="91,72,59,142,26,238,15,292,9,347,11,403,22,457,42,507,70,555,101,599,132,637,128,640,97,602,65,558,38,509,17,458,5,403,3,347,9,291,21,237,54,140,86,70"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="133,59,167,93,185,118,180,121,162,96,129,62"/>
+<area shape="rect" id="Node000007" href="$d3/de8/structCatch_1_1Matchers_1_1StdString_1_1CasedString.html" title=" " alt="" coords="128,337,315,457"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="104,71,100,120,101,182,111,249,120,281,134,312,140,323,135,325,129,315,115,283,106,250,96,183,95,120,99,71"/>
+<area shape="rect" id="Node000006" href="$de/da3/structCatch_1_1Matchers_1_1Impl_1_1MatcherMethod.html" title=" " alt="" coords="356,183,519,263"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="434,278,411,481,406,481,429,277"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="208,458,203,482,195,561,191,634,186,634,189,560,198,481,202,457"/>
+</map>

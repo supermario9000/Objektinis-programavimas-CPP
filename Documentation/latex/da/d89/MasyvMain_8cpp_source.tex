@@ -1,0 +1,47 @@
+\doxysection{Masyv\+Main.\+cpp}
+\hypertarget{MasyvMain_8cpp_source}{}\label{MasyvMain_8cpp_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ "{}programaMasyvai.cpp"{}}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{keywordtype}{int}\ masyvai(\textcolor{keywordtype}{int}\ TEMP)}
+\DoxyCodeLine{00004\ \{}
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{keywordtype}{int}\ n,\ m;}
+\DoxyCodeLine{00006\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Kiek\ studentu\ turite?:"{}};}
+\DoxyCodeLine{00007\ \ \ \ \ cin\ >>\ n;}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{keywordflow}{if}\ (n\ ==\ 0)}
+\DoxyCodeLine{00009\ \ \ \ \ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Tai\ ka\ jus\ cia\ veikiate?"{}}\ <<\ endl;}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00012\ \ \ \ \ \}}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{classstud}{stud}}\ *S\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classstud}{stud}}[n];}
+\DoxyCodeLine{00014\ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Po\ kiek\ namu\ darbu\ pazymiu\ noresite\ suvesti\ studentams?:"{}};}
+\DoxyCodeLine{00015\ \ \ \ \ cin\ >>\ m;}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordflow}{if}\ (m\ ==\ 0)}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Bus\ isvedamas\ vidurkis\ tik\ is\ egzamino\ (egzamino\ rezultatas\ =\ vidurkis).\ Mediana\ neskaiciuojama."{}}\ <<\ endl;}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{int}\ *C\ =\ \textcolor{keyword}{new}\ \textcolor{keywordtype}{int}[n\ *\ m];\ \textcolor{comment}{//\ m\ -\/\ nd\ pazymiu\ skaicius}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{int}\ *sum\ =\ \textcolor{keyword}{new}\ \textcolor{keywordtype}{int}[n];\ \ \ \textcolor{comment}{//\ studentu\ pazymiu\ suma}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 1)}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ masyvaiRanka(S);}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 2)}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ puseRandMas(S,\ n,\ m);}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{00025\ \ \ \ \ \{}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (TEMP\ !=\ 3)}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Pasirinkote\ klaidingai,\ aktyvuosime\ visu\ duomenu\ sugeneravima"{}}\ <<\ endl;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ visRandMas(S,\ n,\ m);}
+\DoxyCodeLine{00029\ \ \ \ \ \}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{double}\ *galutinis\ =\ \textcolor{keyword}{new}\ \textcolor{keywordtype}{double}[n];\ \textcolor{comment}{//\ vidurkiui\ saugoti}}
+\DoxyCodeLine{00031\ \ \ \ \ vidurkis(S,\ n);}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{double}\ *med\ =\ \textcolor{keyword}{new}\ \textcolor{keywordtype}{double}[n];}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordflow}{if}\ (m\ !=\ 0)}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ mediana(n,\ m,\ S);}
+\DoxyCodeLine{00035\ \ \ \ \ spausdinimas(S,\ n);}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{delete}[]\ S;\ \textcolor{comment}{//\ atminties\ atlaisvinimas}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{delete}[]\ C;}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{delete}[]\ sum;}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{delete}[]\ galutinis;}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{delete}[]\ med;}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00042\ \}}
+
+\end{DoxyCode}

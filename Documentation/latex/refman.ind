@@ -1,0 +1,252 @@
+\begin{theindex}
+
+  \item {$<$strong$>$Naudojimosi Instrukcija / Usage Manual$<$/strong$>$}, 
+		\hyperpage{1}
+
+  \indexspace
+
+  \item {Catch::always\_false$<$ T $>$}, \hyperpage{19}
+  \item {Catch::AssertionHandler}, \hyperpage{22}
+  \item {Catch::AssertionInfo}, \hyperpage{23}
+  \item {Catch::AssertionReaction}, \hyperpage{24}
+  \item {Catch::AutoReg}, \hyperpage{25}
+  \item {Catch::BinaryExpr$<$ LhsT, RhsT $>$}, \hyperpage{26}
+  \item {Catch::Capturer}, \hyperpage{28}
+  \item {Catch::CaseSensitive}, \hyperpage{30}
+  \item {Catch::Counts}, \hyperpage{36}
+  \item {Catch::Decomposer}, \hyperpage{37}
+  \item {Catch::Detail::Approx}, \hyperpage{20}
+  \item {Catch::Detail::EnumInfo}, \hyperpage{41}
+  \item {Catch::detail::is\_range\_impl$<$ T, typename $>$}, 
+		\hyperpage{73}
+  \item {Catch::detail::is\_range\_impl$<$ T, typename void\_type$<$ decltype(begin(std::declval$<$ T $>$()))$>$::type $>$}, 
+		\hyperpage{74}
+  \item {Catch::Detail::IsStreamInsertable$<$ T $>$}, \hyperpage{75}
+  \item {Catch::detail::void\_type$<$... $>$}, \hyperpage{163}
+  \item {Catch::ExceptionTranslatorRegistrar}, \hyperpage{47}
+  \item {Catch::ExprLhs$<$ LhsT $>$}, \hyperpage{48}
+  \item {Catch::GeneratorException}, \hyperpage{55}
+  \item {Catch::Generators::as$<$ T $>$}, \hyperpage{22}
+  \item {Catch::Generators::ChunkGenerator$<$ T $>$}, \hyperpage{31}
+    \subitem {get}, \hyperpage{33}
+    \subitem {next}, \hyperpage{33}
+  \item {Catch::Generators::FilterGenerator$<$ T, Predicate $>$}, 
+		\hyperpage{50}
+    \subitem {get}, \hyperpage{52}
+    \subitem {next}, \hyperpage{52}
+  \item {Catch::Generators::FixedValuesGenerator$<$ T $>$}, 
+		\hyperpage{53}
+    \subitem {get}, \hyperpage{55}
+    \subitem {next}, \hyperpage{55}
+  \item {Catch::Generators::Generators$<$ T $>$}, \hyperpage{57}
+    \subitem {get}, \hyperpage{59}
+    \subitem {next}, \hyperpage{59}
+  \item {Catch::Generators::GeneratorUntypedBase}, \hyperpage{59}
+  \item {Catch::Generators::GeneratorWrapper$<$ T $>$}, \hyperpage{60}
+  \item {Catch::Generators::IGenerator$<$ T $>$}, \hyperpage{63}
+  \item {Catch::Generators::MapGenerator$<$ T, U, Func $>$}, 
+		\hyperpage{81}
+    \subitem {get}, \hyperpage{83}
+    \subitem {next}, \hyperpage{83}
+  \item {Catch::Generators::RepeatGenerator$<$ T $>$}, \hyperpage{109}
+    \subitem {get}, \hyperpage{110}
+    \subitem {next}, \hyperpage{110}
+  \item {Catch::Generators::SingleValueGenerator$<$ T $>$}, 
+		\hyperpage{120}
+    \subitem {get}, \hyperpage{122}
+    \subitem {next}, \hyperpage{122}
+  \item {Catch::Generators::TakeGenerator$<$ T $>$}, \hyperpage{149}
+    \subitem {get}, \hyperpage{150}
+    \subitem {next}, \hyperpage{150}
+  \item {Catch::IContext}, \hyperpage{61}
+  \item {Catch::IExceptionTranslator}, \hyperpage{62}
+  \item {Catch::IExceptionTranslatorRegistry}, \hyperpage{62}
+  \item {Catch::IGeneratorTracker}, \hyperpage{64}
+  \item {Catch::IMutableContext}, \hyperpage{65}
+  \item {Catch::IMutableEnumValuesRegistry}, \hyperpage{67}
+  \item {Catch::IResultCapture}, \hyperpage{68}
+  \item {Catch::is\_callable$<$ Fun(Args...)$>$}, \hyperpage{69}
+  \item {Catch::is\_callable$<$ T $>$}, \hyperpage{69}
+  \item {Catch::is\_callable\_tester}, \hyperpage{70}
+  \item {Catch::is\_range$<$ T $>$}, \hyperpage{71}
+  \item {Catch::IStream}, \hyperpage{75}
+  \item {Catch::ITestCaseRegistry}, \hyperpage{76}
+  \item {Catch::ITestInvoker}, \hyperpage{77}
+  \item {Catch::ITransientExpression}, \hyperpage{78}
+  \item {Catch::LazyExpression}, \hyperpage{79}
+  \item {Catch::Matchers::Exception::ExceptionMessageMatcher}, 
+		\hyperpage{45}
+    \subitem {describe}, \hyperpage{47}
+  \item {Catch::Matchers::Floating::WithinAbsMatcher}, \hyperpage{164}
+    \subitem {describe}, \hyperpage{166}
+  \item {Catch::Matchers::Floating::WithinRelMatcher}, \hyperpage{167}
+    \subitem {describe}, \hyperpage{169}
+  \item {Catch::Matchers::Floating::WithinUlpsMatcher}, \hyperpage{170}
+    \subitem {describe}, \hyperpage{172}
+  \item {Catch::Matchers::Impl::MatchAllOf$<$ ArgT $>$}, \hyperpage{84}
+    \subitem {describe}, \hyperpage{86}
+  \item {Catch::Matchers::Impl::MatchAnyOf$<$ ArgT $>$}, \hyperpage{87}
+    \subitem {describe}, \hyperpage{89}
+  \item {Catch::Matchers::Impl::MatcherBase$<$ T $>$}, \hyperpage{90}
+  \item {Catch::Matchers::Impl::MatcherMethod$<$ ObjectT $>$}, 
+		\hyperpage{92}
+  \item {Catch::Matchers::Impl::MatcherUntypedBase}, \hyperpage{93}
+  \item {Catch::Matchers::Impl::MatchNotOf$<$ ArgT $>$}, \hyperpage{95}
+    \subitem {describe}, \hyperpage{97}
+  \item {Catch::Matchers::StdString::CasedString}, \hyperpage{29}
+  \item {Catch::Matchers::StdString::ContainsMatcher}, \hyperpage{34}
+  \item {Catch::Matchers::StdString::EndsWithMatcher}, \hyperpage{38}
+  \item {Catch::Matchers::StdString::EqualsMatcher}, \hyperpage{42}
+  \item {Catch::Matchers::StdString::RegexMatcher}, \hyperpage{106}
+    \subitem {describe}, \hyperpage{108}
+  \item {Catch::Matchers::StdString::StartsWithMatcher}, 
+		\hyperpage{124}
+  \item {Catch::Matchers::StdString::StringMatcherBase}, 
+		\hyperpage{142}
+    \subitem {describe}, \hyperpage{144}
+  \item {Catch::MessageBuilder}, \hyperpage{98}
+  \item {Catch::MessageInfo}, \hyperpage{100}
+  \item {Catch::MessageStream}, \hyperpage{101}
+  \item {Catch::NameAndTags}, \hyperpage{103}
+  \item {Catch::NonCopyable}, \hyperpage{104}
+  \item {Catch::pluralise}, \hyperpage{105}
+  \item {Catch::RegistrarForTagAliases}, \hyperpage{108}
+  \item {Catch::ResultDisposition}, \hyperpage{111}
+  \item {Catch::ResultWas}, \hyperpage{111}
+  \item {Catch::ReusableStringStream}, \hyperpage{112}
+  \item {Catch::ScopedMessage}, \hyperpage{114}
+  \item {Catch::Section}, \hyperpage{115}
+  \item {Catch::SectionEndInfo}, \hyperpage{117}
+  \item {Catch::SectionInfo}, \hyperpage{118}
+  \item {Catch::SimplePcg32}, \hyperpage{119}
+  \item {Catch::SourceLineInfo}, \hyperpage{122}
+  \item {Catch::StreamEndStop}, \hyperpage{126}
+  \item {Catch::StringMaker$<$ bool $>$}, \hyperpage{127}
+  \item {Catch::StringMaker$<$ Catch::Detail::Approx $>$}, 
+		\hyperpage{128}
+  \item {Catch::StringMaker$<$ char $>$}, \hyperpage{129}
+  \item {Catch::StringMaker$<$ char \texorpdfstring{$\ast$}{*} $>$}, 
+		\hyperpage{128}
+  \item {Catch::StringMaker$<$ char const \texorpdfstring{$\ast$}{*} $>$}, 
+		\hyperpage{129}
+  \item {Catch::StringMaker$<$ char[SZ]$>$}, \hyperpage{130}
+  \item {Catch::StringMaker$<$ double $>$}, \hyperpage{130}
+  \item {Catch::StringMaker$<$ float $>$}, \hyperpage{131}
+  \item {Catch::StringMaker$<$ int $>$}, \hyperpage{132}
+  \item {Catch::StringMaker$<$ long $>$}, \hyperpage{132}
+  \item {Catch::StringMaker$<$ long long $>$}, \hyperpage{133}
+  \item {Catch::StringMaker$<$ R C::\texorpdfstring{$\ast$}{*} $>$}, 
+		\hyperpage{133}
+  \item {Catch::StringMaker$<$ R, typename std::enable\_if$<$ is\_range$<$ R $>$::value \&\&!::Catch::Detail::IsStreamInsertable$<$ R $>$::value $>$::type $>$}, 
+		\hyperpage{134}
+  \item {Catch::StringMaker$<$ signed char $>$}, \hyperpage{134}
+  \item {Catch::StringMaker$<$ signed char[SZ]$>$}, \hyperpage{135}
+  \item {Catch::StringMaker$<$ std::nullptr\_t $>$}, \hyperpage{135}
+  \item {Catch::StringMaker$<$ std::string $>$}, \hyperpage{136}
+  \item {Catch::StringMaker$<$ std::wstring $>$}, \hyperpage{136}
+  \item {Catch::StringMaker$<$ T \texorpdfstring{$\ast$}{*} $>$}, 
+		\hyperpage{137}
+  \item {Catch::StringMaker$<$ T, typename $>$}, \hyperpage{127}
+  \item {Catch::StringMaker$<$ T[SZ]$>$}, \hyperpage{137}
+  \item {Catch::StringMaker$<$ unsigned char $>$}, \hyperpage{138}
+  \item {Catch::StringMaker$<$ unsigned char[SZ]$>$}, \hyperpage{138}
+  \item {Catch::StringMaker$<$ unsigned int $>$}, \hyperpage{139}
+  \item {Catch::StringMaker$<$ unsigned long $>$}, \hyperpage{139}
+  \item {Catch::StringMaker$<$ unsigned long long $>$}, \hyperpage{140}
+  \item {Catch::StringMaker$<$ wchar\_t \texorpdfstring{$\ast$}{*} $>$}, 
+		\hyperpage{140}
+  \item {Catch::StringMaker$<$ wchar\_t const \texorpdfstring{$\ast$}{*} $>$}, 
+		\hyperpage{141}
+  \item {Catch::StringRef}, \hyperpage{145}
+  \item {Catch::TestCase}, \hyperpage{151}
+  \item {Catch::TestCaseInfo}, \hyperpage{154}
+  \item {Catch::TestFailureException}, \hyperpage{156}
+  \item {Catch::TestInvokerAsMethod$<$ C $>$}, \hyperpage{157}
+    \subitem {invoke}, \hyperpage{158}
+  \item {Catch::Timer}, \hyperpage{158}
+  \item {Catch::Totals}, \hyperpage{159}
+  \item {Catch::true\_given$<$ typename $>$}, \hyperpage{160}
+  \item {Catch::UnaryExpr$<$ LhsT $>$}, \hyperpage{161}
+  \item {Catch\_global\_namespace\_dummy}, \hyperpage{30}
+
+  \indexspace
+
+  \item {describe}
+    \subitem {Catch::Matchers::Exception::ExceptionMessageMatcher}, 
+		\hyperpage{47}
+    \subitem {Catch::Matchers::Floating::WithinAbsMatcher}, 
+		\hyperpage{166}
+    \subitem {Catch::Matchers::Floating::WithinRelMatcher}, 
+		\hyperpage{169}
+    \subitem {Catch::Matchers::Floating::WithinUlpsMatcher}, 
+		\hyperpage{172}
+    \subitem {Catch::Matchers::Impl::MatchAllOf$<$ ArgT $>$}, 
+		\hyperpage{86}
+    \subitem {Catch::Matchers::Impl::MatchAnyOf$<$ ArgT $>$}, 
+		\hyperpage{89}
+    \subitem {Catch::Matchers::Impl::MatchNotOf$<$ ArgT $>$}, 
+		\hyperpage{97}
+    \subitem {Catch::Matchers::StdString::RegexMatcher}, 
+		\hyperpage{108}
+    \subitem {Catch::Matchers::StdString::StringMatcherBase}, 
+		\hyperpage{144}
+
+  \indexspace
+
+  \item {get}
+    \subitem {Catch::Generators::ChunkGenerator$<$ T $>$}, 
+		\hyperpage{33}
+    \subitem {Catch::Generators::FilterGenerator$<$ T, Predicate $>$}, 
+		\hyperpage{52}
+    \subitem {Catch::Generators::FixedValuesGenerator$<$ T $>$}, 
+		\hyperpage{55}
+    \subitem {Catch::Generators::Generators$<$ T $>$}, \hyperpage{59}
+    \subitem {Catch::Generators::MapGenerator$<$ T, U, Func $>$}, 
+		\hyperpage{83}
+    \subitem {Catch::Generators::RepeatGenerator$<$ T $>$}, 
+		\hyperpage{110}
+    \subitem {Catch::Generators::SingleValueGenerator$<$ T $>$}, 
+		\hyperpage{122}
+    \subitem {Catch::Generators::TakeGenerator$<$ T $>$}, 
+		\hyperpage{150}
+
+  \indexspace
+
+  \item {invoke}
+    \subitem {Catch::TestInvokerAsMethod$<$ C $>$}, \hyperpage{158}
+
+  \indexspace
+
+  \item {next}
+    \subitem {Catch::Generators::ChunkGenerator$<$ T $>$}, 
+		\hyperpage{33}
+    \subitem {Catch::Generators::FilterGenerator$<$ T, Predicate $>$}, 
+		\hyperpage{52}
+    \subitem {Catch::Generators::FixedValuesGenerator$<$ T $>$}, 
+		\hyperpage{55}
+    \subitem {Catch::Generators::Generators$<$ T $>$}, \hyperpage{59}
+    \subitem {Catch::Generators::MapGenerator$<$ T, U, Func $>$}, 
+		\hyperpage{83}
+    \subitem {Catch::Generators::RepeatGenerator$<$ T $>$}, 
+		\hyperpage{110}
+    \subitem {Catch::Generators::SingleValueGenerator$<$ T $>$}, 
+		\hyperpage{122}
+    \subitem {Catch::Generators::TakeGenerator$<$ T $>$}, 
+		\hyperpage{150}
+
+  \indexspace
+
+  \item {spausdinti}
+    \subitem {stud}, \hyperpage{148}
+  \item {stud}, \hyperpage{146}
+    \subitem {spausdinti}, \hyperpage{148}
+
+  \indexspace
+
+  \item {Vector$<$ A $>$}, \hyperpage{162}
+
+  \indexspace
+
+  \item {Zmogus}, \hyperpage{173}
+
+\end{theindex}

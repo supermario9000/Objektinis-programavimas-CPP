@@ -1,0 +1,17 @@
+<map id="Catch::Matchers::StdString::StringMatcherBase" name="Catch::Matchers::StdString::StringMatcherBase">
+<area shape="rect" id="Node000001" title=" " alt="" coords="321,401,508,521"/>
+<area shape="rect" id="Node000005" href="$d9/d18/structCatch_1_1Matchers_1_1StdString_1_1ContainsMatcher.html" title=" " alt="" coords="5,569,192,669"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="310,517,194,574,191,569,308,512"/>
+<area shape="rect" id="Node000006" href="$d5/d40/structCatch_1_1Matchers_1_1StdString_1_1EndsWithMatcher.html" title=" " alt="" coords="216,569,403,669"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="369,534,345,571,340,568,365,531"/>
+<area shape="rect" id="Node000007" href="$d8/d35/structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher.html" title=" " alt="" coords="427,569,613,669"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="464,531,489,568,485,571,460,534"/>
+<area shape="rect" id="Node000008" href="$d1/db3/structCatch_1_1Matchers_1_1StdString_1_1StartsWithMatcher.html" title=" " alt="" coords="637,569,824,669"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="521,512,638,569,636,574,519,517"/>
+<area shape="rect" id="Node000002" href="$d8/d94/structCatch_1_1Matchers_1_1Impl_1_1MatcherBase.html" title=" " alt="" coords="337,233,493,353"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="417,367,417,401,412,401,412,367"/>
+<area shape="rect" id="Node000003" href="$d9/d7c/classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase.html" title=" " alt="" coords="220,5,409,185"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,197,387,232,382,234,364,199"/>
+<area shape="rect" id="Node000004" href="$de/da3/structCatch_1_1Matchers_1_1Impl_1_1MatcherMethod.html" title=" " alt="" coords="433,55,596,135"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="491,149,447,234,443,232,486,146"/>
+</map>

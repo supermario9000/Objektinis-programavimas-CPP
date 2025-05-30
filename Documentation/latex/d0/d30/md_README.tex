@@ -1,0 +1,412 @@
+\chapter{\texorpdfstring{$<$}{<}strong\texorpdfstring{$>$}{>}Naudojimosi Instrukcija / Usage Manual\texorpdfstring{$<$}{<}/strong\texorpdfstring{$>$}{>}}
+\hypertarget{md_README}{}\label{md_README}\index{$<$strong$>$Naudojimosi Instrukcija / Usage Manual$<$/strong$>$@{$<$strong$>$Naudojimosi Instrukcija / Usage Manual$<$/strong$>$}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+ Programa sukurta linux ir unix sistemoms, todėl jei naudojate Windows, reikės atsisiūsti wsl (Windows subsystem for linux), pagal instrukcijas apačioje.
+
+The program was made specifically for linux/unix systems, so if you use Windows, you might need to download wsl (Windows subsystem for linux) via instructions below.
+
+Lietuviškai\+:
+\begin{DoxyEnumerate}
+\item Atsisiūsti repozitoriją arba ją klonuoti.
+\item Atidaryti atsisiūstą aplanką.
+\item Aplanke atsidaryti terminalą ir jame atsidaryti WSL (windows subsystem for linux). Atsisiūsti galite parašydami "{}wsl -\/-\/install"{}, o atidaryti "{}wsl"{}. Šis žingsnis nereikalingas, jei naudojate Linux ar Mac\+Os.
+\item Atsisiūsti cmake, jei dar neturite, su komanda "{}sudo apt install cmake"{}.
+\item Parašyti "{}cmake -\/\+S . -\/\+B build \&\& cmake -\/-\/build build \&\& ./build/\+PSSP"{}.
+\item Norint naudoti programą iš naujo, į terminalą (wsl ar linux/mac\+OS) parašykite "{}./build/\+PSSP"{}.
+\end{DoxyEnumerate}
+\begin{DoxyEnumerate}
+\item Smagaus nuadojimo! \+:).
+\end{DoxyEnumerate}
+
+English\+:
+\begin{DoxyEnumerate}
+\item Download or copy all source files from the repository (for example the .zip file from the 1.\+0.\+final realease).
+\item Open the terminal in the selected folder with files and open WSL. If you don\textquotesingle{}t have wsl, you can download it with "{}wsl -\/-\/install"{}, and open it with "{}wsl"{}. This is not needed if you are on Linux or Mac\+Os.
+\item If you don\textquotesingle{}t have it yet, download cmake with "{}sudo apt install cmake"{}.
+\item Paste "{}cmake -\/\+S . -\/\+B build \&\& cmake -\/-\/build build \&\& ./build/\+PSSP"{} into terminal.
+\item To use the progrma again, use the command "{}./build/\+PSSP"{} in the terminal (wsl or linux/mac\+OS).
+\item Have fun with the program \+:).
+\end{DoxyEnumerate}\hypertarget{md_README_autotoc_md1}{}\doxysection{\texorpdfstring{$<$strong$>$\+Release notes$<$/strong$>$}{<strong>Release notes</strong>}}\label{md_README_autotoc_md1}
+\hypertarget{md_README_autotoc_md2}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V3.\+0$<$/strong$>$}{<strong>V3.0</strong>}}\label{md_README_autotoc_md2}
+This is the final version of my program. ~\newline
+
+
+In this version, I created my own \doxylink{classVector}{Vector} class with same methods and operators as the standart vector container. ~\newline
+ For comparison, I used unit testing methods to review the performance of {\bfseries{\doxylink{classVector}{Vector}}} vs {\bfseries{vector}}. ~\newline
+ The first test was done by checking the push\+\_\+back method speed of both containers. ~\newline
+ Here are the average results of 5 tests\+: ~\newline
+ \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ \doxylink{classVector}{Vector}    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ \doxylink{classVector}{Vector}    }\\\cline{1-3}
+\endhead
+10,000   &0.\+000194   &0.\+000054    \\\cline{1-3}
+100,000   &0.\+000612   &0.\+00047    \\\cline{1-3}
+1,000,000   &0.\+005074   &0.\+00442    \\\cline{1-3}
+10,000,000   &0.\+05567   &0.\+05102    \\\cline{1-3}
+100,000,000   &0.\+5109   &0.\+395226   \\\cline{1-3}
+\end{longtabu}
+
+
+As you can see, my \doxylink{classVector}{Vector} had a faster time than the standart one with every entry size. WOW! I was honestly very surprised. \+:)\hypertarget{md_README_autotoc_md3}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V2.\+0$<$/strong$>$}{<strong>V2.0</strong>}}\label{md_README_autotoc_md3}
+This version focuses on testing and documentation.
+
+{\bfseries{Unit Tests}} ~\newline
+ I added unit tests to my program, to make testing not only easier, but also more efficient. ~\newline
+ The framework I used to create these tests was {\bfseries{Catch2}}, so to compile and run these tests a user would need to download it. ~\newline
+ How to compile and run the tests\+: ~\newline
+
+\begin{DoxyEnumerate}
+\item open the terminal
+\item type "{}g++ -\/g test.\+cpp -\/o test\+\_\+exec"{} //creates a runnable compiled program for testing
+\item type "{}./test\+\_\+exec"{} //execute the created program and test it!
+\end{DoxyEnumerate}
+
+An example of how my Unit testing realisation works\+: 
+
+{\bfseries{Documentation}} ~\newline
+ First of all, I generated a documentation using doxygen. It is simple and doesn\textquotesingle{}t use any templates. ~\newline
+ To generate one yourself, you would need these tools\+: ~\newline
+ doxygen ~\newline
+ texlive ~\newline
+ graphviz ~\newline
+ cmake ~\newline
+ (all of which I downloaded and used in WSL terminal)
+
+To generate the documentation, you will have to\+:
+\begin{DoxyEnumerate}
+\item type "{}doxygen Doxyfile"{} //this loads the config and reads the file
+\item cd Documentation/latex //navigate to where the analyzed data is
+\item type "{}make pdf"{} //this will generate a .pdf file inside latex
+\end{DoxyEnumerate}\hypertarget{md_README_autotoc_md4}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V1.\+5$<$/strong$>$}{<strong>V1.5</strong>}}\label{md_README_autotoc_md4}
+This version introduces a parent class "{}\+Zmogus"{}, which holds the student name and surname. ~\newline
+ It is an abstract class, so I created methods in "{}stud"{} class to access data inside it. ~\newline
+ The tests run correctly, everything is essentially the same as in the previous version, except that the data is a little safer.\hypertarget{md_README_autotoc_md5}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V1.\+2$<$/strong$>$}{<strong>V1.2</strong>}}\label{md_README_autotoc_md5}
+This version introduces higher level of class operators (rule of 5 + reading and writing).
+
+For the destructor, I didn\textquotesingle{}t create a specified one, as I thought the default one works well enough. ~\newline
+ Therefore it only has an output line to confirm the destruction. ~\newline
+ 
+
+I have designed 4 different operators for overriden methods (perdengti metodai)\+:
+
+
+\begin{DoxyEnumerate}
+\item copy operator = \+: (with a constructor) ~\newline
+ Works by accessing an existing object of stud class. It copies it\textquotesingle{}s values without doing anything to the object in itself (more similar to reading it).
+
+Usage example\+:
+
+"{}stud a,b; //constructing 2 objects without any primary values  $<$br$>$     cin$>$$>$a; //entering student data by hand  $<$br$>$     b=a;"{} //copying all values from student a to student b. Now the objects have the same values
+\end{DoxyEnumerate}
+
+Constructor\+: 
+
+Operator\+: ~\newline
+ 
+
+
+\begin{DoxyEnumerate}
+\item move operator = \+: (with a separate constructor) ~\newline
+ Works by accessing an existing object of stud class. It moves it\textquotesingle{}s values to a selected object. That means that the primary object loses its data. This operator sets simple values, which aren\textquotesingle{}t removed automatically after moving to 0.
+
+Usage example\+:
+
+"{}stud a,b; //same as in the previous example  $<$br$>$     cin$>$$>$a;  $<$br$>$     b=move(a); //moving the values from stud a to stud b  $<$br$>$     cout$<$$<$ b; //now b displays the data of stud a  $<$br$>$     cout$<$$<$ a;"{} //stud a displays nothing or 0
+\end{DoxyEnumerate}
+
+Constructor\+: ~\newline
+ 
+
+Operator\+: ~\newline
+ 
+
+
+\begin{DoxyEnumerate}
+\item read operator \texorpdfstring{$>$}{>}\texorpdfstring{$>$}{>} \+: ~\newline
+ Works by reading input from files or by hand. However the inputs have to be of certain formulation ("{}name surname homework1 2 3 $<$...$>$ exam"{}) ~\newline
+ It automatically calculates the end result of each object
+
+Usage example\+:
+
+"{}stud a;  $<$br$>$     cin$>$$>$a;"{} ~\newline
+
+
+Or\+: ~\newline
+ "{}stud a;  $<$br$>$     ifstream in("{}filename.\+txt"{});  $<$br$>$     in$>$$>$a;  $<$br$>$     in.\+close();"{}
+
+
+\item write operator \texorpdfstring{$<$}{<}\texorpdfstring{$<$}{<} \+: ~\newline
+ Works by directly outputting data from the stud class. It has special structure, designed as a standart for all functions. ~\newline
+ Overall the design is very simple.
+
+Usage example\+: ~\newline
+ "{}stud a;  $<$br$>$     cin$>$$>$a;  $<$br$>$     cout$<$$<$ a;"{} //outputs student\textquotesingle{}s name, surname, end results
+
+This method also works with files\+: ~\newline
+ "{}stud a;  $<$br$>$     cin$>$$>$a;  $<$br$>$     ofstream out("{}filename.\+txt"{});  $<$br$>$     out$<$$<$ a; //uses the same logic for outputting data into files  $<$br$>$     out.\+close();"{}
+
+
+\end{DoxyEnumerate}\hypertarget{md_README_autotoc_md6}{}\doxysubsubsection{\texorpdfstring{All operators, getters, setters and destructors were tested and work properly.}{All operators, getters, setters and destructors were tested and work properly.}}\label{md_README_autotoc_md6}
+While destructor\textquotesingle{}s work can\textquotesingle{}t be seen in these tests, I did it beforehand and it certainly works. ~\newline
+ The problem is that the destructor is called without a specifiedd call after the function. ~\newline
+ That means that our called destructor works, but the one called by default tries to "{}destroy"{} an object, which is already destroyed. ~\newline
+ This ends the program prematurely, therefore it isn\textquotesingle{}t included (is commented) in the testing function. 
+
+The testing function\+: ~\newline
+ \hypertarget{md_README_autotoc_md7}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V1.\+1$<$/strong$>$}{<strong>V1.1</strong>}}\label{md_README_autotoc_md7}
+This version totally changed the main data structure. I am slowly moving towards a total OOP approach.
+
+When moving from struct to a class, I needed to check the performance of my program. This time the experiment was done on the performance of the main loop with different compiler flags (O1, O2 and O3). I also included the default compiling method in the table for comparison.
+
+I discovered that bigger file processing lasts for a really long time, however I didn\textquotesingle{}t change it because of the previous version. I wanted to compare how my solution works in the new scenario without making any changes. Perhaps that was my mistake, therefore I will most likely fix this issue in both repositories with the next version (v1.\+2).
+
+Here are the test results with different optimisation flags\+:
+
+struct program (v1.\+0)\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ compiler flag   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1,000,000   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 10,000,000    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ compiler flag   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1,000,000   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 10,000,000    }\\\cline{1-3}
+\endhead
+g   &183.\+2385   &2068.\+5155    \\\cline{1-3}
+o1   &194.\+009   &2151.\+2211    \\\cline{1-3}
+o2   &244.\+7038   &2131.\+2762    \\\cline{1-3}
+o3   &281.\+5756   &{\itshape 1838.\+5983}   \\\cline{1-3}
+\end{longtabu}
+
+
+class program (v1.\+1)\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ compiler flag   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1,000,000   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 10,000,000    }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ compiler flag   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1,000,000   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 10,000,000    }\\\cline{1-3}
+\endhead
+g   &211.\+92563   &2100.\+8763    \\\cline{1-3}
+o1   &{\itshape 178.\+18559}   &2052.\+4107    \\\cline{1-3}
+o2   &191.\+08189   &2029.\+7401    \\\cline{1-3}
+o3   &228.\+712   &2196.\+6803   \\\cline{1-3}
+\end{longtabu}
+
+
+With flags O1 and O2, the class oriented project worked faster than the struct realisation, however the struct realisation with O3 flag had the best overall time compared to others.\hypertarget{md_README_autotoc_md8}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V1.\+0.\+final$<$/strong$>$}{<strong>V1.0.final</strong>}}\label{md_README_autotoc_md8}
+In this version I tested different strategies for data splitting.
+
+The first strategy was\+: Bendro studentai konteinerio (vector, list ir deque tipų) skaidymas (rūšiavimas) į du naujus to paties tipo konteinerius\+: "{}vargšiukų"{} ir "{}kietiakų"{}. Tokiu būdu tas pats studentas yra dvejuose konteineriuose\+: bendrame studentai ir viename iš suskaidytų (vargšiukai arba kietiakai). This strategy turned out to be the best performance wise. Best for vector or deque containers.
+
+The second strategy was\+: Bendro studentų konteinerio (vector, list ir deque) skaidymas (rūšiavimas) panaudojant tik vieną naują konteinerį\+: "{}vargšiukai"{}. Tokiu būdu, jei studentas yra vargšiukas, jį turime įkelti į naująjį "{}vargšiukų"{} konteinerį ir ištrinti iš bendro studentai konteinerio. Po šio žingsnio studentai konteineryje liks vien tik kietiakai. This strategy took a hard toll on performance, therefore It wasn\textquotesingle{}t even tested with bigger capacity files. Best with list type containers.
+
+The third strategy was\+: upgrading the best strategy (the first one in my case) to make vector containers work as fast as possible. The method i found to be the fastest, was by using partition. With partition, it outperformed the first strategy, however it was sometimes mixing the order of entries, which was determined before splitting data. To counter this, I used stable\+\_\+partition method instead. That made the third strategy slower, so I concluded, that the first strategy was the fastest even without any fancy "{}updates"{}.
+
+Performance test results\+:
+
+The results will be displayed in different tables for different container types.
+
+{\bfseries{\doxylink{classVector}{Vector}\+:}} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 2str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 3str.    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 2str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 3str.    }\\\cline{1-4}
+\endhead
+1,000   &{\itshape 0.\+00043}   &0.\+011452   &0.\+008038    \\\cline{1-4}
+10,000   &{\itshape 0.\+00185}   &0.\+961286   &0.\+002136    \\\cline{1-4}
+100,000   &0.\+020136   &96.\+87775   &{\itshape 0.\+017612}    \\\cline{1-4}
+1,000,000   &{\itshape 0.\+170872}   &-\/   &0.\+18118    \\\cline{1-4}
+10,000,000   &{\itshape 1.\+848834}   &-\/   &2.\+13107   \\\cline{1-4}
+\end{longtabu}
+
+
+{\bfseries{Deque\+:}} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 2str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 3str.    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 2str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 3str.    }\\\cline{1-4}
+\endhead
+1,000   &{\itshape 0.\+000246}   &0.\+00392   &0.\+000342    \\\cline{1-4}
+10,000   &{\itshape 0.\+001418}   &0.\+41902   &0.\+002016    \\\cline{1-4}
+100,000   &{\itshape 0.\+011860}   &39.\+32599   &0.\+018832    \\\cline{1-4}
+1,000,000   &{\itshape 0.\+169566}   &-\/   &0.\+22355    \\\cline{1-4}
+10,000,000   &{\itshape 1.\+794734}   &-\/   &2.\+53863   \\\cline{1-4}
+\end{longtabu}
+
+
+{\bfseries{List\+:}} \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 2str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 3str.    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 1str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 2str.   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ 3str.    }\\\cline{1-4}
+\endhead
+1,000   &0.\+000136   &{\itshape 0.\+000102}   &0.\+000258    \\\cline{1-4}
+10,000   &0.\+001146   &{\itshape 0.\+000778}   &0.\+002296    \\\cline{1-4}
+100,000   &0.\+009326   &{\itshape 0.\+007676}   &0.\+024492    \\\cline{1-4}
+1,000,000   &-\/   &-\/   &-\/    \\\cline{1-4}
+10,000,000   &-\/   &-\/   &-\/   \\\cline{1-4}
+\end{longtabu}
+\hypertarget{md_README_autotoc_md9}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V1.\+0.\+pradinis$<$/strong$>$}{<strong>V1.0.pradinis</strong>}}\label{md_README_autotoc_md9}
+Performance tests\+:
+
+Laptop specs used to perform the tests\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Part   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ specifics    }\\\cline{1-2}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ Part   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ specifics    }\\\cline{1-2}
+\endhead
+CPU   &13th Gen Intel(\+R) Core(\+TM) i7-\/13700H 2.\+40 GHz    \\\cline{1-2}
+RAM   &DDR5 32GB    \\\cline{1-2}
+SSD   &1TB    \\\cline{1-2}
+OS   &Windows 11 Home   \\\cline{1-2}
+\end{longtabu}
+
+
+Tests were performed in WSL, with gnu gcc compiler.
+
+The presented tables are an average representation of 5 tests.
+
+In this code, I tested how different container types work with 3 different categories of the program\+: reading from a file, sorting the entries, splitting entried data based on 1 criteria.
+
+Numbers in italics represent the best average values from each testing category.
+
+Overall average performance\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endhead
+1,000   &0.\+03076   &{\itshape 0.\+012428}   &0.\+016372    \\\cline{1-4}
+10,000   &0.\+117736   &{\itshape 0.\+115878}   &0.\+424666    \\\cline{1-4}
+100,000   &1.\+144202   &{\itshape 1.\+261344}   &27.\+46817    \\\cline{1-4}
+1,000,000   &12.\+31542   &{\itshape 10.\+98947}   &\\\cline{1-4}
+10,000,000   &107.\+6915   &{\itshape 102.\+1495}   &\\\cline{1-4}
+\end{longtabu}
+
+
+Performance of file reading\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endhead
+1,000   &0.\+030188   &{\itshape 0.\+011774}   &0.\+01608    \\\cline{1-4}
+10,000   &0.\+1112   &{\itshape 0.\+10869}   &0.\+421896    \\\cline{1-4}
+100,000   &{\itshape 1.\+058244}   &1.\+165262   &27.\+41412    \\\cline{1-4}
+1,000,000   &11.\+22911   &{\itshape 9.\+769698}   &\\\cline{1-4}
+10,000,000   &94.\+44985   &{\itshape 86.\+97129}   &\\\cline{1-4}
+\end{longtabu}
+
+
+Performance of entry sorting\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endhead
+1,000   &0.\+00042   &0.\+000528   &{\itshape 0.\+00017}    \\\cline{1-4}
+10,000   &0.\+00485   &0.\+00573   &{\itshape 0.\+001794}    \\\cline{1-4}
+100,000   &0.\+064236   &0.\+078698   &{\itshape 0.\+036834}    \\\cline{1-4}
+1,000,000   &{\itshape 0.\+821712}   &0.\+974098   &\\\cline{1-4}
+10,000,000   &{\itshape 10.\+39225}   &12.\+32084   &\\\cline{1-4}
+\end{longtabu}
+
+
+Performance of data splitting\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{4}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ size   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ vector   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ deque   }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ list    }\\\cline{1-4}
+\endhead
+1,000   &0.\+000152   &0.\+000126   &{\itshape 0.\+000122}    \\\cline{1-4}
+10,000   &0.\+001686   &0.\+001458   &{\itshape 0.\+000976}    \\\cline{1-4}
+100,000   &0.\+021722   &0.\+017384   &{\itshape 0.\+017214}    \\\cline{1-4}
+1,000,000   &0.\+264606   &{\itshape 0.\+245676}   &\\\cline{1-4}
+10,000,000   &{\itshape 2.\+84937}   &2.\+857383   &\\\cline{1-4}
+\end{longtabu}
+\hypertarget{md_README_autotoc_md10}{}\doxysubsection{\texorpdfstring{$<$strong$>$\+V0.\+4$<$/strong$>$}{<strong>V0.4</strong>}}\label{md_README_autotoc_md10}
+Performance tests\+:
+
+Time was calculated as an average measurement from 5 tests.
+
+Size is in student entries (generated lines). Each test generated 15 marks for each student.
+
+Performance of file generation\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
+\cellcolor{\tableheadbgcolor}\textbf{ size   }&\cellcolor{\tableheadbgcolor}\textbf{ time, s    }\\\cline{1-2}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\cellcolor{\tableheadbgcolor}\textbf{ size   }&\cellcolor{\tableheadbgcolor}\textbf{ time, s    }\\\cline{1-2}
+\endhead
+1,000   &0.\+14999    \\\cline{1-2}
+10,000   &0.\+78290    \\\cline{1-2}
+100,000   &9.\+27199    \\\cline{1-2}
+1,000,000   &87.\+97203    \\\cline{1-2}
+10,000,000   &913.\+54749   \\\cline{1-2}
+\end{longtabu}
+
+
+Performance of file reading, splitting and generating the output\+: \tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{2}{|X[-1]}|}
+\hline
+\cellcolor{\tableheadbgcolor}\textbf{ size   }&\cellcolor{\tableheadbgcolor}\textbf{ time, s    }\\\cline{1-2}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\cellcolor{\tableheadbgcolor}\textbf{ size   }&\cellcolor{\tableheadbgcolor}\textbf{ time, s    }\\\cline{1-2}
+\endhead
+1,000   &0.\+38349    \\\cline{1-2}
+10,000   &1.\+19842    \\\cline{1-2}
+100,000   &12.\+44007    \\\cline{1-2}
+1,000,000   &148.\+85819    \\\cline{1-2}
+10,000,000   &1135.\+89981   \\\cline{1-2}
+\end{longtabu}
+
+
+Example of testing 100,000 entry file reading, splitting and outputting performance\+:  

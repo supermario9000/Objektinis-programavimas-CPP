@@ -1,0 +1,11 @@
+<map id="Catch::ScopedMessage" name="Catch::ScopedMessage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="135,521,299,647"/>
+<area shape="rect" id="Node000002" href="$d7/d37/structCatch_1_1MessageInfo.html" title=" " alt="" coords="146,333,289,459"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,459,220,505,215,505,215,459"/>
+<area shape="rect" id="Node000003" href="$d5/dd8/classCatch_1_1StringRef.html" title=" " alt="" coords="5,5,168,271"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,270,118,308,136,332,132,336,114,311,97,272"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="192,105,243,171"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="220,171,220,317,215,317,215,171"/>
+<area shape="rect" id="Node000005" href="$dc/d2b/structCatch_1_1SourceLineInfo.html" title=" " alt="" coords="267,15,421,261"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="321,262,300,311,293,321,289,319,295,308,316,260"/>
+</map>

@@ -1,0 +1,79 @@
+\doxysection{Catch\+::Matchers\+::Std\+String\+::Equals\+Matcher Struct Reference}
+\hypertarget{structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher}{}\label{structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher}\index{Catch::Matchers::StdString::EqualsMatcher@{Catch::Matchers::StdString::EqualsMatcher}}
+
+
+Inheritance diagram for Catch\+::Matchers\+::Std\+String\+::Equals\+Matcher\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{d0/d16/structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Catch\+::Matchers\+::Std\+String\+::Equals\+Matcher\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{d5/de0/structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher_ab740f1fb2310e9fe3fed5134d4c7e4c8}\label{structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher_ab740f1fb2310e9fe3fed5134d4c7e4c8} 
+{\bfseries Equals\+Matcher} (\mbox{\hyperlink{structCatch_1_1Matchers_1_1StdString_1_1CasedString}{Cased\+String}} const \&comparator)
+\item 
+\Hypertarget{structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher_a0bb9d64693f7bb1ef7441062d219f21a}\label{structCatch_1_1Matchers_1_1StdString_1_1EqualsMatcher_a0bb9d64693f7bb1ef7441062d219f21a} 
+bool {\bfseries match} (std\+::string const \&source) const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{structCatch_1_1Matchers_1_1StdString_1_1StringMatcherBase}{Catch\+::\+Matchers\+::\+Std\+String\+::\+String\+Matcher\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries String\+Matcher\+Base} (std\+::string const \&operation, \mbox{\hyperlink{structCatch_1_1Matchers_1_1StdString_1_1CasedString}{Cased\+String}} const \&comparator)
+\item 
+std\+::string \mbox{\hyperlink{structCatch_1_1Matchers_1_1StdString_1_1StringMatcherBase_a47af030f8cea42a601ffb1000eea5cca}{describe}} () const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatcherBase}{Catch\+::\+Matchers\+::\+Impl\+::\+Matcher\+Base$<$ T $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatchAllOf}{Match\+All\+Of}}$<$ T $>$ {\bfseries operator\&\&} (\mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatcherBase}{Matcher\+Base}} const \&other) const
+\item 
+\mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatchAnyOf}{Match\+Any\+Of}}$<$ T $>$ {\bfseries operator\texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|}} (\mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatcherBase}{Matcher\+Base}} const \&other) const
+\item 
+\mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatchNotOf}{Match\+Not\+Of}}$<$ T $>$ {\bfseries operator!} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase}{Catch\+::\+Matchers\+::\+Impl\+::\+Matcher\+Untyped\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Matcher\+Untyped\+Base} (\mbox{\hyperlink{classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase}{Matcher\+Untyped\+Base}} const \&)=default
+\item 
+\mbox{\hyperlink{classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase}{Matcher\+Untyped\+Base}} \& {\bfseries operator=} (\mbox{\hyperlink{classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase}{Matcher\+Untyped\+Base}} const \&)=delete
+\item 
+std\+::string {\bfseries to\+String} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{structCatch_1_1Matchers_1_1Impl_1_1MatcherMethod}{Catch\+::\+Matchers\+::\+Impl\+::\+Matcher\+Method$<$ T $>$}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual bool {\bfseries match} (T const \&arg) const=0
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Attributes inherited from \mbox{\hyperlink{structCatch_1_1Matchers_1_1StdString_1_1StringMatcherBase}{Catch\+::\+Matchers\+::\+Std\+String\+::\+String\+Matcher\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structCatch_1_1Matchers_1_1StdString_1_1CasedString}{Cased\+String}} {\bfseries m\+\_\+comparator}
+\item 
+std\+::string {\bfseries m\+\_\+operation}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase}{Catch\+::\+Matchers\+::\+Impl\+::\+Matcher\+Untyped\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string {\bfseries m\+\_\+cached\+To\+String}
+\end{DoxyCompactItemize}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+catch.\+hpp\end{DoxyCompactItemize}

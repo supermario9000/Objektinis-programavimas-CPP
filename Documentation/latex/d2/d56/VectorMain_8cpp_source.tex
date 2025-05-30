@@ -1,0 +1,49 @@
+\doxysection{Vector\+Main.\+cpp}
+\hypertarget{VectorMain_8cpp_source}{}\label{VectorMain_8cpp_source}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ "{}programaVektoriai.cpp"{}}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{keywordtype}{int}\ vektoriai(\textcolor{keywordtype}{int}\ TEMP)}
+\DoxyCodeLine{00004\ \{}
+\DoxyCodeLine{00005\ \ \ \ \ vector<stud>\ S,\ nuskriaustieji,\ rimtuoliai;}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \ \ \ \ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 1)}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ vektoriaiRanka(S);}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 2)}
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ pusRandVek(S);}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 4)}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ skaityk(S);}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 6)\textcolor{comment}{//ikisau\ cia,\ maniau\ taip\ lengviau\ surasti}}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \ \ \ \ testClass();}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;\ \textcolor{comment}{//\ testavimas\ baigtas,\ graziname\ 0,\ kad\ programa\ baigtu\ darba}}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (TEMP\ ==\ 5)}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ generuotif();\textcolor{comment}{//failu\ generavimas,\ kuriam\ nereikalingas\ jokio\ studento\ ivedimas}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{comment}{//pvz\ if\ ==\ 3}}
+\DoxyCodeLine{00021\ \ \ \ \ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (TEMP\ !=\ 3)}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ cout\ <<\ \textcolor{stringliteral}{"{}Pasirinkote\ klaidingai,\ aktyvuosime\ visu\ duomenu\ generavima..."{}}\ <<\ endl;}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ visRandVek(S);}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordflow}{if}\ (TEMP!=5)\ \textcolor{comment}{//jei\ nepasirinktas\ failu\ generavimas,\ programa\ vykdoma\ kaip\ iprasta}}
+\DoxyCodeLine{00027\ \ \ \ \ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Kaip\ noresite\ surikiuoti\ duomenis?:"{}}<<endl;}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ rpasirink();\textcolor{comment}{//rikiavimo\ pasirinkimai}}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ laikin;}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ cin>>laikin;}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(laikin>5||cin.fail())}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ cout<<\textcolor{stringliteral}{"{}Pasirinkote\ klaidingai,\ duomenys\ nebus\ rikiuojami"{}}<<endl;}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ laikin=1;}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ rikiuoti(laikin,\ S);}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ padalinti(S,\ nuskriaustieji,\ rimtuoliai);}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(TEMP!=4)spausdinti(S);}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ spausfail(nuskriaustieji,\ rimtuoliai);}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ \ \ \ \ S.clear();}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordflow}{return}\ 0;\ \textcolor{comment}{//kazka\ grazinu,\ nes\ reikia\ kazka\ grazinti.\ Manau\ su\ 0\ bus\ maziausia\ problemu.}}
+\DoxyCodeLine{00044\ \}}
+
+\end{DoxyCode}

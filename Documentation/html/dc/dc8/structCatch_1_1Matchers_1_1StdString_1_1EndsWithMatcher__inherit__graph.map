@@ -1,0 +1,11 @@
+<map id="Catch::Matchers::StdString::EndsWithMatcher" name="Catch::Matchers::StdString::EndsWithMatcher">
+<area shape="rect" id="Node000001" title=" " alt="" coords="107,569,293,669"/>
+<area shape="rect" id="Node000002" href="$d8/dbb/structCatch_1_1Matchers_1_1StdString_1_1StringMatcherBase.html" title=" " alt="" coords="107,401,293,521"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,535,203,569,197,569,197,535"/>
+<area shape="rect" id="Node000003" href="$d8/d94/structCatch_1_1Matchers_1_1Impl_1_1MatcherBase.html" title=" " alt="" coords="122,233,278,353"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,367,203,401,197,401,197,367"/>
+<area shape="rect" id="Node000004" href="$d9/d7c/classCatch_1_1Matchers_1_1Impl_1_1MatcherUntypedBase.html" title=" " alt="" coords="5,5,195,185"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="154,197,172,232,168,234,149,199"/>
+<area shape="rect" id="Node000005" href="$de/da3/structCatch_1_1Matchers_1_1Impl_1_1MatcherMethod.html" title=" " alt="" coords="219,55,381,135"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="276,149,233,234,228,232,272,146"/>
+</map>

@@ -30,13 +30,13 @@ In this version, I created my own Vector class with same methods and operators a
 For comparison, I used unit testing methods to review the performance of __Vector__ vs __vector__.  
 The first test was done by checking the push_back method speed of both containers.  
 Here are the average results of 5 tests:  
-| size        | vector   | Vector   |
-| ----------- | -------- | -------- |
-| 10,000      | 0.000194 | 0.000054 |
-| 100,000     | 0.000612 | 0.00047  |
-| 1,000,000   | 0.005074 | 0.00442  |
-| 10,000,000  | 0.05567  | 0.05102  |
-| 100,000,000 | 0.5109   | 0.395226 |
+| size        | vector   | Vector   | vector (comparison count) | Vector (comparison count) |
+| ----------- | -------- | -------- | --------- | -------- |
+| 10,000      | 0.000194 | 0.000054 | 15 | 15 |
+| 100,000     | 0.000612 | 0.00047  | 3 | 3 |
+| 1,000,000   | 0.005074 | 0.00442  | 3 | 3 |
+| 10,000,000  | 0.05567  | 0.05102  | 4 | 4 |
+| 100,000,000 | 0.5109   | 0.395226 | 3 | 3 |
 
 As you can see, my Vector had a faster time than the standart one with every entry size. WOW! I was honestly very surprised. :)  
 This could be because my Vector's push_back compares size_>=capacity_ while the std::vector does it like this: size==capacity.  

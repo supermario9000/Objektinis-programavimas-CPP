@@ -5,15 +5,15 @@ Programa sukurta linux ir unix sistemoms, todėl jei naudojate Windows, reikės 
 The program was made specifically for linux/unix systems, so if you use Windows, you might need to download wsl (Windows subsystem for linux) via instructions below.
 
 Lietuviškai:
-1. Atsisiūsti repozitoriją arba ją klonuoti.
-2. Atidaryti "installer.msi" ir atsisiųsti programą.
+1. Atsisiūsti setup.msi ir cab1.cab failus - jie svarbiausi programos veikimui. (jei neveiks su šiais failas, gali tekti siųstis visa release)
+2. Atidaryti "setup.msi" ir atsisiųsti programą.
 3. Nueiti į "C:\Program Files (x86)\VU\Vardenis-Pavardenis" - ten bus programa. (shortcutu dar nesukūriau)
 4. Smagaus nuadojimo! :).
 
 
 English:
-1. Download or copy all source files from the repository (for example the .zip file from the 1.0.final realease).
-2. Open the "installer.msi" file and install the program.
+1. Download or copy setup.msi and cab1.cab files. These files are the main way of running the program. If the program can't start from them, you may need to download the whole release.
+2. Open the "setup.msi" file and install the program.
 3. Navigate to "C:\Program Files (x86)\VU\Vardenis-Pavardenis" - the program will be installed there.
 4. Happy using!
 

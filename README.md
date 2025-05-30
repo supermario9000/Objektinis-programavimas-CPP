@@ -22,6 +22,26 @@ English:
 5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
 6. Have fun with the program :).
 
+# __Release notes__
+
+## __V3.0__
+
+This is the final version of my program.  
+
+In this version, I created my own Vector class with same methods and operators as the standart vector container.  
+For comparison, I used unit testing methods to review the performance of __Vector__ vs __vector__.  
+The first test was done by checking the push_back method speed of both containers.  
+Here are the average results of 5 tests:  
+| size        | vector   | Vector   |
+| ----------- | -------- | -------- |
+| 10,000      | 0.000194 | 0.000054 |
+| 100,000     | 0.000612 | 0.00047  |
+| 1,000,000   | 0.005074 | 0.00442  |
+| 10,000,000  | 0.05567  | 0.05102  |
+| 100,000,000 | 0.5109   | 0.395226 |
+
+As you can see, my Vector had a faster time than the standart one with every entry size. WOW! I was honestly very surprised. :)
+
 ## __V2.0__
 
 This version focuses on testing and documentation.

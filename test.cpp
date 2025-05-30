@@ -23,7 +23,6 @@ bool test1(vector<int> &s, Vector<int> &S, int count) {
     return true;
 }
 
-
 TEST_CASE("Integer surasymo spartos testai") {
     REQUIRE(test1(s,S,1));
     REQUIRE(test1(s,S,10));

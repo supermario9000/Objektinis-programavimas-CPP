@@ -6,27 +6,25 @@ The program was made specifically for linux/unix systems, so if you use Windows,
 
 Lietuviškai:
 1. Atsisiūsti repozitoriją arba ją klonuoti.
-2. Atidaryti atsisiūstą aplanką.
-3. Aplanke atsidaryti terminalą ir jame atsidaryti WSL (windows subsystem for linux). Atsisiūsti galite parašydami "wsl --install", o atidaryti "wsl". Šis žingsnis nereikalingas, jei naudojate Linux ar MacOs.
-4. Atsisiūsti cmake, jei dar neturite, su komanda "sudo apt install cmake".
-5. Parašyti "cmake -S . -B build && cmake --build build && ./build/PSSP".
-6. Norint naudoti programą iš naujo, į terminalą (wsl ar linux/macOS) parašykite "./build/PSSP".
-6. Smagaus nuadojimo! :).
+2. Atidaryti "installer.msi" ir atsisiųsti programą.
+3. Nueiti į "C:\Program Files (x86)\VU\Vardenis-Pavardenis" - ten bus programa. (shortcutu dar nesukūriau)
+4. Smagaus nuadojimo! :).
 
 
 English:
 1. Download or copy all source files from the repository (for example the .zip file from the 1.0.final realease).
-2. Open the terminal in the selected folder with files and open WSL. If you don't have wsl, you can download it with "wsl --install", and open it with "wsl". This is not needed if you are on Linux or MacOs.
-3. If you don't have it yet, download cmake with "sudo apt install cmake".
-4. Paste "cmake -S . -B build && cmake --build build && ./build/PSSP" into terminal.
-5. To use the progrma again, use the command "./build/PSSP" in the terminal (wsl or linux/macOS).
-6. Have fun with the program :).
+2. Open the "installer.msi" file and install the program.
+3. Navigate to "C:\Program Files (x86)\VU\Vardenis-Pavardenis" - the program will be installed there.
+4. Happy using!
 
 # __Release notes__
 
 ## __V3.0__
 
 This is the final version of my program.  
+
+I added an installer, which downloads the program automatically into the user's computer and prepares the program for use.  
+However it still doesn't have any automatic shortcuts or .dll libraries. I will be adding those in an update soon.
 
 In this version, I created my own Vector class with same methods and operators as the standart vector container.  
 For comparison, I used unit testing methods to review the performance of __Vector__ vs __vector__.  

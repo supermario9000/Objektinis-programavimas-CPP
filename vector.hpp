@@ -149,7 +149,7 @@ class Vector {
 
         void pop_back() {
             if (size_ > 0) {
-                data_[size_ - 1] = ~A; // Isvalome paskutinį elementą
+                data_[size_ - 1] = ~A(); // Isvalome paskutinį elementą
                 --size_;
             }
         }
@@ -184,13 +184,6 @@ class Vector {
             size_ = 0; // duomenu neisvalome (nenunulinam ar panasiai), tik nurodome, kad dydis yra 0.
         }
 
-        void resize(size_t new_size) {
-            for(int i = size_; i < new_size; ++i) {
-                data_[i] = A(); // Konstruojame naujus tuscius objektus
-            }
-            size_ = new_size;
-        }
-
         double& at(size_t index) {
             if (index >= size_) {
                 throw out_of_range("Index out of range");
@@ -210,8 +203,8 @@ class Vector {
             return size_==0 ? true : false;
         }
 
-        double& max_size() const {
-            return std::numeric_limits<size_t>::max(); // Maksimalus dydis, kurį gali turėti vektorius
+        size_t max_size() const {
+            return std::numeric_limits<size_t>::max() / sizeof(A); // Maksimalus dydis, kurį gali turėti vektorius
         }
 
         void shrink_to_fit() {

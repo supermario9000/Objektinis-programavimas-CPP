@@ -10,12 +10,12 @@ Vector<int> S;
 bool test1(vector<int> &s, Vector<int> &S, int count) {
     startTimer();
     for(int i=0;i<10000*count;++i) s.push_back(i); //tikriname kiek laiko uztrunka uzpildyti paprastais int elementais
-    "Baigtas paprasto vektoriaus uzpildymas su " + std::to_string(s.size()) + " elementais";
+    cout<<"Baigtas paprasto vektoriaus uzpildymas su " <<to_string(s.size())<< " elementais";
     stopTimer();
 
     startTimer();
     for(int i=0;i<10000*count;++i) S.push_back(i);
-    "Baigtas mano sukurto Vektoriaus uzpildymas su " + std::to_string(S.size()) + " elementais";
+    cout<<"Baigtas mano sukurto Vektoriaus uzpildymas su "<< to_string(S.size())<< " elementais";
     stopTimer();
     s.clear(); //valome paprasta vektoriu
     S.clear(); //valome mano sukurta vektoriu

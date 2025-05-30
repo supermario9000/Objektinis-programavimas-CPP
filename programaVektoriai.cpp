@@ -463,7 +463,7 @@ void testClass()
     c = move(a); // move assignment operatorius
     cout<<"perkeliamas studentas: " << endl;
     cout<< c << endl;
-    cout<<"originalus studentas po perkėlimo: " << endl;
+    cout<<"originalus studentas po perkelimo: " << endl;
     cout<< a << endl; // a turetu buti tuscias, nes buvo perkeltas i c
 
     //nuskaitysime a is failo

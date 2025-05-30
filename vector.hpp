@@ -69,6 +69,13 @@ class Vector {
                 data_ = nullptr;
             }
         }
+        //konstruktorius su dviem kintamaisiais parametrais
+        Vector(size_t initial_size, A value) : size_(initial_size), capacity_(initial_size) {
+            data_ = new A[capacity_];
+            for (size_t i = 0; i < size_; ++i) {
+                data_[i] = value; // Užpildome vektorių pradine reikšme
+            }
+        }
 
         //konstruktorius su aibe
         Vector(std::initializer_list<A> init) : size_(init.size()), capacity_(init.size()) {

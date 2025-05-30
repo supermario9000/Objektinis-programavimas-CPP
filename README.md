@@ -1,9 +1,5 @@
 ## __Naudojimosi Instrukcija / Usage Manual__
 
-Programa sukurta linux ir unix sistemoms, todėl jei naudojate Windows, reikės atsisiūsti wsl (Windows subsystem for linux), pagal instrukcijas apačioje.
-
-The program was made specifically for linux/unix systems, so if you use Windows, you might need to download wsl (Windows subsystem for linux) via instructions below.
-
 Lietuviškai:
 1. Atsisiūsti setup.msi ir cab1.cab failus - jie svarbiausi programos veikimui. (jei neveiks su šiais failas, gali tekti siųstis visa release)
 2. Atidaryti "setup.msi" ir atsisiųsti programą.

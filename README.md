@@ -40,7 +40,9 @@ Here are the average results of 5 tests:
 | 10,000,000  | 0.05567  | 0.05102  |
 | 100,000,000 | 0.5109   | 0.395226 |
 
-As you can see, my Vector had a faster time than the standart one with every entry size. WOW! I was honestly very surprised. :)
+As you can see, my Vector had a faster time than the standart one with every entry size. WOW! I was honestly very surprised. :)  
+This could be because my Vector's push_back compares size_>=capacity_ while the std::vector does it like this: size==capacity.  
+But I'm not too sure. I also used resize instead of declaring a new_capacity.
 
 ## __V2.0__
 

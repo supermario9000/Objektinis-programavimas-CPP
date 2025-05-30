@@ -35,8 +35,14 @@ int vektoriai(int TEMP)
             laikin=1;
         }
         rikiuoti(laikin, S);
-        padalinti(S, nuskriaustieji, rimtuoliai);
-        if(TEMP!=4)spausdinti(S);
+        if(TEMP>3)padalinti(S, nuskriaustieji, rimtuoliai);
+        if(TEMP!=4){
+            cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
+            for (size_t i = 0; i < S.size(); i++)
+            {
+                cout << S[i]; // isvesime i ekrana studentus
+            }
+        }
         else spausfail(nuskriaustieji, rimtuoliai);
     }
     S.clear();

@@ -323,7 +323,6 @@ void skaityk(Vector<stud> &S)
     // duomenu nuskaitymo is failo pabaiga || NUSKAITYMAS VEIKIA, WOOHOO!!!
     in.close();
     fileList.clear();
-    cout << "Iš viso nuskaityta studentų: " << S.size() << endl; //patikriname ar veikia
 }
 
 void rikiuoti(int laikin, Vector<stud> &S)
@@ -386,15 +385,6 @@ void spausfail(Vector<stud> &nuskriaustieji, Vector<stud> &rimtuoliai)
     out.close();
     out2.close();
     stopTimer(); // sustabdome laiko skaiciavima
-}
-
-void spausdinti(Vector<stud> &S)
-{
-    cout << setw(15) << left << "Vardas" << setw(15) << left << "Pavarde" << setw(10) << left << "Vidurkis" << "Mediana" << endl;
-    for (size_t i = 0; i < S.size(); i++)
-    {
-        cout << S[i]; // isvesime i ekrana studentus
-    }
 }
 
 void generuotif()

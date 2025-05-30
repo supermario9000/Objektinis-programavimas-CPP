@@ -123,11 +123,11 @@ class Vector {
             return *this;
         }
 
-        A& operator[](size_t index) {
+        A& operator[](size_t index) { // Indeksavimo operatorius, leidžiantis pasiekti elementus pagal indeksą
             return data_[index];
         }
 
-        const A& operator[](size_t index) const {
+        const A& operator[](size_t index) const { // Const versija indeksavimo operatoriaus
             return data_[index];
         }
         

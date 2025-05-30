@@ -134,8 +134,10 @@ class Vector {
         //=================metodai========================
 
         void push_back(A value) {
-            data_[size_] = value;
-            ++size_;
+            if (size_ >= capacity_) {
+                resize(capacity_ == 0 ? 1 : capacity_ * 2);
+            }
+            data_[size_++] = value;
         }
 
         void pop_back() {
@@ -176,11 +178,11 @@ class Vector {
             return data_[index];
         }
 
-        A* front(){
+        A& front(){
             return data_[0];
         }
 
-        A* back() {
+        A& back() {
             return data_[size_-1]; // indeksavimas vyksta nuo 0 dazniausiai
         }
 

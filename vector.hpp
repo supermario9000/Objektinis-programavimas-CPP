@@ -141,7 +141,7 @@ class Vector {
         //=================metodai========================
 
         void push_back(A value) {
-            if (size_ >= capacity_) {
+            if (size_ == capacity_) {
                 resize(capacity_ == 0 ? 1 : capacity_ * 2);
             }
             data_[size_++] = value;
@@ -228,7 +228,7 @@ class Vector {
             return capacity_;
         }
 
-        //=================kiti metodai======================== (neveikia v1.5)
+        //=================kiti metodai========================
 
         void sort(bool (*compare)(const A&, const A&)) {
             std::sort(data_, data_ + size_, compare); // Rikiuoja elementus pagal pateiktą palyginimo funkciją

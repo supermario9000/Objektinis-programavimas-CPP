@@ -198,11 +198,11 @@ class Vector {
             return data_[index];
         }
 
-        void front(){
+        A* front(){
             return data_[0];
         }
 
-        void back() {
+        A* back() {
             return data_[size_-1]; // indeksavimas vyksta nuo 0 dazniausiai
         }
 
@@ -210,7 +210,7 @@ class Vector {
             return size_==0 ? true : false;
         }
 
-        void max_size() const {
+        double& max_size() const {
             return std::numeric_limits<size_t>::max(); // Maksimalus dydis, kurį gali turėti vektorius
         }
 
@@ -226,11 +226,11 @@ class Vector {
             }
         }
 
-        void begin() {
+        A* begin() {
             return data_; // Grąžina rodyklę į pirmą elementą
         }
 
-        void end() {
+        A* end() {
             return data_ + size_; // Grąžina rodyklę į vieną po paskutinio elemento
         }
 
@@ -238,7 +238,7 @@ class Vector {
             return size_;
         }        
         
-        void capacity() const {
+        size_t capacity() const {
             return capacity_;
         }
 };

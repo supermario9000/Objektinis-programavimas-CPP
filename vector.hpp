@@ -3,15 +3,6 @@
 #include <iostream>
 #include <cstddef> // for size_t
 
-using std::size_t;
-using std::cout;
-using std::endl;
-using std::initializer_list;
-using std::move;
-using std::swap;
-using std::out_of_range;
-
-
 //funkcijos, kurias reikia igyvendinti:
 /*
 push_back() x
@@ -59,7 +50,7 @@ class Vector {
         size_t capacity_; // Talpa, kiek elementų gali būti saugoma be perskirstymo
 
         void resize(size_t new_capacity) {
-            double* new_data = new double[new_capacity];
+            A* new_data = new A[new_capacity];
             for (size_t i = 0; i < size_; ++i) {
                 new_data[i] = data_[i];
             }
@@ -73,15 +64,15 @@ class Vector {
 
         Vector(size_t initial_capacity) : size_(0), capacity_(initial_capacity) { // Konstruktorius su pradiniu dydziu
             if (capacity_ > 0) {
-                data_ = new double[capacity_];
+                data_ = new A[capacity_];
             } else {
                 data_ = nullptr;
             }
         }
 
         //konstruktorius su aibe
-        Vector(std::initializer_list<double> init) : size_(init.size()), capacity_(init.size()) {
-            data_ = new double[capacity_];
+        Vector(std::initializer_list<A> init) : size_(init.size()), capacity_(init.size()) {
+            data_ = new A[capacity_];
             size_t i = 0;
             for (const auto& value : init) {
                 data_[i++] = value;
@@ -89,7 +80,7 @@ class Vector {
         }
 
         Vector(const Vector& other) : size_(other.size_), capacity_(other.capacity_) { // Copy konstruktorius
-            data_ = new double[capacity_];
+            data_ = new A[capacity_];
             for (size_t i = 0; i < size_; ++i) {
                 data_[i] = other.data_[i];
             }
@@ -111,7 +102,7 @@ class Vector {
                 delete[] data_;
                 size_ = other.size_;
                 capacity_ = other.capacity_;
-                data_ = new double[capacity_];
+                data_ = new A[capacity_];
                 for (size_t i = 0; i < size_; ++i) {
                     data_[i] = other.data_[i];
                 }
@@ -132,17 +123,17 @@ class Vector {
             return *this;
         }
 
-        double& operator[](size_t index) {
+        A& operator[](size_t index) {
             return data_[index];
         }
 
-        const double& operator[](size_t index) const {
+        const A& operator[](size_t index) const {
             return data_[index];
         }
         
         //=================metodai========================
 
-        void push_back(double value) {
+        void push_back(A value) {
             data_[size_] = value;
             ++size_;
         }
@@ -154,7 +145,7 @@ class Vector {
             }
         }
 
-        void insert(size_t index, double value) {
+        void insert(size_t index, A value) {
             for (size_t i = size_; i > index; --i) {
                 data_[i] = data_[i - 1]; // Perkeliame elementus vienu indeksu i desine (is galo)
             }
@@ -170,9 +161,6 @@ class Vector {
         }
 
         void erase(size_t start, size_t end) { // keliu elementu istrynimas nuo start iki end
-            if (start >= size_ || end >= size_ || start > end) {
-                throw out_of_range("Invalid range for erase");
-            }
             size_t count = end - start + 1;
             for (size_t i = start; i < size_ - count; ++i) {
                 data_[i] = data_[i + count]; // Perkeliame elementus vienu indeksu i kaire
@@ -184,10 +172,7 @@ class Vector {
             size_ = 0; // duomenu neisvalome (nenunulinam ar panasiai), tik nurodome, kad dydis yra 0.
         }
 
-        double& at(size_t index) {
-            if (index >= size_) {
-                throw out_of_range("Index out of range");
-            }
+        A& at(size_t index) {
             return data_[index];
         }
 
